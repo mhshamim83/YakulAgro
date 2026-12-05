@@ -120,6 +120,33 @@ select{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);bo
 .sdot{width:12px;height:12px;border-radius:50%;background:#9aa;flex:none;cursor:pointer;box-shadow:0 0 0 3px rgba(150,170,160,.2)}
 .s_ok{background:#2fb36b;box-shadow:0 0 0 3px rgba(47,179,107,.25)}.s_pend{background:#f0a020;box-shadow:0 0 0 3px rgba(240,160,32,.25)}.s_conn{background:#8aa;animation:pl 1s infinite}
 .s_login,.s_rules,.s_err{background:#e0443a;box-shadow:0 0 0 3px rgba(224,68,58,.25)}@keyframes pl{50%{opacity:.35}}
+@media screen and (min-width:1024px){
+:root{--side:216px;--hdr:64px}
+body{font-size:15px}
+.top{position:fixed;top:0;left:0;right:0;z-index:30;height:var(--hdr);padding:0 24px}
+.top img{height:36px}
+.app{max-width:none;margin:0 0 0 var(--side);padding:calc(var(--hdr) + 18px) 32px 40px}
+.nav{top:var(--hdr);right:auto;bottom:0;width:var(--side);flex-direction:column;justify-content:flex-start;gap:4px;padding:14px 10px;border-top:0;border-right:1px solid var(--line);box-shadow:none;z-index:25}
+.nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;min-height:46px;padding:0 14px;font-size:15px;border-radius:10px}
+.nav button:hover{background:var(--bg)}
+.nav button.on{background:var(--bg)}
+.nav button.on::before{top:9px;bottom:9px;left:0;right:auto;width:3px;height:auto;border-radius:0 3px 3px 0}
+.nav .cnt{position:static;margin-left:auto;order:3}
+section.view{max-width:1100px}
+#v-inv{max-width:1440px}
+body.ti #v-inv{display:grid;grid-template-columns:minmax(380px,500px) minmax(0,1fr);gap:0 28px;align-items:start}
+#v-inv>.no{grid-column:1}
+#v-inv>.no>h2{display:none}
+#rcol{grid-column:2;grid-row:1;position:sticky;top:calc(var(--hdr) + 18px)}
+.stats{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+#pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.pc{margin-bottom:0}
+body.ts #v-set{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;align-items:start}
+body.ts #v-set>h1{grid-column:1/-1}
+.mo{align-items:center}
+.sheet{border-radius:16px;max-width:640px;max-height:84vh}
+.toast{bottom:28px}
+}
 </style></head><body class="ti">
 <header class="top no"><img id="hlogo" alt=""><div style="flex:1"><b id="hco"></b><small>ইনভয়েস ও ডিস্ট্রিবিউটর ম্যানেজার</small></div><span id="sdot" class="sdot s_off" onclick="tab('s')" title="সিঙ্ক"></span></header>
 <div class="app">
@@ -135,9 +162,9 @@ select{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);bo
 <div id="advw" hidden><label>এখন কত টাকা পেলেন (অগ্রিম, না পেলে ফাঁকা)<input id="adv" type="number" inputmode="decimal" oninput="I.adv=this.value;draw()"></label><div id="dueinfo" style="margin-top:8px;font-weight:700;color:var(--bad)"></div></div></div></div>
 <datalist id="cat"></datalist>
 <h2>প্রিভিউ</h2></div>
-<div id="pv"><div id="sheet"></div></div>
+<div id="rcol"><div id="pv"><div id="sheet"></div></div>
 <div class="no" style="height:12px"></div>
-<div class="bar no"><b id="tt">৳ 0</b><button onclick="nw()">নতুন</button><button onclick="saveOnly()">💾 সেভ</button><button onclick="doPrint()">প্রিন্ট</button><button class="p" style="margin-left:auto" onclick="pdf()">PDF ডাউনলোড</button></div>
+<div class="bar no"><b id="tt">৳ 0</b><button onclick="nw()">নতুন</button><button onclick="saveOnly()">💾 সেভ</button><button onclick="doPrint()">প্রিন্ট</button><button class="p" style="margin-left:auto" onclick="pdf()">PDF ডাউনলোড</button></div></div>
 </section>
 <section id="v-his" class="view no"><h1>ইতিহাস ও রিপোর্ট</h1>
 <div class="card"><div class="seg"><button id="sg1" class="on" onclick="seg('h')">ইনভয়েস তালিকা</button><button id="sg2" onclick="seg('r')">রিপোর্ট</button></div>
