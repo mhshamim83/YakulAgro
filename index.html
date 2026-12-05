@@ -120,7 +120,7 @@ select{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);bo
 .sdot{width:12px;height:12px;border-radius:50%;background:#9aa;flex:none;cursor:pointer;box-shadow:0 0 0 3px rgba(150,170,160,.2)}
 .s_ok{background:#2fb36b;box-shadow:0 0 0 3px rgba(47,179,107,.25)}.s_pend{background:#f0a020;box-shadow:0 0 0 3px rgba(240,160,32,.25)}.s_conn{background:#8aa;animation:pl 1s infinite}
 .s_login,.s_rules,.s_err{background:#e0443a;box-shadow:0 0 0 3px rgba(224,68,58,.25)}@keyframes pl{50%{opacity:.35}}
-@media screen and (min-width:1024px){
+@media screen and (min-width:900px){
 :root{--side:216px;--hdr:64px}
 body{font-size:15px}
 .top{position:fixed;top:0;left:0;right:0;z-index:30;height:var(--hdr);padding:0 24px}
@@ -133,11 +133,6 @@ body{font-size:15px}
 .nav button.on::before{top:9px;bottom:9px;left:0;right:auto;width:3px;height:auto;border-radius:0 3px 3px 0}
 .nav .cnt{position:static;margin-left:auto;order:3}
 section.view{max-width:1100px}
-#v-inv{max-width:1440px}
-body.ti #v-inv{display:grid;grid-template-columns:minmax(380px,500px) minmax(0,1fr);gap:0 28px;align-items:start}
-#v-inv>.no{grid-column:1}
-#v-inv>.no>h2{display:none}
-#rcol{grid-column:2;grid-row:1;position:sticky;top:calc(var(--hdr) + 18px)}
 .stats{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 #pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
 .pc{margin-bottom:0}
@@ -146,6 +141,13 @@ body.ts #v-set>h1{grid-column:1/-1}
 .mo{align-items:center}
 .sheet{border-radius:16px;max-width:640px;max-height:84vh}
 .toast{bottom:28px}
+}
+@media screen and (min-width:1180px){
+#v-inv{max-width:1440px}
+body.ti #v-inv{display:grid;grid-template-columns:minmax(380px,500px) minmax(0,1fr);gap:0 28px;align-items:start}
+#v-inv>.no{grid-column:1}
+#v-inv>.no>h2{display:none}
+#rcol{grid-column:2;grid-row:1;position:sticky;top:calc(var(--hdr) + 18px)}
 }
 </style></head><body class="ti">
 <header class="top no"><img id="hlogo" alt=""><div style="flex:1"><b id="hco"></b><small>ইনভয়েস ও ডিস্ট্রিবিউটর ম্যানেজার</small></div><span id="sdot" class="sdot s_off" onclick="tab('s')" title="সিঙ্ক"></span></header>
