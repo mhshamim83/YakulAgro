@@ -186,9 +186,8 @@ const $=s=>document.querySelector(s);
 const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(x){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));if(window._ck&&window._ck[k])window._cd();return true}catch(x){if(!window._qw){window._qw=1;alert('⚠ ফোনের ব্রাউজারে জায়গা শেষ, ডেটা সেভ হচ্ছে না! এখনই ব্যাকআপ CSV নামিয়ে পুরনো ইনভয়েস সরান।')}return false}};
-let S=Object.assign({co:'Yakul Agro Chemicals',addr:'Ranirhat, Shajahanpur, Bogura',mob:'01710137674',asm:'',asmc:'',title:'Cash Invoice'},ld('inv_set',{}));
+let S=Object.assign({co:'',addr:'',mob:'',asm:'',asmc:'',title:'Cash Invoice'},ld('inv_set',{}));
 let H=ld('inv_hist',[]),C=ld('inv_cat',{}),PY=ld('inv_pay',[]);
-if(/khemicals/i.test(S.co)){S.co=S.co.replace(/khemicals/i,'Chemicals');sv('inv_set',S)}
 const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+String(d.getFullYear()).slice(2)};
 const blank=()=>({no:String(ld('inv_next',1)),date:today(),dname:'',daddr:'',prop:'',dcont:'',perm:'',driver:'Self',disc:'',pay:'',adv:'',items:[{p:'',a:'',k:'',pr:'',q:''}]});
 let I=blank();
@@ -492,7 +491,7 @@ const getB=(c,k)=>(BASE[c]&&BASE[c][k])||'';
 function setB(c,k,h){if(!BASE[c])BASE[c]={};if(!h)delete BASE[c][k];else BASE[c][k]=h;BD=true}
 function saveB(){if(BD){rawS('fb_base',BASE);BD=false}}
 /* --- 3-way reconcile of one entity: local vs last-synced (BASE) vs cloud --- */
-function recKey(c,k,L,ops){const lo=L[c][k]===undefined?null:L[c][k],co=cget(c,k);const lh=hs(st(lo)),ch=hs(st(co)),bh=getB(c,k);
+function recKey(c,k,L,ops){if(c==='settings'&&!(S.co||S.addr||S.mob)){const co0=cget(c,k);if(co0)APPQ.push([c,k,co0]);setB(c,k,hs(st(co0)));return}const lo=L[c][k]===undefined?null:L[c][k],co=cget(c,k);const lh=hs(st(lo)),ch=hs(st(co)),bh=getB(c,k);
 if(lh===ch){setB(c,k,ch);return}
 if(lh===bh){APPQ.push([c,k,co]);setB(c,k,ch)}              /* only cloud changed -> take cloud */
 else if(ch===bh){ops[c+'/'+k]=lo}                           /* only local changed -> push */
