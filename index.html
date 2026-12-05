@@ -191,8 +191,6 @@ let H=ld('inv_hist',[]),C=ld('inv_cat',{}),PY=ld('inv_pay',[]);
 if(/khemicals/i.test(S.co)){S.co=S.co.replace(/khemicals/i,'Chemicals');sv('inv_set',S)}
 const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+String(d.getFullYear()).slice(2)};
 const blank=()=>({no:String(ld('inv_next',1)),date:today(),dname:'',daddr:'',prop:'',dcont:'',perm:'',driver:'Self',disc:'',pay:'',adv:'',items:[{p:'',a:'',k:'',pr:'',q:''}]});
-const SEED=[['Zing Max','Zing36% Sulpher 17.5%'],['Eco Gypsum','Calcium 20% and Sulphur 16%'],['Root Booster','Humic Acid 72%'],['Green-Active','4-CPA'],['Zinc Cheat','Cheleted Zinc (EDTA Zinc-10%)'],['Naphen NNA','Naphtrhalic acetic acid 98%']];
-if(0){SEED.forEach(x=>{if(!C[x[0]])C[x[0]]={a:x[1],k:'',pr:''}});sv('inv_cat',C);sv('inv_seed1',1)}
 let I=blank();
 const amt=it=>(+it.pr||0)*(+it.q||0);
 const sub=()=>I.items.reduce((s,i)=>s+amt(i),0);
