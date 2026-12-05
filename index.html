@@ -94,6 +94,16 @@ button.p{background:linear-gradient(135deg,var(--acc),#277a50);border:0;box-shad
 .chipb{padding:7px 14px;border-radius:999px;font-size:14px}.chipb.on{background:var(--acc);color:var(--ai);border-color:var(--acc)}
 .stats{grid-template-columns:1fr 1fr;margin-bottom:12px}
 .h.ph{display:block}
+.pc{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.pc1{display:flex;align-items:center;gap:12px}
+.pav{flex:none;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px}
+.pnm{min-width:0}.pnm b{display:block;font-size:17px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.pgn{display:block;color:var(--mut);font-size:13.5px;line-height:1.45;overflow-wrap:anywhere}
+.pac{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.pac button{padding:6px 12px;font-size:13px}
+.pch{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chp{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px;white-space:nowrap;color:var(--mut)}
+.chp.pr{background:var(--acc);color:var(--ai);border-color:var(--acc);font-weight:700}
 .call{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--ai);margin-left:6px;vertical-align:middle;text-decoration:none}.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow)}.stat small{color:var(--mut);display:block;font-size:12px}.stat b{font-size:20px}
 .stat:first-child{background:linear-gradient(135deg,var(--acc),#277a50);color:#fff;border:0}.stat:first-child small{color:rgba(255,255,255,.85)}
 .meter{height:10px;background:var(--line);border-radius:6px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
@@ -159,7 +169,7 @@ select{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);bo
 <div class="card" id="pm"><h2>পণ্যের তালিকা (<span id="pcount">0</span>টি)</h2><div class="g"><label class="w">পণ্যের নাম<input id="pn"></label><label class="w">Active Ingredients<input id="pa"></label>
 <label>প্যাক সাইজ<input id="pkk" placeholder="যেমন 1 Kg"></label><label>কার্টন প্রতি দাম<input id="pp" type="number" inputmode="decimal"></label></div>
 <div class="row" style="margin-top:10px"><button class="p" id="pbtn" onclick="saveP()">পণ্য সেভ করুন</button><button id="pcancel" hidden onclick="clrP()">বাতিল</button></div>
-<div id="pl" style="margin-top:12px"></div></div></section>
+<input id="pq" placeholder="🔍 পণ্য খুঁজুন…" oninput="renderP()" style="margin-top:14px"><div id="pl" style="margin-top:10px"></div></div></section>
 <section id="v-set" class="view no"><h1>সেটিংস ও ব্যাকআপ</h1>
 <div class="card"><h2>কোম্পানির তথ্য</h2><div class="g" id="set"></div></div>
 <div class="card"><h2>ব্যাকআপ</h2><div id="warn" style="color:var(--bad);font-size:14px;margin-bottom:6px"></div><div class="row"><button onclick="exportCSV()">সব ইনভয়েস, পেমেন্ট, পণ্য ও ডিস্ট্রিবিউটর CSV ডাউনলোড</button><button onclick="document.getElementById('imp').click()">CSV ইমপোর্ট</button><input id="imp" type="file" accept=".csv,text/csv,text/plain" hidden onchange="importCSV(this)"></div><div id="bk" style="color:var(--mut);font-size:14px;margin-top:6px"></div></div>
@@ -240,9 +250,10 @@ function closeM(){$('#mo').classList.remove('on');const x=$('#items');if(x.scrol
 function saveItemP(i){const it=I.items[i],n=String(it.p||'').trim();if(!n){alert('আগে পণ্যের নাম লিখুন');return}
 if(C[n]&&!confirm('"'+n+'" তালিকায় আগে থেকেই আছে। এই তথ্য দিয়ে আপডেট করবেন?'))return;
 C[n]={a:it.a||'',k:it.k||'',pr:it.pr||''};sv('inv_cat',C);refreshP();alert('"'+n+'" পণ্যের তালিকায় সেভ হয়েছে')}
-function renderP(){const K=pkeys();$('#pcount').textContent=K.length;
-$('#pl').innerHTML=K.length?K.map(n=>{const c=C[n];const sub=[c.a,c.k,c.pr?'৳ '+c.pr:''].filter(Boolean).map(e).join(' · ');
-return `<div class="h ph"><div><b>${e(n)}</b><br><small>${sub||'প্যাক ও দাম এখনো দেওয়া হয়নি'}</small></div><span class="row" style="margin-top:10px"><button data-n="${e(n)}" onclick="editP(this.dataset.n)">এডিট</button><button class="d" data-n="${e(n)}" onclick="delP(this.dataset.n)" aria-label="মুছুন">✕</button></span></div>`}).join(''):'<div style="color:var(--mut)">এখনো কোনো পণ্য নেই</div>'}
+function renderP(){const K=pkeys();$('#pcount').textContent=K.length;const q=nk(($('#pq')||{}).value);
+const L=K.filter(n=>!q||nk(n+' '+(C[n].a||'')).indexOf(q)>=0);
+$('#pl').innerHTML=L.length?L.map(n=>{const c=C[n],ch=Array.from(String(n).trim())[0]||'?';
+return `<div class="pc"><div class="pc1"><span class="pav">${e(ch.toUpperCase())}</span><div class="pnm"><b>${e(n)}</b><span class="pgn">${c.a?e(c.a):'জেনেরিক নাম দেওয়া হয়নি'}</span></div></div><div class="pac"><button data-n="${e(n)}" onclick="editP(this.dataset.n)">✎ এডিট</button><button class="d" data-n="${e(n)}" onclick="delP(this.dataset.n)" aria-label="মুছুন">✕</button><span class="pch">${c.k?`<span class="chp">📦 ${e(c.k)}</span>`:''}${c.pr?`<span class="chp pr">৳ ${e(c.pr)}</span>`:''}${!c.k&&!c.pr?'<span class="chp">প্যাক ও দাম দেওয়া হয়নি</span>':''}</span></div></div>`}).join(''):'<div style="color:var(--mut)">'+(K.length?'কিছু পাওয়া যায়নি':'এখনো কোনো পণ্য নেই')+'</div>'}
 function clrP(){EP=null;['pn','pa','pkk','pp'].forEach(i=>$('#'+i).value='');$('#pbtn').textContent='পণ্য সেভ করুন';$('#pcancel').hidden=true}
 function saveP(){const n=$('#pn').value.trim();if(!n){alert('পণ্যের নাম দিন');return}
 const v={a:$('#pa').value.trim(),k:$('#pkk').value.trim(),pr:$('#pp').value.trim()};
