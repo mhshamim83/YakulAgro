@@ -96,8 +96,8 @@ button.p{background:linear-gradient(135deg,var(--acc),#277a50);border:0;box-shad
 .h.ph{display:block}
 .pc{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
 .pc1{display:flex;align-items:center;gap:12px}
-.pav{flex:none;width:48px;height:48px;border-radius:12px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
-.pav svg{width:34px;height:34px;display:block}
+.pav{flex:none;width:44px;height:44px;border:0;background:none;color:var(--ink);display:flex;align-items:center;justify-content:center}
+.pav svg{width:40px;height:40px;display:block}
 .pnm{min-width:0}.pnm b{display:block;font-size:17px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
 .pgn{display:block;color:var(--mut);font-size:13.5px;line-height:1.45;overflow-wrap:anywhere}
 .pac{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
@@ -280,9 +280,9 @@ function closeM(){$('#mo').classList.remove('on');const x=$('#items');if(x.scrol
 function saveItemP(i){const it=I.items[i],n=String(it.p||'').trim();if(!n){alert('আগে পণ্যের নাম লিখুন');return}
 if(C[n]&&!confirm('"'+n+'" তালিকায় আগে থেকেই আছে। এই তথ্য দিয়ে আপডেট করবেন?'))return;
 C[n]=Object.assign({},C[n]&&C[n].ty?{ty:C[n].ty}:{},C[n]&&C[n].t?{t:C[n].t}:{},{a:it.a||'',k:it.k||'',pr:it.pr||''});sv('inv_cat',C);refreshP();alert('"'+n+'" পণ্যের তালিকায় সেভ হয়েছে')}
-const ICO={b:'<svg viewBox="0 0 32 32"><rect x="12" y="2" width="8" height="5" rx="1.2" fill="#f4f4f4" stroke="#c9c9c9" stroke-width=".8"/><rect x="13" y="7" width="6" height="2.5" fill="#2b1a12"/><path d="M13 9.5h6l3.2 4.3c.6.8.8 1.5.8 2.5V28a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 9 28V16.3c0-1 .2-1.7.8-2.5z" fill="#b8481e"/><path d="M9 18h14M9 21.5h14M9 25h14" stroke="#8c3414" stroke-width="1.1" fill="none"/><path d="M12 14.5v12" stroke="#d6693a" stroke-width="1.2" stroke-linecap="round" opacity=".7"/></svg>',
-p:'<svg viewBox="0 0 32 32"><path d="M6 4h20v3.2l-1 .8 1 .8v14.4l-1 .8 1 .8V28H6v-3.2l1-.8-1-.8V8.8l1-.8-1-.8z" fill="#f2c230" stroke="#c99a10" stroke-width="1"/><path d="M6 7.2h20M6 24.8h20" stroke="#c99a10" stroke-width="1" stroke-dasharray="1.6 1.2"/><rect x="11" y="11" width="10" height="9" rx="2.5" fill="#fff6c9" stroke="#c99a10" stroke-width=".8"/><path d="M13.5 17.5c1-3 3.5-3.5 5-3.5-.2 2-1.5 4-5 3.5z" fill="#4caf6e"/></svg>',
-g:'<svg viewBox="0 0 32 32" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 9.5V8a4.5 4.5 0 0 1 9 0v1.5"/><circle cx="11.5" cy="10.5" r=".6" fill="#222"/><circle cx="20.5" cy="10.5" r=".6" fill="#222"/><path d="M6.5 10.5h19l1.2 17.5H5.3z"/><path d="M10 10.5 9 27.2M5.3 28l4.6-2.2"/></svg>'};
+const ICO={b:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="2.5" width="8" height="4.5" rx="1"/><path d="M13.5 7v2.2M18.5 7v2.2"/><path d="M13 9.2h6l3.2 4.2c.5.7.8 1.4.8 2.3V27a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 9 27V15.7c0-.9.3-1.6.8-2.3z"/><path d="M9 19h14M9 23.5h14"/></svg>',
+p:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4h19v3.5l-1.2 1v14l1.2 1V28h-19v-3.5l1.2-1v-14l-1.2-1z"/><path d="M6.5 7.5h19M6.5 24.5h19"/><path d="M12.5 19c.8-3.8 3.6-5.2 7-5.2-.2 3.6-2.6 6-7 5.2z"/><path d="M12.5 19l3-2.5"/></svg>',
+g:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 9.5V8a4.5 4.5 0 0 1 9 0v1.5"/><circle cx="11.5" cy="10.5" r=".6" fill="currentColor"/><circle cx="20.5" cy="10.5" r=".6" fill="currentColor"/><path d="M6.5 10.5h19l1.2 17.5H5.3z"/><path d="M10 10.5 9 27.2M5.3 28l4.6-2.2"/></svg>'};
 const pty=c=>c&&(c.ty==='b'||c.ty==='g')?c.ty:'p';
 const pIcon=c=>ICO[pty(c)];
 function renderP(){const K=pkeys();$('#pcount').textContent=K.length;const q=nk(($('#pq')||{}).value);
