@@ -196,9 +196,9 @@ body.ti #v-inv{display:grid;grid-template-columns:minmax(380px,500px) minmax(0,1
 <div class="card"><input id="dq" placeholder="🔍 ডিস্ট্রিবিউটর খুঁজুন" oninput="renderDue()"><div id="dlst2" style="margin-top:8px"></div>
 <div class="row" style="margin-top:12px"><button onclick="openDM('pay')">+ অন্য ডিস্ট্রিবিউটরের পেমেন্ট নিন</button></div></div></section>
 <section id="v-pro" class="view no"><h1>পণ্যের তালিকা</h1>
-<div class="card" id="pm"><h2>পণ্যের তালিকা (<span id="pcount">0</span>টি)</h2><div class="g"><label class="w">পণ্যের নাম<input id="pn"></label><label class="w">Active Ingredients<input id="pa"></label>
+<div class="card" id="pm"><h2>সব পণ্য (<span id="pcount">0</span>টি)</h2><div class="row" id="padd" style="margin-bottom:6px"><button class="p" onclick="pOpen()">+ নতুন পণ্য যোগ করুন</button></div><div id="pform" hidden><div class="g"><label class="w">পণ্যের নাম<input id="pn"></label><label class="w">Active Ingredients<input id="pa"></label>
 <label>প্যাক সাইজ<input id="pkk" placeholder="যেমন 1 Kg"></label><label>কার্টন প্রতি দাম<input id="pp" type="number" inputmode="decimal"></label><label class="w">আইকন<select id="pty"><option value="p">📦 প্যাকেট</option><option value="b">🧴 বোতল</option><option value="g">🛍 ব্যাগ</option></select></label></div>
-<div class="row" style="margin-top:10px"><button class="p" id="pbtn" onclick="saveP()">পণ্য সেভ করুন</button><button id="pcancel" hidden onclick="clrP()">বাতিল</button></div>
+<div class="row" style="margin-top:10px"><button class="p" id="pbtn" onclick="saveP()">পণ্য সেভ করুন</button><button id="pcancel" hidden onclick="pClose()">বাতিল</button></div></div>
 <input id="pq" placeholder="🔍 পণ্য খুঁজুন…" oninput="renderP()" style="margin-top:14px"><div id="pl" style="margin-top:10px"></div></div></section>
 <section id="v-set" class="view no"><h1>সেটিংস ও ব্যাকআপ</h1>
 <div class="card"><h2>কোম্পানির তথ্য</h2><div class="g" id="set"></div></div>
@@ -289,13 +289,15 @@ function renderP(){const K=pkeys();$('#pcount').textContent=K.length;const q=nk(
 const L=K.filter(n=>!q||nk(n+' '+(C[n].a||'')).indexOf(q)>=0);
 $('#pl').innerHTML=L.length?L.map(n=>{const c=C[n],ch=Array.from(String(n).trim())[0]||'?';
 return `<div class="pc"><div class="pc1"><span class="pav">${pIcon(c)}</span><div class="pnm"><b>${e(n)}</b><span class="pgn">${c.a?e(c.a):'জেনেরিক নাম দেওয়া হয়নি'}</span></div></div><div class="pac"><button data-n="${e(n)}" onclick="editP(this.dataset.n)">✎ এডিট</button><button class="d" data-n="${e(n)}" onclick="delP(this.dataset.n)" aria-label="মুছুন">✕</button><span class="pch">${c.k?`<span class="chp">📦 ${e(c.k)}</span>`:''}${c.pr?`<span class="chp pr">৳ ${e(c.pr)}</span>`:''}${!c.k&&!c.pr?'<span class="chp">প্যাক ও দাম দেওয়া হয়নি</span>':''}</span></div></div>`}).join(''):'<div style="color:var(--mut)">'+(K.length?'কিছু পাওয়া যায়নি':'এখনো কোনো পণ্য নেই')+'</div>'}
+function pOpen(){clrP();$('#pform').hidden=false;$('#padd').hidden=true;$('#pcancel').hidden=false;const x=$('#pn');if(x&&x.focus)x.focus()}
+function pClose(){clrP();$('#pform').hidden=true;$('#padd').hidden=false}
 function clrP(){EP=null;['pn','pa','pkk','pp'].forEach(i=>$('#'+i).value='');$('#pty').value='p';$('#pbtn').textContent='পণ্য সেভ করুন';$('#pcancel').hidden=true}
 function saveP(){const n=$('#pn').value.trim();if(!n){alert('পণ্যের নাম দিন');return}
 const v={a:$('#pa').value.trim(),k:$('#pkk').value.trim(),pr:$('#pp').value.trim()};v.ty=$('#pty').value||'p';const oldp=C[EP!==null?EP:n];if(oldp&&oldp.t)v.t=oldp.t;
 if(EP!==null&&EP!==n)delete C[EP];else if(EP===null&&C[n]&&!confirm('এই নামে পণ্য আগে থেকেই আছে। তথ্য বদলে দেবেন?'))return;
-C[n]=v;sv('inv_cat',C);clrP();refreshP()}
-function editP(n){const c=C[n];if(!c)return;EP=n;$('#pn').value=n;$('#pa').value=c.a||'';$('#pkk').value=c.k||'';$('#pp').value=c.pr||'';$('#pty').value=(c.ty==='b'||c.ty==='g')?c.ty:'p';$('#pbtn').textContent='আপডেট করুন';$('#pcancel').hidden=false;$('#pm').open=true;$('#pn').scrollIntoView&&$('#pn').scrollIntoView({block:'center'})}
-function delP(n){if(confirm(n+' কে পণ্যের তালিকা থেকে মুছবেন? (আগের ইনভয়েস অক্ষত থাকবে)')){delete C[n];sv('inv_cat',C);clrP();refreshP()}}
+C[n]=v;sv('inv_cat',C);pClose();refreshP()}
+function editP(n){const c=C[n];if(!c)return;EP=n;$('#pn').value=n;$('#pa').value=c.a||'';$('#pkk').value=c.k||'';$('#pp').value=c.pr||'';$('#pty').value=(c.ty==='b'||c.ty==='g')?c.ty:'p';$('#pbtn').textContent='আপডেট করুন';$('#pcancel').hidden=false;$('#pform').hidden=false;$('#padd').hidden=true;$('#pm').open=true;$('#pn').scrollIntoView&&$('#pn').scrollIntoView({block:'center'})}
+function delP(n){if(confirm(n+' কে পণ্যের তালিকা থেকে মুছবেন? (আগের ইনভয়েস অক্ষত থাকবে)')){delete C[n];sv('inv_cat',C);pClose();refreshP()}}
 
 function sugg(i){const el=document.getElementById('sg'+i);if(!el)return;const q=String((I.items[i]||{}).p||'').trim().toLowerCase();if(!q){el.innerHTML='';return}
 const sc=k=>{const n=k.toLowerCase(),a=String(C[k].a||'').toLowerCase();return n.indexOf(q)==0?0:n.indexOf(q)>=0?1:a.indexOf(q)>=0?2:9};
