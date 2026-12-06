@@ -149,19 +149,31 @@ body.ti #v-inv{display:grid;grid-template-columns:minmax(380px,500px) minmax(0,1
 #v-inv>.no>h2{display:none}
 #rcol{grid-column:2;grid-row:1;position:sticky;top:calc(var(--hdr) + 18px)}
 }
+.card.acc>.ah{cursor:pointer;user-select:none;margin-bottom:0}
+.card.acc:not(.closed)>.ah{margin-bottom:10px}
+.ah .asm{margin-left:auto;font-size:13px;font-weight:400;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+.acc:not(.closed) .asm{display:none}
+.chev{margin-left:8px;display:inline-block;transition:transform .15s;font-size:15px;color:var(--mut)}
+.acc:not(.closed) .ah .chev{margin-left:auto}
+.acc.closed .ah .chev{transform:rotate(-90deg)}
+.acc.closed>.ab{display:none}
+#padd.open .chev{transform:rotate(180deg)}
+.item .ttl{flex:1;min-width:0;cursor:pointer;display:flex;align-items:center;gap:6px}
+.item .ttl b{overflow-wrap:anywhere}.isum{color:var(--mut);font-weight:400;white-space:nowrap}
+.item .ttl .chev{margin-left:0}
 </style></head><body class="ti">
 <header class="top no"><img id="hlogo" alt=""><div style="flex:1"><b id="hco"></b><small>ইনভয়েস ও ডিস্ট্রিবিউটর ম্যানেজার</small></div><span id="sdot" class="sdot s_off" onclick="tab('s')" title="সিঙ্ক"></span></header>
 <div class="app">
 <section id="v-inv" class="view">
 <div class="no"><h1>নতুন ইনভয়েস</h1>
-<div class="card"><h2>ইনভয়েসের তথ্য</h2>
+<div class="card acc" id="acc_inf"><h2 class="ah" onclick="togA(this)"><span class="at">ইনভয়েসের তথ্য</span><span class="asm" id="sum_inf"></span><span class="chev">▾</span></h2><div class="ab">
 <div class="row" style="margin-bottom:10px"><button class="p" style="flex:1" onclick="openDM()">📇 ডিস্ট্রিবিউটর তালিকা থেকে নিন</button></div>
-<div class="g" id="inf"></div></div>
-<div class="card"><h2>পণ্য</h2><div class="row" style="margin-bottom:10px"><button class="p" style="flex:1" onclick="openM()">📋 তালিকা থেকে পণ্য নিন</button></div><div id="items"></div>
+<div class="g" id="inf"></div></div></div>
+<div class="card acc" id="acc_it"><h2 class="ah" onclick="togA(this)"><span class="at">পণ্য</span><span class="asm" id="sum_it"></span><span class="chev">▾</span></h2><div class="ab"><div class="row" style="margin-bottom:10px"><button class="p" style="flex:1" onclick="openM()">📋 তালিকা থেকে পণ্য নিন</button></div><div id="items"></div>
 <button onclick="add()">+ পণ্য যোগ করুন</button>
 <label style="margin-top:12px">ডিসকাউন্ট (টাকার অঙ্ক বা শতাংশ, না থাকলে ফাঁকা রাখুন)<input id="dc" type="text" inputmode="text" placeholder="যেমন 500 অথবা 5%" oninput="I.disc=this.value;draw()"></label>
 <div style="margin-top:14px"><label style="margin-bottom:4px">পেমেন্টের ধরন</label><div class="seg" id="pseg" style="margin-bottom:8px"><button class="on" data-p="" onclick="setPay('')">নগদ</button><button data-p="credit" onclick="setPay('credit')">বাকি</button></div>
-<div id="advw" hidden><label>এখন কত টাকা পেলেন (অগ্রিম, না পেলে ফাঁকা)<input id="adv" type="number" inputmode="decimal" oninput="I.adv=this.value;draw()"></label><div id="dueinfo" style="margin-top:8px;font-weight:700;color:var(--bad)"></div></div></div></div>
+<div id="advw" hidden><label>এখন কত টাকা পেলেন (অগ্রিম, না পেলে ফাঁকা)<input id="adv" type="number" inputmode="decimal" oninput="I.adv=this.value;draw()"></label><div id="dueinfo" style="margin-top:8px;font-weight:700;color:var(--bad)"></div></div></div></div></div>
 <datalist id="cat"></datalist>
 <h2>প্রিভিউ</h2></div>
 <div id="rcol"><div id="pv"><div id="sheet"></div></div>
@@ -181,12 +193,12 @@ body.ti #v-inv{display:grid;grid-template-columns:minmax(380px,500px) minmax(0,1
 <div class="row" style="margin-top:12px"><button onclick="repCSV()">রিপোর্ট CSV ডাউনলোড</button></div></div></div></section>
 <div id="listview" class="view no">
 <h1>ডিস্ট্রিবিউটর তালিকা</h1>
-<div class="card"><h2>ডিস্ট্রিবিউটর যোগ / এডিট</h2><div class="g">
+<div class="card acc closed" id="acc_d"><h2 class="ah" onclick="togA(this)"><span class="at" id="acc_d_t">+ নতুন ডিস্ট্রিবিউটর যোগ করুন</span><span class="chev">▾</span></h2><div class="ab"><div class="g">
 <label class="w">ডিস্ট্রিবিউটরের নাম<input id="fn"></label>
 <label>প্রোপাইটরের নাম<input id="fp"></label>
 <label>মোবাইল নং<input id="fm" type="tel" inputmode="tel"></label>
 <label class="w">ঠিকানা<input id="fa"></label></div>
-<div class="row" style="margin-top:10px"><button class="p" id="fb" onclick="saveD()">যোগ করুন</button><button id="fc" hidden onclick="cancelD()">বাতিল</button></div></div>
+<div class="row" style="margin-top:10px"><button class="p" id="fb" onclick="saveD()">যোগ করুন</button><button id="fc" hidden onclick="cancelD()">বাতিল</button></div></div></div>
 <div class="card"><h2>তালিকা (<span id="dc2">0</span>)</h2><input id="fs" placeholder="নাম, মোবাইল বা ঠিকানা দিয়ে খুঁজুন" oninput="renderD()"><div id="dlst" style="margin-top:8px"></div></div>
 <div class="card"><h2>A4 প্রিন্ট ও PDF</h2><div class="row"><button class="p" onclick="lpdf()">PDF ডাউনলোড</button><button onclick="lprint()">A4 প্রিন্ট</button><button onclick="sortD()">নাম অনুযায়ী সাজান</button></div></div>
 <div class="card"><h2>ব্যাকআপ</h2><div id="bkd" style="font-size:14px;margin-bottom:8px"></div><div class="row"><button onclick="exportD()">CSV ডাউনলোড</button><button onclick="document.getElementById('impd').click()">CSV ইমপোর্ট</button><input id="impd" type="file" accept=".csv,text/csv,text/plain" hidden onchange="importD(this)"></div></div>
@@ -196,7 +208,7 @@ body.ti #v-inv{display:grid;grid-template-columns:minmax(380px,500px) minmax(0,1
 <div class="card"><input id="dq" placeholder="🔍 ডিস্ট্রিবিউটর খুঁজুন" oninput="renderDue()"><div id="dlst2" style="margin-top:8px"></div>
 <div class="row" style="margin-top:12px"><button onclick="openDM('pay')">+ অন্য ডিস্ট্রিবিউটরের পেমেন্ট নিন</button></div></div></section>
 <section id="v-pro" class="view no"><h1>পণ্যের তালিকা</h1>
-<div class="card" id="pm"><h2>সব পণ্য (<span id="pcount">0</span>টি)</h2><div class="row" id="padd" style="margin-bottom:6px"><button class="p" onclick="pOpen()">+ নতুন পণ্য যোগ করুন</button></div><div id="pform" hidden><div class="g"><label class="w">পণ্যের নাম<input id="pn"></label><label class="w">Active Ingredients<input id="pa"></label>
+<div class="card" id="pm"><h2>সব পণ্য (<span id="pcount">0</span>টি)</h2><div class="row" id="padd" style="margin-bottom:6px"><button class="p" style="width:100%;display:flex;justify-content:space-between;align-items:center" onclick="pTog()">+ নতুন পণ্য যোগ করুন<span class="chev">▾</span></button></div><div id="pform" hidden><div class="g"><label class="w">পণ্যের নাম<input id="pn"></label><label class="w">Active Ingredients<input id="pa"></label>
 <label>প্যাক সাইজ<input id="pkk" placeholder="যেমন 1 Kg"></label><label>কার্টন প্রতি দাম<input id="pp" type="number" inputmode="decimal"></label><label class="w">আইকন<select id="pty"><option value="p">📦 প্যাকেট</option><option value="b">🧴 বোতল</option><option value="g">🛍 ব্যাগ</option></select></label></div>
 <div class="row" style="margin-top:10px"><button class="p" id="pbtn" onclick="saveP()">পণ্য সেভ করুন</button><button id="pcancel" hidden onclick="pClose()">বাতিল</button></div></div>
 <input id="pq" placeholder="🔍 পণ্য খুঁজুন…" oninput="renderP()" style="margin-top:14px"><div id="pl" style="margin-top:10px"></div></div></section>
@@ -251,8 +263,8 @@ const IF=[['no','ইনভয়েস নং',0],['date','তারিখ',0],[
 function renderForm(){
 $('#set').innerHTML=SF.map(f=>`<label class="${f[2]?'w':''}">${f[1]}<input value="${e(S[f[0]])}" oninput="S['${f[0]}']=this.value;sv('inv_set',S);hdr();draw()"></label>`).join('');
 $('#inf').innerHTML=IF.map(f=>`<label class="${f[2]?'w':''}">${f[1]}<input value="${e(I[f[0]])}" oninput="I['${f[0]}']=this.value;draw()"${f[0]=='dname'?' onchange="pickD()"':''}></label>`).join('');
-$('#items').innerHTML=I.items.map((it,i)=>`<div class="item"><div class="top"><span>পণ্য ${i+1}</span><span><span id="a${i}"></span> <button onclick="saveItemP(${i})">তালিকায় সেভ</button> <button class="d" onclick="rm(${i})" aria-label="মুছুন">✕</button></span></div>
-<div class="g"><div class="w" style="position:relative"><label>পণ্যের নাম<input value="${e(it.p)}" autocomplete="off" oninput="ci(${i},'p',this.value);sugg(${i})" onfocus="sugg(${i})" onblur="setTimeout(()=>hideSug(${i}),250)"></label><div class="sug" id="sg${i}"></div></div>
+$('#items').innerHTML=I.items.map((it,i)=>`<div class="item"><div class="top"><span class="ttl" onclick="togI(${i})"><span class="chev ic${i}" style="${IC.get(it)?'transform:rotate(-90deg)':''}">▾</span> <b id="an${i}">${e(it.p)||'পণ্য '+(i+1)}</b> <small id="as${i}" class="isum"></small></span><span><span id="a${i}"></span> <button onclick="saveItemP(${i})">তালিকায় সেভ</button> <button class="d" onclick="rm(${i})" aria-label="মুছুন">✕</button></span></div>
+<div class="g" id="ig${i}"${IC.get(it)?' hidden':''}><div class="w" style="position:relative"><label>পণ্যের নাম<input value="${e(it.p)}" autocomplete="off" oninput="ci(${i},'p',this.value);sugg(${i})" onfocus="sugg(${i})" onblur="setTimeout(()=>hideSug(${i}),250)"></label><div class="sug" id="sg${i}"></div></div>
 <label class="w">Active Ingredients<input value="${e(it.a)}" oninput="ci(${i},'a',this.value)"></label>
 <label>প্যাক সাইজ (যেমন 1 Kg)<input value="${e(it.k)}" oninput="ci(${i},'k',this.value)"></label>
 <label>কার্টন প্রতি দাম<input type="number" inputmode="decimal" value="${e(it.pr)}" oninput="ci(${i},'pr',this.value)"></label>
@@ -262,7 +274,12 @@ $('#dc').value=I.disc||'';payUI();
 }
 const ci=(i,k,v)=>{I.items[i][k]=v;draw()};
 const fill=i=>{const c=C[I.items[i].p];if(c){Object.assign(I.items[i],c);renderForm();draw()}};
-const add=()=>{I.items.push({p:'',a:'',k:'',pr:'',q:''});renderForm();draw()};
+const IC=new WeakMap();
+function collapseDone(){I.items.forEach(x=>{if(x.p&&+x.q)IC.set(x,true)})}
+function togA(h){h.parentElement.classList.toggle('closed')}
+function togI(i){const g=document.getElementById('ig'+i);if(!g)return;g.hidden=!g.hidden;IC.set(I.items[i],g.hidden);const c=document.querySelector('.ic'+i);if(c)c.style.transform=g.hidden?'rotate(-90deg)':''}
+function accSum(){const a=document.getElementById('sum_inf'),b=document.getElementById('sum_it');if(a)a.textContent=[I.no?'#'+I.no:'',I.dname||''].filter(Boolean).join(' · ');if(b){const n=I.items.filter(x=>x.p||(+x.q)).length;b.textContent=n?n+' পণ্য · ৳ '+fmt(total()):''}}
+const add=()=>{collapseDone();I.items.push({p:'',a:'',k:'',pr:'',q:''});renderForm();draw()};
 const rm=i=>{I.items.splice(i,1);if(!I.items.length)I.items.push({p:'',a:'',k:'',pr:'',q:''});renderForm();draw()};
 
 let EP=null;
@@ -273,7 +290,7 @@ const L=pkeys().filter(k=>!t||(k+' '+(C[k].a||'')).toLowerCase().includes(t));
 $('#chips').innerHTML=L.length?L.map(k=>{const c=C[k],sub=[c.a,c.k,c.pr?'৳ '+c.pr:''].filter(Boolean).map(e).join(' · ');return `<div class="prow${have[k]?' on':''}" data-n="${e(k)}" onclick="toggleP(this.dataset.n)"><div><b>${e(k)}</b><small>${sub}</small></div><span class="tick">${have[k]?'✓':'＋'}</span></div>`}).join(''):'<div style="color:var(--mut);padding:10px">'+(pkeys().length?'কিছু পাওয়া যায়নি':'তালিকায় এখনো কোনো পণ্য নেই। "পণ্যের তালিকা" থেকে যোগ করুন')+'</div>'}
 function toggleP(n){const c=C[n];if(!c)return;const j=I.items.findIndex(x=>x.p===n);
 if(j>=0){I.items.splice(j,1);if(!I.items.length)I.items.push({p:'',a:'',k:'',pr:'',q:''})}
-else{const row={p:n,a:c.a||'',k:c.k||'',pr:c.pr||'',q:''},l=I.items[I.items.length-1];if(l&&!l.p&&!l.a&&!l.pr&&!l.q)I.items[I.items.length-1]=row;else I.items.push(row)}
+else{collapseDone();const row={p:n,a:c.a||'',k:c.k||'',pr:c.pr||'',q:''},l=I.items[I.items.length-1];if(l&&!l.p&&!l.a&&!l.pr&&!l.q)I.items[I.items.length-1]=row;else I.items.push(row)}
 renderForm();draw();renderPick()}
 function openM(){$('#mo').classList.add('on');$('#ps').value='';renderPick()}
 function closeM(){$('#mo').classList.remove('on');const x=$('#items');if(x.scrollIntoView)x.scrollIntoView({block:'start'})}
@@ -289,14 +306,15 @@ function renderP(){const K=pkeys();$('#pcount').textContent=K.length;const q=nk(
 const L=K.filter(n=>!q||nk(n+' '+(C[n].a||'')).indexOf(q)>=0);
 $('#pl').innerHTML=L.length?L.map(n=>{const c=C[n],ch=Array.from(String(n).trim())[0]||'?';
 return `<div class="pc"><div class="pc1"><span class="pav">${pIcon(c)}</span><div class="pnm"><b>${e(n)}</b><span class="pgn">${c.a?e(c.a):'জেনেরিক নাম দেওয়া হয়নি'}</span></div></div><div class="pac"><button data-n="${e(n)}" onclick="editP(this.dataset.n)">✎ এডিট</button><button class="d" data-n="${e(n)}" onclick="delP(this.dataset.n)" aria-label="মুছুন">✕</button><span class="pch">${c.k?`<span class="chp">📦 ${e(c.k)}</span>`:''}${c.pr?`<span class="chp pr">৳ ${e(c.pr)}</span>`:''}${!c.k&&!c.pr?'<span class="chp">প্যাক ও দাম দেওয়া হয়নি</span>':''}</span></div></div>`}).join(''):'<div style="color:var(--mut)">'+(K.length?'কিছু পাওয়া যায়নি':'এখনো কোনো পণ্য নেই')+'</div>'}
-function pOpen(){clrP();$('#pform').hidden=false;$('#padd').hidden=true;$('#pcancel').hidden=false;const x=$('#pn');if(x&&x.focus)x.focus()}
-function pClose(){clrP();$('#pform').hidden=true;$('#padd').hidden=false}
+function pTog(){if($('#pform').hidden)pOpen();else pClose()}
+function pOpen(){clrP();$('#pform').hidden=false;$('#padd').classList.add('open');$('#pcancel').hidden=false;const x=$('#pn');if(x&&x.focus)x.focus()}
+function pClose(){clrP();$('#pform').hidden=true;$('#padd').classList.remove('open')}
 function clrP(){EP=null;['pn','pa','pkk','pp'].forEach(i=>$('#'+i).value='');$('#pty').value='p';$('#pbtn').textContent='পণ্য সেভ করুন';$('#pcancel').hidden=true}
 function saveP(){const n=$('#pn').value.trim();if(!n){alert('পণ্যের নাম দিন');return}
 const v={a:$('#pa').value.trim(),k:$('#pkk').value.trim(),pr:$('#pp').value.trim()};v.ty=$('#pty').value||'p';const oldp=C[EP!==null?EP:n];if(oldp&&oldp.t)v.t=oldp.t;
 if(EP!==null&&EP!==n)delete C[EP];else if(EP===null&&C[n]&&!confirm('এই নামে পণ্য আগে থেকেই আছে। তথ্য বদলে দেবেন?'))return;
 C[n]=v;sv('inv_cat',C);pClose();refreshP()}
-function editP(n){const c=C[n];if(!c)return;EP=n;$('#pn').value=n;$('#pa').value=c.a||'';$('#pkk').value=c.k||'';$('#pp').value=c.pr||'';$('#pty').value=(c.ty==='b'||c.ty==='g')?c.ty:'p';$('#pbtn').textContent='আপডেট করুন';$('#pcancel').hidden=false;$('#pform').hidden=false;$('#padd').hidden=true;$('#pm').open=true;$('#pn').scrollIntoView&&$('#pn').scrollIntoView({block:'center'})}
+function editP(n){const c=C[n];if(!c)return;EP=n;$('#pn').value=n;$('#pa').value=c.a||'';$('#pkk').value=c.k||'';$('#pp').value=c.pr||'';$('#pty').value=(c.ty==='b'||c.ty==='g')?c.ty:'p';$('#pbtn').textContent='আপডেট করুন';$('#pcancel').hidden=false;$('#pform').hidden=false;$('#padd').classList.add('open');$('#pm').open=true;$('#pn').scrollIntoView&&$('#pn').scrollIntoView({block:'center'})}
 function delP(n){if(confirm(n+' কে পণ্যের তালিকা থেকে মুছবেন? (আগের ইনভয়েস অক্ষত থাকবে)')){delete C[n];sv('inv_cat',C);pClose();refreshP()}}
 
 function sugg(i){const el=document.getElementById('sg'+i);if(!el)return;const q=String((I.items[i]||{}).p||'').trim().toLowerCase();if(!q){el.innerHTML='';return}
@@ -318,7 +336,7 @@ $('#sheet').innerHTML=`<div class="hd2"><img class="lg" src="${LOGO}" alt=""><di
 <div style="margin-top:8px;font-weight:700">In Words : ${t?words(t):''}</div>
 <table class="tot"><tr><td>Total Carton</td><td>${qty()||''}</td></tr>${ds?`<tr><td>Subtotal</td><td>${fmt(sb)}</td></tr><tr><td>Discount${dpct()?' ('+e(String(I.disc).trim())+')':''}</td><td>- ${fmt(ds)}</td></tr>`:''}<tr><td style="font-size:15px">${cr?'Total Amount':'Cash Amount'}</td><td style="font-size:15px">${t?fmt(t):''}</td></tr>${cr?`<tr><td style="font-size:15px">Advance Paid</td><td style="font-size:15px">${fmt(av)}</td></tr><tr><td style="font-size:15px">Due Amount</td><td style="font-size:15px">${fmt(Math.round((t-av)*100)/100)}</td></tr>`:''}</table>
 <div class="sg"><div>Received by<br><br><br>Proprietor/On behalf of Proprietor<br>(Write full name with date &amp; seal)</div><div style="align-self:flex-end">Authorized Signature</div></div>`;
-I.items.forEach((it,i)=>{const x=$('#a'+i);if(x)x.textContent=amt(it)?'৳ '+fmt(amt(it)):''});
+I.items.forEach((it,i)=>{const x=$('#a'+i);if(x)x.textContent=amt(it)?'৳ '+fmt(amt(it)):'';const nm=document.getElementById('an'+i);if(nm)nm.textContent=it.p||'পণ্য '+(i+1);const sm=document.getElementById('as'+i);if(sm)sm.textContent=(+it.q)?'· '+it.q+' কার্টন':''});accSum();
 $('#tt').textContent='৳ '+fmt(t);dueUI();
 fit();
 }
@@ -408,12 +426,12 @@ $('#warn').textContent=ok?'':'⚠ এই ব্রাউজারে ডেট�
 
 let D=ld('inv_dist',[]),ED=-1;
 const sd=()=>{sv('inv_dist',D);refreshDL();renderD()};
-const clrD=()=>{ED=-1;['fn','fp','fm','fa'].forEach(i=>$('#'+i).value='');$('#fb').textContent='যোগ করুন';$('#fc').hidden=true};
+const clrD=()=>{ED=-1;['fn','fp','fm','fa'].forEach(i=>$('#'+i).value='');$('#fb').textContent='যোগ করুন';$('#fc').hidden=true;const ac=document.getElementById('acc_d');if(ac)ac.classList.add('closed');const at=document.getElementById('acc_d_t');if(at)at.textContent='+ নতুন ডিস্ট্রিবিউটর যোগ করুন'};
 function saveD(){const n=$('#fn').value.trim();if(!n){alert('ডিস্ট্রিবিউটরের নাম দিন');return}
 const r={n,p:$('#fp').value.trim(),m:$('#fm').value.trim(),a:$('#fa').value.trim()};
 if(ED>=0)D[ED]=r;else{if(D.some(d=>d.n.toLowerCase()===n.toLowerCase())&&!confirm('এই নামে আগে থেকেই একজন আছে। তবু যোগ করবেন?'))return;D.push(r)}
 clrD();sd()}
-function editD(i){ED=i;const d=D[i];$('#fn').value=d.n;$('#fp').value=d.p;$('#fm').value=d.m;$('#fa').value=d.a;$('#fb').textContent='আপডেট করুন';$('#fc').hidden=false;scrollTo(0,0)}
+function editD(i){ED=i;const d=D[i];$('#fn').value=d.n;$('#fp').value=d.p;$('#fm').value=d.m;$('#fa').value=d.a;$('#fb').textContent='আপডেট করুন';$('#fc').hidden=false;const ac=document.getElementById('acc_d');if(ac)ac.classList.remove('closed');const at=document.getElementById('acc_d_t');if(at)at.textContent='ডিস্ট্রিবিউটর এডিট করুন';scrollTo(0,0)}
 const cancelD=clrD;
 function delD(i){if(confirm(D[i].n+' কে তালিকা থেকে মুছবেন?')){D.splice(i,1);clrD();sd()}}
 function sortD(){if(confirm('নাম অনুযায়ী সাজালে সিরিয়াল নম্বর বদলে যাবে। করবেন?')){D.sort((a,b)=>a.n.localeCompare(b.n));D.forEach((d,i)=>d.t=i+1);sd()}}
