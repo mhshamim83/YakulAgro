@@ -159,8 +159,13 @@ body.ti #v-inv{display:grid;grid-template-columns:minmax(380px,500px) minmax(0,1
 .acc.closed>.ab{display:none}
 #padd.open .chev{transform:rotate(180deg)}
 .item .ttl{flex:1;min-width:0;cursor:pointer;display:flex;align-items:center;gap:6px}
-.item .ttl b{overflow-wrap:anywhere}.isum{color:var(--mut);font-weight:400;white-space:nowrap}
+.item .ttl b{overflow-wrap:break-word;word-break:normal}.isum{color:var(--mut);font-weight:400;white-space:nowrap}
 .item .ttl .chev{margin-left:0}
+.item .top{flex-wrap:wrap;gap:6px 8px}
+.item .ttl{flex:1 1 100%;order:1}
+.item .ira{order:2;flex:1 1 100%;display:flex;align-items:center;gap:8px}
+.item .iam{font-weight:700;margin-right:auto;white-space:nowrap}
+.item .ira button{padding:6px 12px;font-size:13px;white-space:nowrap}
 </style></head><body class="ti">
 <header class="top no"><img id="hlogo" alt=""><div style="flex:1"><b id="hco"></b><small>ইনভয়েস ও ডিস্ট্রিবিউটর ম্যানেজার</small></div><span id="sdot" class="sdot s_off" onclick="tab('s')" title="সিঙ্ক"></span></header>
 <div class="app">
@@ -263,7 +268,7 @@ const IF=[['no','ইনভয়েস নং',0],['date','তারিখ',0],[
 function renderForm(){
 $('#set').innerHTML=SF.map(f=>`<label class="${f[2]?'w':''}">${f[1]}<input value="${e(S[f[0]])}" oninput="S['${f[0]}']=this.value;sv('inv_set',S);hdr();draw()"></label>`).join('');
 $('#inf').innerHTML=IF.map(f=>`<label class="${f[2]?'w':''}">${f[1]}<input value="${e(I[f[0]])}" oninput="I['${f[0]}']=this.value;draw()"${f[0]=='dname'?' onchange="pickD()"':''}></label>`).join('');
-$('#items').innerHTML=I.items.map((it,i)=>`<div class="item"><div class="top"><span class="ttl" onclick="togI(${i})"><span class="chev ic${i}" style="${IC.get(it)?'transform:rotate(-90deg)':''}">▾</span> <b id="an${i}">${e(it.p)||'পণ্য '+(i+1)}</b> <small id="as${i}" class="isum"></small></span><span><span id="a${i}"></span> <button onclick="saveItemP(${i})">তালিকায় সেভ</button> <button class="d" onclick="rm(${i})" aria-label="মুছুন">✕</button></span></div>
+$('#items').innerHTML=I.items.map((it,i)=>`<div class="item"><div class="top"><span class="ttl" onclick="togI(${i})"><span class="chev ic${i}" style="${IC.get(it)?'transform:rotate(-90deg)':''}">▾</span> <b id="an${i}">${e(it.p)||'পণ্য '+(i+1)}</b> <small id="as${i}" class="isum"></small></span><span class="ira"><span id="a${i}" class="iam"></span> <button onclick="saveItemP(${i})">তালিকায় সেভ</button> <button class="d" onclick="rm(${i})" aria-label="মুছুন">✕</button></span></div>
 <div class="g" id="ig${i}"${IC.get(it)?' hidden':''}><div class="w" style="position:relative"><label>পণ্যের নাম<input value="${e(it.p)}" autocomplete="off" oninput="ci(${i},'p',this.value);sugg(${i})" onfocus="sugg(${i})" onblur="setTimeout(()=>hideSug(${i}),250)"></label><div class="sug" id="sg${i}"></div></div>
 <label class="w">Active Ingredients<input value="${e(it.a)}" oninput="ci(${i},'a',this.value)"></label>
 <label>প্যাক সাইজ (যেমন 1 Kg)<input value="${e(it.k)}" oninput="ci(${i},'k',this.value)"></label>
