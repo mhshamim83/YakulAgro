@@ -268,8 +268,8 @@ const IF=[['no','ইনভয়েস নং',0],['date','তারিখ',0],[
 function renderForm(){
 $('#set').innerHTML=SF.map(f=>`<label class="${f[2]?'w':''}">${f[1]}<input value="${e(S[f[0]])}" oninput="S['${f[0]}']=this.value;sv('inv_set',S);hdr();draw()"></label>`).join('');
 $('#inf').innerHTML=IF.map(f=>`<label class="${f[2]?'w':''}">${f[1]}<input value="${e(I[f[0]])}" oninput="I['${f[0]}']=this.value;draw()"${f[0]=='dname'?' onchange="pickD()"':''}></label>`).join('');
-$('#items').innerHTML=I.items.map((it,i)=>`<div class="item"><div class="top"><span class="ttl" onclick="togI(${i})"><span class="chev ic${i}" style="${IC.get(it)?'transform:rotate(-90deg)':''}">▾</span> <b id="an${i}">${e(it.p)||'পণ্য '+(i+1)}</b> <small id="as${i}" class="isum"></small></span><span class="ira"><span id="a${i}" class="iam"></span> <button onclick="saveItemP(${i})">তালিকায় সেভ</button> <button class="d" onclick="rm(${i})" aria-label="মুছুন">✕</button></span></div>
-<div class="g" id="ig${i}"${IC.get(it)?' hidden':''}><div class="w" style="position:relative"><label>পণ্যের নাম<input value="${e(it.p)}" autocomplete="off" oninput="ci(${i},'p',this.value);sugg(${i})" onfocus="sugg(${i})" onblur="setTimeout(()=>hideSug(${i}),250)"></label><div class="sug" id="sg${i}"></div></div>
+$('#items').innerHTML=I.items.map((it,i)=>`<div class="item"><div class="top"><span class="ttl" onclick="togI(${i})"><span class="chev ic${i}" style="${IC.get(it)?'transform:rotate(-90deg)':''}">▾</span> <b id="an${i}">${e(it.p)||'পণ্য '+(i+1)}</b> <small id="as${i}" class="isum"></small></span><span class="ira"><span id="a${i}" class="iam"></span> <button class="d" onclick="rm(${i})" aria-label="মুছুন">✕</button></span></div>
+<div class="g" id="ig${i}"${IC.get(it)?' hidden':''}><div class="w" style="position:relative"><label>পণ্যের নাম<input value="${e(it.p)}" autocomplete="off" oninput="ci(${i},'p',this.value);sugg(${i})" onfocus="sugg(${i})" onblur="setTimeout(()=>{hideSug(${i});chkP(${i})},300)"></label><div class="sug" id="sg${i}"></div></div>
 <label class="w">Active Ingredients<input value="${e(it.a)}" oninput="ci(${i},'a',this.value)"></label>
 <label>প্যাক সাইজ (যেমন 1 Kg)<input value="${e(it.k)}" oninput="ci(${i},'k',this.value)"></label>
 <label>কার্টন প্রতি দাম<input type="number" inputmode="decimal" value="${e(it.pr)}" oninput="ci(${i},'pr',this.value)"></label>
@@ -299,9 +299,6 @@ else{collapseDone();const row={p:n,a:c.a||'',k:c.k||'',pr:c.pr||'',q:''},l=I.ite
 renderForm();draw();renderPick()}
 function openM(){$('#mo').classList.add('on');$('#ps').value='';renderPick()}
 function closeM(){$('#mo').classList.remove('on');const x=$('#items');if(x.scrollIntoView)x.scrollIntoView({block:'start'})}
-function saveItemP(i){const it=I.items[i],n=String(it.p||'').trim();if(!n){alert('আগে পণ্যের নাম লিখুন');return}
-if(C[n]&&!confirm('"'+n+'" তালিকায় আগে থেকেই আছে। এই তথ্য দিয়ে আপডেট করবেন?'))return;
-C[n]=Object.assign({},C[n]&&C[n].ty?{ty:C[n].ty}:{},C[n]&&C[n].t?{t:C[n].t}:{},{a:it.a||'',k:it.k||'',pr:it.pr||''});sv('inv_cat',C);refreshP();alert('"'+n+'" পণ্যের তালিকায় সেভ হয়েছে')}
 const ICO={b:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="2.5" width="8" height="4.5" rx="1"/><path d="M13.5 7v2.2M18.5 7v2.2"/><path d="M13 9.2h6l3.2 4.2c.5.7.8 1.4.8 2.3V27a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 9 27V15.7c0-.9.3-1.6.8-2.3z"/><path d="M9 19h14M9 23.5h14"/></svg>',
 p:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4h19v3.5l-1.2 1v14l1.2 1V28h-19v-3.5l1.2-1v-14l-1.2-1z"/><path d="M6.5 7.5h19M6.5 24.5h19"/><path d="M12.5 19c.8-3.8 3.6-5.2 7-5.2-.2 3.6-2.6 6-7 5.2z"/><path d="M12.5 19l3-2.5"/></svg>',
 g:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 9.5V8a4.5 4.5 0 0 1 9 0v1.5"/><circle cx="11.5" cy="10.5" r=".6" fill="currentColor"/><circle cx="20.5" cy="10.5" r=".6" fill="currentColor"/><path d="M6.5 10.5h19l1.2 17.5H5.3z"/><path d="M10 10.5 9 27.2M5.3 28l4.6-2.2"/></svg>'};
@@ -326,6 +323,9 @@ function sugg(i){const el=document.getElementById('sg'+i);if(!el)return;const q=
 const sc=k=>{const n=k.toLowerCase(),a=String(C[k].a||'').toLowerCase();return n.indexOf(q)==0?0:n.indexOf(q)>=0?1:a.indexOf(q)>=0?2:9};
 const L=Object.keys(C).filter(k=>sc(k)<9&&k.toLowerCase()!==q).sort((x,y)=>sc(x)-sc(y)).slice(0,6);
 el.innerHTML=L.map(k=>{const c=C[k],sub=[c.a,c.k,c.pr?'৳ '+c.pr:''].filter(Boolean).map(e).join(' · ');return `<div data-n="${e(k)}" onmousedown="event.preventDefault()" onclick="selP(${i},this.dataset.n)"><b>${e(k)}</b><small>${sub}</small></div>`}).join('')}
+function chkP(i){const it=I.items[i];if(!it)return;const n=String(it.p||'').trim();if(!n)return;const key=Object.keys(C).find(k=>nk(k)===nk(n));
+if(key){const c=C[key];if(it.p!==key||(!it.a&&!it.k&&!it.pr)){it.p=key;if(!it.a)it.a=c.a||'';if(!it.k)it.k=c.k||'';if(!it.pr)it.pr=c.pr||'';renderForm();draw()}return}
+toast('"'+n+'" পণ্য তালিকায় নেই। আগে "পণ্য" ট্যাবে যোগ করুন');it.p='';it.a='';it.k='';it.pr='';renderForm();draw()}
 function hideSug(i){const el=document.getElementById('sg'+i);if(el)el.innerHTML=''}
 function selP(i,n){const c=C[n],it=I.items[i];if(!c||!it)return;it.p=n;it.a=c.a||'';it.k=c.k||'';it.pr=c.pr||'';renderForm();draw();setTimeout(()=>{const g=document.querySelectorAll('#items .item');const x=g[i]&&g[i].querySelectorAll('input');if(x&&x.length)x[x.length-1].focus()},0)}
 
@@ -348,7 +348,10 @@ fit();
 function fit(){const s=$('#sheet');s.style.zoom=1;const w=$('#pv').clientWidth,sw=s.offsetWidth;if(w&&sw>w)s.style.zoom=(w/sw).toFixed(3)}
 addEventListener('resize',fit);addEventListener('beforeprint',()=>{const s=$('#sheet');s.style.zoom=1;s.style.width='277mm';const h=s.offsetHeight,mx=190*3.7795*0.96;if(h>mx)s.style.zoom=(mx/h).toFixed(3)});addEventListener('afterprint',()=>{$('#sheet').style.width='';fit()});
 
-async function save(){if(total()>5e6&&!confirm('মোট টাকা ৳ '+fmt(total())+' — অনেক বেশি মনে হচ্ছে। পণ্যের দাম বা পরিমাণে ভুল সংখ্যা লেখা হয়নি তো? এভাবেই সেভ করবেন?'))return false;if(I.pay==='credit'&&!String(I.dname||'').trim()){alert('বাকির ইনভয়েসে ডিস্ট্রিবিউটরের নাম দিন, নাহলে বাকির হিসাবে ধরা যাবে না');return false}if(!I._s){const n=await reserveNo();I.no=String(n);I._id=nid();renderForm();draw()}save0();return true}
+async function save(){if(!I._s){const bad=I.items.filter(x=>String(x.p||'').trim()&&!Object.keys(C).some(k=>nk(k)===nk(x.p)));
+if(bad.length){alert('এই পণ্য তালিকায় নেই: '+bad.map(x=>x.p).join(', ')+'। আগে "পণ্য" ট্যাবে যোগ করুন।');return false}
+if(I.items.some(x=>!String(x.p||'').trim()&&((+x.q)||(+x.pr)))){alert('পণ্যের নাম তালিকা থেকে বেছে নিন');return false}}
+if(total()>5e6&&!confirm('মোট টাকা ৳ '+fmt(total())+' — অনেক বেশি মনে হচ্ছে। পণ্যের দাম বা পরিমাণে ভুল সংখ্যা লেখা হয়নি তো? এভাবেই সেভ করবেন?'))return false;if(I.pay==='credit'&&!String(I.dname||'').trim()){alert('বাকির ইনভয়েসে ডিস্ট্রিবিউটরের নাম দিন, নাহলে বাকির হিসাবে ধরা যাবে না');return false}if(!I._s){const n=await reserveNo();I.no=String(n);I._id=nid();renderForm();draw()}save0();return true}
 function save0(){
 autoD();I._s=1;
 I.total=total();const rec=JSON.parse(JSON.stringify(I));const j=H.findIndex(h=>h.no===I.no&&h.date===I.date);
