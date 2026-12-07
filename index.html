@@ -72,8 +72,8 @@ table.lt{width:100%;border-collapse:collapse;table-layout:fixed}
 
 :root{--acc2:#7b74c4;--nav:60px;--shadow:0 1px 2px rgba(20,40,30,.05),0 8px 24px rgba(20,40,30,.07)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--acc2:#a39cf0;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}}
-.top{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--card);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--acc2),var(--acc)) 1}
-.top img{height:34px;width:auto}.top b{display:block;font-size:16px;line-height:1.25}.top small{color:var(--mut);font-size:12px}
+header.top{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--card);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--acc2),var(--acc)) 1}
+header.top img{height:34px;width:auto}header.top b{display:block;font-size:16px;line-height:1.25}header.top small{color:var(--mut);font-size:12px}
 .app{padding-bottom:calc(var(--nav) + 24px + env(safe-area-inset-bottom,0px))}
 h1{font-size:20px;margin:14px 0 12px;font-weight:700}
 .card{border-radius:14px;box-shadow:var(--shadow)}
@@ -123,8 +123,8 @@ select{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);bo
 @media screen and (min-width:900px){
 :root{--side:216px;--hdr:64px}
 body{font-size:15px}
-.top{position:fixed;top:0;left:0;right:0;z-index:30;height:var(--hdr);padding:0 24px}
-.top img{height:36px}
+header.top{position:fixed;top:0;left:0;right:0;z-index:30;height:var(--hdr);padding:0 24px}
+header.top img{height:36px}
 .app{max-width:none;margin:0 0 0 var(--side);padding:calc(var(--hdr) + 18px) 32px 40px}
 .nav{top:var(--hdr);right:auto;bottom:0;width:var(--side);flex-direction:column;justify-content:flex-start;gap:4px;padding:14px 10px;border-top:0;border-right:1px solid var(--line);box-shadow:none;z-index:25}
 .nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;min-height:46px;padding:0 14px;font-size:15px;border-radius:10px}
@@ -166,6 +166,7 @@ body.ti #v-inv{display:grid;grid-template-columns:minmax(380px,500px) minmax(0,1
 .item .ira{order:2;flex:1 1 100%;display:flex;align-items:center;gap:8px}
 .item .iam{font-weight:700;margin-right:auto;white-space:nowrap}
 .item .ira button{padding:6px 12px;font-size:13px;white-space:nowrap}
+[hidden]{display:none!important}
 </style></head><body class="ti">
 <header class="top no"><img id="hlogo" alt=""><div style="flex:1"><b id="hco"></b><small>ইনভয়েস ও ডিস্ট্রিবিউটর ম্যানেজার</small></div><span id="sdot" class="sdot s_off" onclick="tab('s')" title="সিঙ্ক"></span></header>
 <div class="app">
