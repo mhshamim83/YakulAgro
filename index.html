@@ -325,8 +325,7 @@ const sc=k=>{const n=k.toLowerCase(),a=String(C[k].a||'').toLowerCase();return n
 const L=Object.keys(C).filter(k=>sc(k)<9&&k.toLowerCase()!==q).sort((x,y)=>sc(x)-sc(y)).slice(0,6);
 el.innerHTML=L.map(k=>{const c=C[k],sub=[c.a,c.k,c.pr?'৳ '+c.pr:''].filter(Boolean).map(e).join(' · ');return `<div data-n="${e(k)}" onmousedown="event.preventDefault()" onclick="selP(${i},this.dataset.n)"><b>${e(k)}</b><small>${sub}</small></div>`}).join('')}
 function chkP(i){const it=I.items[i];if(!it)return;const n=String(it.p||'').trim();if(!n)return;const key=Object.keys(C).find(k=>nk(k)===nk(n));
-if(key){const c=C[key];if(it.p!==key||(!it.a&&!it.k&&!it.pr)){it.p=key;if(!it.a)it.a=c.a||'';if(!it.k)it.k=c.k||'';if(!it.pr)it.pr=c.pr||'';renderForm();draw()}return}
-toast('"'+n+'" পণ্য তালিকায় নেই। আগে "পণ্য" ট্যাবে যোগ করুন');it.p='';it.a='';it.k='';it.pr='';renderForm();draw()}
+if(key){const c=C[key];if(it.p!==key||(!it.a&&!it.k&&!it.pr)){it.p=key;if(!it.a)it.a=c.a||'';if(!it.k)it.k=c.k||'';if(!it.pr)it.pr=c.pr||'';renderForm();draw()}}}
 function hideSug(i){const el=document.getElementById('sg'+i);if(el)el.innerHTML=''}
 function selP(i,n){const c=C[n],it=I.items[i];if(!c||!it)return;it.p=n;it.a=c.a||'';it.k=c.k||'';it.pr=c.pr||'';renderForm();draw();setTimeout(()=>{const g=document.querySelectorAll('#items .item');const x=g[i]&&g[i].querySelectorAll('input');if(x&&x.length)x[x.length-1].focus()},0)}
 
@@ -349,9 +348,7 @@ fit();
 function fit(){const s=$('#sheet');s.style.zoom=1;const w=$('#pv').clientWidth,sw=s.offsetWidth;if(w&&sw>w)s.style.zoom=(w/sw).toFixed(3)}
 addEventListener('resize',fit);addEventListener('beforeprint',()=>{const s=$('#sheet');s.style.zoom=1;s.style.width='277mm';const h=s.offsetHeight,mx=190*3.7795*0.96;if(h>mx)s.style.zoom=(mx/h).toFixed(3)});addEventListener('afterprint',()=>{$('#sheet').style.width='';fit()});
 
-async function save(){if(!I._s){const bad=I.items.filter(x=>String(x.p||'').trim()&&!Object.keys(C).some(k=>nk(k)===nk(x.p)));
-if(bad.length){alert('এই পণ্য তালিকায় নেই: '+bad.map(x=>x.p).join(', ')+'। আগে "পণ্য" ট্যাবে যোগ করুন।');return false}
-if(I.items.some(x=>!String(x.p||'').trim()&&((+x.q)||(+x.pr)))){alert('পণ্যের নাম তালিকা থেকে বেছে নিন');return false}}
+async function save(){if(I.items.some(x=>!String(x.p||'').trim()&&((+x.q)||(+x.pr)))){alert('পণ্যের নাম লিখুন');return false}
 if(total()>5e6&&!confirm('মোট টাকা ৳ '+fmt(total())+' — অনেক বেশি মনে হচ্ছে। পণ্যের দাম বা পরিমাণে ভুল সংখ্যা লেখা হয়নি তো? এভাবেই সেভ করবেন?'))return false;if(I.pay==='credit'&&!String(I.dname||'').trim()){alert('বাকির ইনভয়েসে ডিস্ট্রিবিউটরের নাম দিন, নাহলে বাকির হিসাবে ধরা যাবে না');return false}if(!I._s){const n=await reserveNo();I.no=String(n);I._id=nid();renderForm();draw()}save0();return true}
 function save0(){
 autoD();I._s=1;
