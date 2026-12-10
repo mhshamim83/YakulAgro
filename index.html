@@ -274,7 +274,7 @@ label{font-size:12px}
 <h2 style="margin-top:14px">পণ্য অনুযায়ী</h2><div id="rprod"></div>
 <h2 style="margin-top:14px">ডিস্ট্রিবিউটর অনুযায়ী</h2><div id="rdis"></div>
 <h2 style="margin-top:14px">এসও / এএসও অনুযায়ী</h2><div id="roff"></div>
-<div class="row" style="margin-top:12px"><button class="p" onclick="repPDF()">রিপোর্ট পিডিএফ ডাউনলোড করুন</button><button onclick="repCSV()">রিপোর্ট CSV ডাউনলোড</button></div></div></div>
+<div class="row" style="margin-top:12px"><button class="p" onclick="repPDF()">রিপোর্ট পিডিএফ ডাউনলোড করুন</button><button onclick="repPDF('img')">রিপোর্ট ছবি হিসেবে সেভ করুন</button><button onclick="repCSV()">রিপোর্ট CSV ডাউনলোড</button></div></div></div>
 </section>
 <section id="v-his" class="view no"><h1>ইনভয়েসের ইতিহাস</h1>
 <div class="card"><div id="hpanel"><input id="hq" placeholder="🔍 ইনভয়েস নং, ক্রেতা বা তারিখ দিয়ে খুঁজুন" oninput="HL=60;renderHist()">
@@ -502,7 +502,7 @@ $('#rprod').innerHTML=tbl(['পণ্য','কার্টন','টাকা'],O
 $('#rdis').innerHTML=tbl(['ডিস্ট্রিবিউটর','ইনভয়েস','টাকা'],Object.keys(Q).sort((x,y)=>Q[y].a-Q[x].a).map(k=>[e(k),Q[k].n,fmt(Q[k].a)]),1);
 $('#roff').innerHTML=tbl(['এসও / এএসও','ইনভয়েস','টাকা'],Object.keys(RO).sort((x,y)=>RO[y].a-RO[x].a).map(k=>[e(k),RO[k].n,fmt(RO[k].a)]),1)}
 /* ===== A4 রিপোর্ট পিডিএফ (প্রতিষ্ঠান প্রধানের জন্য) ===== */
-async function repPDF(){
+async function repPDF(mode){
  renderRep();
  const k=RF||'m';
  const T={t:'দৈনিক',w:'সাপ্তাহিক',m:'মাসিক',l:'গত মাসের',a:'সামগ্রিক'}[k]||'';
@@ -542,8 +542,12 @@ ${ok.length?tb(['এসও / এএসও','ইনভয়েস','টাকা
  if(RH>MAXH){const sc=MAXH/RH;rp.style.transform='scale('+sc+')';rp.style.transformOrigin='top center';w.style.height=Math.floor(RH*sc)+'px'}
  try{const jp={unit:'mm',format:'a4',orientation:'portrait'};
  const cv=await html2pdf().set({margin:0,html2canvas:{scale:2,backgroundColor:'#fff',scrollX:0,scrollY:0},jsPDF:jp}).from(w).toCanvas().get('canvas');
- await html2pdf().set({margin:0,filename:'report-'+({t:'daily',w:'weekly',m:'monthly',l:'last-month',a:'all'}[k]||'report')+'-'+today().replace(/\./g,'-')+'.pdf',image:{type:'jpeg',quality:0.98},jsPDF:jp}).from(cv,'canvas').save()}
- catch(x){alert('PDF বানানো যায়নি। আবার চেষ্টা করুন।')}
+ const cx=cv.getContext('2d'),px=cx.getImageData(0,0,cv.width,cv.height).data;let ink=0;for(let q=0;q<px.length;q+=4*97){if(px[q]<245||px[q+1]<245||px[q+2]<245){ink++;break}}
+ if(!ink){alert('রিপোর্টের ছবি ফাঁকা এসেছে। পেজ রিলোড করে আবার চেষ্টা করুন।');return}
+ const fn='report-'+({t:'daily',w:'weekly',m:'monthly',l:'last-month',a:'all'}[k]||'report')+'-'+today().replace(/\./g,'-');
+ if(mode==='img'){const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download=fn+'.png';document.body.appendChild(a);a.click();a.remove();return}
+ await html2pdf().set({margin:0,filename:fn+'.pdf',image:{type:'jpeg',quality:0.98},jsPDF:jp}).from(cv,'canvas').save()}
+ catch(x){alert('রিপোর্ট বানানো যায়নি। আবার চেষ্টা করুন।')}
  finally{w.remove()}
 }
 function repCSV(){const L=['type,name,invoices,cartons,amount'];Object.keys(RPd).forEach(k=>L.push(['product',k,'',RPd[k].q,RPd[k].a].map(qt).join(',')));Object.keys(RDd).forEach(k=>L.push(['distributor',k,RDd[k].n,'',RDd[k].a].map(qt).join(',')));Object.keys(ROd).forEach(k=>L.push(['officer',k,ROd[k].n,'',ROd[k].a].map(qt).join(',')));
