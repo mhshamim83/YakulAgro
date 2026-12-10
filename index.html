@@ -595,7 +595,7 @@ $('#dbuy').innerHTML=bars(BY,o=>'৳ '+fmt(r2(o.a))+' · '+o.n+' টি',true);
 $('#dpsub').textContent='· '+DPL[DP];$('#dbsub').textContent='· '+DPL[DP]+' (চাপলে ইতিহাস)';
 if(DANIM){animStats();setTimeout(()=>{DANIM=false},700)}
 renderRep()}
-function tab(x){document.body.className='t'+x;[].forEach.call(document.querySelectorAll('#nav button'),b=>b.className=b.dataset.t==x?'on':'');scrollTo(0,0);if(x=='i'){lay();fit()}else if(x=='l')renderD();else if(x=='d'){DANIM=true;renderDash()}else if(x=='h')renderHist();else if(x=='b')renderDue();else if(x=='s'){stor();fbUI()}}
+function _tab(x){document.body.className='t'+x;[].forEach.call(document.querySelectorAll('#nav button'),b=>b.className=b.dataset.t==x?'on':'');scrollTo(0,0);if(x=='i'){lay();fit()}else if(x=='l')renderD();else if(x=='d'){DANIM=true;renderDash()}else if(x=='h')renderHist();else if(x=='b')renderDue();else if(x=='s'){stor();fbUI()}}
 let _tt;function toast(m){const t=$('#toast');t.textContent=m;t.className='toast on no';clearTimeout(_tt);_tt=setTimeout(()=>{t.className='toast no'},3500)}
 const dfind=n=>{n=String(n||'').trim().toLowerCase();return n?D.findIndex(d=>d.n.toLowerCase()===n):-1};
 function fillD(d){I.dname=d.n;I.daddr=d.a;I.prop=d.p;I.dcont=d.m;renderForm();draw()}
@@ -775,6 +775,23 @@ try{if(await fbRefresh()){fbStart();return}}catch(e){fbSt('pend');clearTimeout(T
 fbSt('login');fbShowLogin()}
 addEventListener('online',()=>{if(!ES||ES.readyState===2)fbInit();else if(LIVE)recAll(null)});
 setInterval(()=>{if(TOK&&TOKX&&Date.now()>TOKX-5*60e3)fbRefresh().then(ok=>ok&&fbStart()).catch(()=>{})},60000);
+
+/* ===== ব্যাক বাটন: ট্যাব ও পপআপ ===== */
+let CUR='d',_ign=0,_mst=false;
+function tab(x){if(x!==CUR){try{history.pushState({t:x},'')}catch(e){}}CUR=x;_tab(x)}
+try{history.replaceState({t:'d'},'')}catch(e){}
+addEventListener('popstate',ev=>{
+ if(_ign){_ign=0;return}
+ const open=[].filter.call(document.querySelectorAll('.mo.on'),m=>m.id!=='mo4');
+ if(open.length){_mst=false;open.forEach(m=>m.classList.remove('on'));return}
+ const t=ev.state&&ev.state.t;
+ if(t){CUR=t;_tab(t)}else{try{history.pushState({t:CUR},'')}catch(e){}}
+});
+(function(){const mos=[].filter.call(document.querySelectorAll('.mo'),m=>m.id!=='mo4');
+ const chk=()=>{const open=mos.some(m=>m.classList.contains('on'));
+  if(open&&!_mst){_mst=true;try{history.pushState({m:1},'')}catch(e){}}
+  else if(!open&&_mst){_mst=false;if(history.state&&history.state.m){_ign=1;history.back()}}};
+ const ob=new MutationObserver(chk);mos.forEach(m=>ob.observe(m,{attributes:true,attributeFilter:['class']}))})();
 renderForm();renderHist();draw();bk();refreshP();refreshDL();renderD();hdr();fbUI();fbInit();setRF('m');tab('d');
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 </script></body></html>
