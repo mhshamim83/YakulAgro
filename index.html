@@ -547,7 +547,7 @@ ${ok.length?tb(['এসও / এএসও','ইনভয়েস','টাকা
  const fn='report-'+({t:'daily',w:'weekly',m:'monthly',l:'last-month',a:'all'}[k]||'report')+'-'+today().replace(/\./g,'-');
  if(mode==='img'){const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download=fn+'.png';document.body.appendChild(a);a.click();a.remove();return}
  await html2pdf().set({margin:0,filename:fn+'.pdf',image:{type:'jpeg',quality:0.98},jsPDF:jp}).from(cv,'canvas').save()}
- catch(x){alert('রিপোর্ট বানানো যায়নি। আবার চেষ্টা করুন।')}
+ catch(x){console.error(x);alert('রিপোর্ট বানানো যায়নি: '+(x&&x.message?x.message:String(x))+(typeof html2pdf==='undefined'?' [PDF লাইব্রেরি লোড হয়নি, html2pdf.bundle.min.js ফাইল চেক করুন]':''))}
  finally{w.remove()}
 }
 function repCSV(){const L=['type,name,invoices,cartons,amount'];Object.keys(RPd).forEach(k=>L.push(['product',k,'',RPd[k].q,RPd[k].a].map(qt).join(',')));Object.keys(RDd).forEach(k=>L.push(['distributor',k,RDd[k].n,'',RDd[k].a].map(qt).join(',')));Object.keys(ROd).forEach(k=>L.push(['officer',k,ROd[k].n,'',ROd[k].a].map(qt).join(',')));
