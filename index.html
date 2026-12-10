@@ -274,7 +274,7 @@ label{font-size:12px}
 <h2 style="margin-top:14px">পণ্য অনুযায়ী</h2><div id="rprod"></div>
 <h2 style="margin-top:14px">ডিস্ট্রিবিউটর অনুযায়ী</h2><div id="rdis"></div>
 <h2 style="margin-top:14px">এসও / এএসও অনুযায়ী</h2><div id="roff"></div>
-<div class="row" style="margin-top:12px"><button onclick="repCSV()">রিপোর্ট CSV ডাউনলোড</button></div></div></div>
+<div class="row" style="margin-top:12px"><button class="p" onclick="repPDF()">রিপোর্ট পিডিএফ ডাউনলোড করুন</button><button onclick="repCSV()">রিপোর্ট CSV ডাউনলোড</button></div></div></div>
 </section>
 <section id="v-his" class="view no"><h1>ইনভয়েসের ইতিহাস</h1>
 <div class="card"><div id="hpanel"><input id="hq" placeholder="🔍 ইনভয়েস নং, ক্রেতা বা তারিখ দিয়ে খুঁজুন" oninput="HL=60;renderHist()">
@@ -501,6 +501,49 @@ $('#rsum').innerHTML=[['মোট বিক্রি','৳ '+fmt(net)],['আদ�
 $('#rprod').innerHTML=tbl(['পণ্য','কার্টন','টাকা'],Object.keys(P).sort((x,y)=>P[y].a-P[x].a).map(k=>[e(k),fmt(P[k].q),fmt(P[k].a)]),1)+(Object.keys(P).length?'<div style="color:var(--mut);font-size:12px;margin-top:4px">পণ্য অনুযায়ী টাকায় ডিসকাউন্ট ধরা হয়নি</div>':'');
 $('#rdis').innerHTML=tbl(['ডিস্ট্রিবিউটর','ইনভয়েস','টাকা'],Object.keys(Q).sort((x,y)=>Q[y].a-Q[x].a).map(k=>[e(k),Q[k].n,fmt(Q[k].a)]),1);
 $('#roff').innerHTML=tbl(['এসও / এএসও','ইনভয়েস','টাকা'],Object.keys(RO).sort((x,y)=>RO[y].a-RO[x].a).map(k=>[e(k),RO[k].n,fmt(RO[k].a)]),1)}
+/* ===== A4 রিপোর্ট পিডিএফ (প্রতিষ্ঠান প্রধানের জন্য) ===== */
+async function repPDF(){
+ renderRep();
+ const k=RF||'m';
+ const T={t:'দৈনিক',w:'সাপ্তাহিক',m:'মাসিক',l:'গত মাসের',a:'সামগ্রিক'}[k]||'';
+ const f1=$('#rf1').value,f2=$('#rf2').value;
+ const dt=v=>v?v.split('-').reverse().join('/'):'';
+ const period=(f1||f2)?(dt(f1)||'শুরু')+' থেকে '+(dt(f2)||'আজ'):'প্রথম ইনভয়েস থেকে আজ পর্যন্ত';
+ const sum=[...document.querySelectorAll('#rsum .stat')].map(x=>[x.querySelector('small').textContent,x.querySelector('b').textContent]);
+ const tb=(h,rows,tot)=>`<table><thead><tr>${h.map((x,j)=>`<th style="text-align:${j?'right':'left'}">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,j)=>`<td style="text-align:${j?'right':'left'}">${c}</td>`).join('')}</tr>`).join('')}${tot?`<tr class="tt">${tot.map((c,j)=>`<td style="text-align:${j?'right':'left'}">${c}</td>`).join('')}</tr>`:''}</tbody></table>`;
+ const pk=Object.keys(RPd).sort((x,y)=>RPd[y].a-RPd[x].a);
+ const pq=pk.reduce((z,x)=>z+RPd[x].q,0),pa=pk.reduce((z,x)=>z+RPd[x].a,0);
+ const dk=Object.keys(RDd).sort((x,y)=>RDd[y].a-RDd[x].a);
+ const dn=dk.reduce((z,x)=>z+RDd[x].n,0),da=dk.reduce((z,x)=>z+RDd[x].a,0);
+ const ok=Object.keys(ROd).sort((x,y)=>ROd[y].a-ROd[x].a);
+ const on=ok.reduce((z,x)=>z+ROd[x].n,0),oa=ok.reduce((z,x)=>z+ROd[x].a,0);
+ const html=`<style>.rp table{width:100%;border-collapse:collapse;margin:2px 0 4px;font-size:11.5px}.rp th,.rp td{border:1px solid #9aa89f;padding:4px 6px}.rp th{background:#e6efe9}.rp .tt td{font-weight:700;background:#f4f7f4}.rp tr,.rp h3{page-break-inside:avoid}</style>
+<div class="rp" style="font-family:'Hind Siliguri',sans-serif;color:#111;background:#fff;padding:10mm 12mm;width:186mm;font-size:12px;line-height:1.45">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #1f6b45;padding-bottom:8px">
+ <div><div style="font-size:20px;font-weight:700;color:#1f6b45">${e(S.co||'Yakul Agro Chemicals')}</div><div style="color:#555">${e(S.addr||'')}${S.mob?' · মোবাইল: '+e(S.mob):''}</div></div>
+ <div style="text-align:right"><div style="font-size:16px;font-weight:700">${T} বিক্রয় প্রতিবেদন</div><div style="color:#555">সময়কাল: ${period}</div></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin:12px 0">${sum.map(([a,b])=>`<div style="border:1px solid #d3dcd4;border-radius:6px;padding:6px 8px"><div style="font-size:10.5px;color:#555">${a}</div><div style="font-size:13.5px;font-weight:700">${b}</div></div>`).join('')}</div>
+<h3 style="font-size:13px;margin:12px 0 2px;color:#1f6b45">১. পণ্য অনুযায়ী বিক্রি</h3>
+${pk.length?tb(['পণ্য','কার্টন','টাকা'],pk.map(x=>[e(x),fmt(RPd[x].q),fmt(RPd[x].a)]),['মোট',fmt(pq),fmt(pa)]):'<div>এই সময়ে কোনো বিক্রি নেই</div>'}
+<div style="color:#555;font-size:10.5px">পণ্য অনুযায়ী টাকায় ডিসকাউন্ট ধরা হয়নি</div>
+<h3 style="font-size:13px;margin:12px 0 2px;color:#1f6b45">২. ডিস্ট্রিবিউটর অনুযায়ী</h3>
+${dk.length?tb(['ডিস্ট্রিবিউটর','ইনভয়েস','টাকা'],dk.map(x=>[e(x),RDd[x].n,fmt(RDd[x].a)]),['মোট',dn,fmt(da)]):'<div>এই সময়ে কোনো ইনভয়েস নেই</div>'}
+<h3 style="font-size:13px;margin:12px 0 2px;color:#1f6b45">৩. এসও / এএসও অনুযায়ী</h3>
+${ok.length?tb(['এসও / এএসও','ইনভয়েস','টাকা'],ok.map(x=>[e(x),ROd[x].n,fmt(ROd[x].a)]),['মোট',on,fmt(oa)]):'<div>এই সময়ে কোনো ইনভয়েস নেই</div>'}
+<div style="margin-top:8mm;font-size:10.5px;color:#555">প্রস্তুতের তারিখ: ${today()}</div>
+<div style="display:flex;justify-content:space-between;margin-top:18mm;font-size:12px;text-align:center">
+ <div style="width:45%;border-top:1px solid #333;padding-top:4px">প্রস্তুতকারীর স্বাক্ষর ও নাম</div>
+ <div style="width:45%;border-top:1px solid #333;padding-top:4px">প্রতিষ্ঠান প্রধানের স্বাক্ষর ও তারিখ</div>
+</div></div>`;
+ const w=document.createElement('div');w.style.cssText='position:absolute;left:0;top:0;background:#fff;z-index:99999;width:210mm;overflow:hidden';w.innerHTML=html;document.body.appendChild(w);
+ /* একটি A4 পাতায় ফিট করা: বড় তালিকা হলে পুরো পাতা আনুপাতিকভাবে ছোট করা হয় */
+ const rp=w.querySelector('.rp'),RH=rp.offsetHeight,MAXH=1100;
+ if(RH>MAXH){const sc=MAXH/RH;rp.style.transform='scale('+sc+')';rp.style.transformOrigin='top center';w.style.height=Math.floor(RH*sc)+'px'}
+ try{await html2pdf().set({margin:0,filename:'report-'+({t:'daily',w:'weekly',m:'monthly',l:'last-month',a:'all'}[k]||'report')+'-'+today().replace(/\./g,'-')+'.pdf',image:{type:'jpeg',quality:0.98},html2canvas:{scale:2,backgroundColor:'#fff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).from(w).save()}
+ catch(x){alert('PDF বানানো যায়নি। আবার চেষ্টা করুন।')}
+ finally{w.remove()}
+}
 function repCSV(){const L=['type,name,invoices,cartons,amount'];Object.keys(RPd).forEach(k=>L.push(['product',k,'',RPd[k].q,RPd[k].a].map(qt).join(',')));Object.keys(RDd).forEach(k=>L.push(['distributor',k,RDd[k].n,'',RDd[k].a].map(qt).join(',')));Object.keys(ROd).forEach(k=>L.push(['officer',k,ROd[k].n,'',ROd[k].a].map(qt).join(',')));
 dl('\ufeff'+L.join('\r\n'),'report-'+today().replace(/\./g,'-')+'.csv','text/csv;charset=utf-8')}
 function stor(){let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);n+=k.length+(localStorage.getItem(k)||'').length}}catch(x){}
