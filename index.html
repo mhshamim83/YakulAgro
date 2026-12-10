@@ -536,11 +536,13 @@ ${ok.length?tb(['এসও / এএসও','ইনভয়েস','টাকা
  <div style="width:45%;border-top:1px solid #333;padding-top:4px">প্রস্তুতকারীর স্বাক্ষর ও নাম</div>
  <div style="width:45%;border-top:1px solid #333;padding-top:4px">প্রতিষ্ঠান প্রধানের স্বাক্ষর ও তারিখ</div>
 </div></div>`;
- const w=document.createElement('div');w.style.cssText='position:absolute;left:0;top:0;background:#fff;z-index:99999;width:210mm;overflow:hidden';w.innerHTML=html;document.body.appendChild(w);
+ scrollTo(0,0);const w=document.createElement('div');w.style.cssText='position:absolute;left:0;top:0;background:#fff;z-index:99999;width:210mm;overflow:hidden';w.innerHTML=html;document.body.appendChild(w);await new Promise(r=>setTimeout(r,200));
  /* একটি A4 পাতায় ফিট করা: বড় তালিকা হলে পুরো পাতা আনুপাতিকভাবে ছোট করা হয় */
  const rp=w.querySelector('.rp'),RH=rp.offsetHeight,MAXH=1100;
  if(RH>MAXH){const sc=MAXH/RH;rp.style.transform='scale('+sc+')';rp.style.transformOrigin='top center';w.style.height=Math.floor(RH*sc)+'px'}
- try{await html2pdf().set({margin:0,filename:'report-'+({t:'daily',w:'weekly',m:'monthly',l:'last-month',a:'all'}[k]||'report')+'-'+today().replace(/\./g,'-')+'.pdf',image:{type:'jpeg',quality:0.98},html2canvas:{scale:2,backgroundColor:'#fff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).from(w).save()}
+ try{const jp={unit:'mm',format:'a4',orientation:'portrait'};
+ const cv=await html2pdf().set({margin:0,html2canvas:{scale:2,backgroundColor:'#fff',scrollX:0,scrollY:0},jsPDF:jp}).from(w).toCanvas().get('canvas');
+ await html2pdf().set({margin:0,filename:'report-'+({t:'daily',w:'weekly',m:'monthly',l:'last-month',a:'all'}[k]||'report')+'-'+today().replace(/\./g,'-')+'.pdf',image:{type:'jpeg',quality:0.98},jsPDF:jp}).from(cv,'canvas').save()}
  catch(x){alert('PDF বানানো যায়নি। আবার চেষ্টা করুন।')}
  finally{w.remove()}
 }
