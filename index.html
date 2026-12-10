@@ -243,6 +243,8 @@ label{font-size:12px}
 .card{padding:10px 12px}
 .sortbar{margin:10px 0 12px}.sortlbl{font-size:12px;font-weight:700;color:var(--mut);margin-bottom:5px}.seg{display:flex;border:1px solid var(--acc);border-radius:6px;overflow:hidden;background:var(--card)}.seg button{flex:1 1 0;min-width:0;border:0;border-radius:0;padding:7px 1px;font-size:12px;line-height:1.25;background:transparent;color:var(--acc);font-weight:600;text-align:center}.seg button+button{border-left:1px solid var(--acc)}.seg button.on{background:var(--acc);color:var(--ai);font-weight:700}
 .drow{display:flex;align-items:center;justify-content:flex-start;gap:6px;flex-wrap:nowrap;margin-bottom:10px}.drow .dtit{margin:0 6px 0 0;font-size:15px;white-space:nowrap;flex:0 0 auto}.drow .chipb{flex:0 0 auto;padding:4px 7px;font-size:12px;white-space:nowrap}#dlgd{margin-left:auto;flex:0 0 auto}#dlgd .lgd{margin:0;white-space:nowrap;gap:6px;font-size:11px}#dlgd .lgd i{width:8px;height:8px;margin-right:4px}
+@media (max-width:700px){header.top{gap:6px;padding:6px 10px}header.top img{height:26px}header.top>div{flex:1;min-width:0}header.top b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;line-height:1.2}header.top small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;line-height:1.2;margin-top:2px}#setb,#thm{width:28px;height:28px}#setb svg,#thm svg{width:15px;height:15px}#sdot{width:9px;height:9px}}
+.acts{display:grid;grid-template-columns:repeat(6,auto);gap:8px;flex:0 1 auto;margin-left:auto}.acts .t3{grid-column:span 2;white-space:nowrap}.acts .b3{grid-column:span 3;white-space:nowrap;border:0;color:#fff;font-weight:700}.acts .bp{background:#c0392b}.acts .bi{background:#1f6b45}
 </style></head><body class="td">
 <header class="top no"><img id="hlogo" alt=""><div style="flex:1"><b id="hco"></b><small>ইনভয়েস ও ডিস্ট্রিবিউটর ম্যানেজার</small></div><button id="setb" class="thbtn" onclick="tab('s')" title="সেটিংস" aria-label="সেটিংস"><span class="cnt" id="cn_s"></span><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button><button id="thm" class="thbtn" onclick="togTheme()" title="ডার্ক / লাইট মোড" aria-label="ডার্ক / লাইট মোড"></button><span id="sdot" class="sdot s_off" onclick="tab('s')" title="সিঙ্ক"></span></header>
 <div class="app">
@@ -260,7 +262,7 @@ label{font-size:12px}
 <h2>প্রিভিউ</h2></div>
 <div id="rcol"><div class="seg no ors" id="oseg"><button data-o="l" onclick="setOri('l')">▭ ল্যান্ডস্কেপ</button><button data-o="p" onclick="setOri('p')">▯ পোর্ট্রেট</button></div><div id="pv"><div id="sheet"></div></div>
 <div class="no" style="height:12px"></div>
-<div class="bar no"><b id="tt">৳ 0</b><button onclick="nw()">নতুন</button><button onclick="saveOnly()">💾 সেভ</button><button onclick="doPrint()">প্রিন্ট</button><button class="p" style="margin-left:auto" onclick="pdf()">PDF ডাউনলোড</button></div></div>
+<div class="bar no"><b id="tt">৳ 0</b><div class="acts"><button class="t3" onclick="nw()">নতুন</button><button class="t3" onclick="saveOnly()">💾 সেভ</button><button class="t3" onclick="doPrint()">প্রিন্ট</button><button class="b3 bp" onclick="pdf()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>পিডিএফ</button><button class="b3 bi" onclick="imgInv()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>ছবি</button></div></div></div>
 </section>
 <section id="v-dash" class="view no"><h1>ড্যাশবোর্ড</h1>
 <div class="row" style="margin-bottom:12px"><button class="p" onclick="nw();tab('i')">+ নতুন ইনভয়েস</button><button onclick="openDM('pay')">💰 পেমেন্ট নিন</button></div>
@@ -570,6 +572,16 @@ const jp={unit:'mm',format:'a4',orientation:pt?'portrait':'landscape'};
 const cv=await html2pdf().set({margin:0,html2canvas:{scale:2,backgroundColor:'#fff'},jsPDF:jp}).from(c).toCanvas().get('canvas');
 await html2pdf().set({margin:0,filename:nm,image:{type:'jpeg',quality:0.98},jsPDF:jp}).from(cv,'canvas').save();w.remove();fit()}
 catch(x){w.remove();alert('PDF বানানো যায়নি। "প্রিন্ট" চেপে Save as PDF করুন।')}}
+async function imgInv(){if(!await save())return;scrollTo(0,0);lay();
+const pt=OR==='p',w=document.createElement('div');w.style.cssText='position:absolute;left:0;top:0;background:#fff;z-index:99999;padding:0;width:'+(pt?210:297)+'mm';
+const c=$('#sheet').cloneNode(true);c.style.zoom=1;c.style.margin='0';c.style.boxShadow='none';w.appendChild(c);document.body.appendChild(w);
+const nm='Invoice-'+I.no+'-'+String(I.dname||'').trim().replace(/[^\w\u0980-\u09FF]+/g,'_').slice(0,30)+'.png';
+try{
+const jp={unit:'mm',format:'a4',orientation:pt?'portrait':'landscape'};
+const cv=await html2pdf().set({margin:0,html2canvas:{scale:2,backgroundColor:'#fff'},jsPDF:jp}).from(c).toCanvas().get('canvas');
+w.remove();fit();
+cv.toBlob(b=>{if(!b){alert('ছবি বানানো যায়নি।');return}const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)},'image/png')}
+catch(x){w.remove();fit();alert('ছবি বানানো যায়নি। "প্রিন্ট" চেপে Save as PDF করুন।')}}
 const CH=['no','date','dname','daddr','prop','dcont','perm','driver','so','soc','disc','p','a','k','pr','q','x','pay','adv','pamt','pref','pnote','pty'],IT=['p','a','k','pr','q'];
 const qt=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
 function dl(txt,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
