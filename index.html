@@ -536,12 +536,12 @@ ${ok.length?tb(['এসও / এএসও','ইনভয়েস','টাকা
  <div style="width:45%;border-top:1px solid #333;padding-top:4px">প্রস্তুতকারীর স্বাক্ষর ও নাম</div>
  <div style="width:45%;border-top:1px solid #333;padding-top:4px">প্রতিষ্ঠান প্রধানের স্বাক্ষর ও তারিখ</div>
 </div></div>`;
- scrollTo(0,0);const w=document.createElement('div');w.style.cssText='position:absolute;left:0;top:0;background:#fff;z-index:99999;width:210mm;overflow:hidden';w.innerHTML=html;document.body.appendChild(w);await new Promise(r=>setTimeout(r,200));
+ scrollTo(0,0);const w=document.createElement('div');w.style.cssText='position:fixed;left:0;top:0;background:#fff;z-index:99999;width:210mm;margin:0;padding:0;';w.innerHTML=html;document.body.appendChild(w);await new Promise(r=>setTimeout(r,200));
  /* একটি A4 পাতায় ফিট করা: বড় তালিকা হলে পুরো পাতা আনুপাতিকভাবে ছোট করা হয় */
- const rp=w.querySelector('.rp'),RH=rp.offsetHeight,MAXH=1100;
+ const rp=w.querySelector('.rp');let RH=rp.offsetHeight,MAXH=1100;if(!RH)throw new Error('রিপোর্টের উচ্চতা শূন্য দেখাচ্ছে');
  if(RH>MAXH){const sc=MAXH/RH;rp.style.transform='scale('+sc+')';rp.style.transformOrigin='top center';w.style.height=Math.floor(RH*sc)+'px'}
  try{const jp={unit:'mm',format:'a4',orientation:'portrait'};
- const cv=await html2pdf().set({margin:0,html2canvas:{scale:2,backgroundColor:'#fff',scrollX:0,scrollY:0},jsPDF:jp}).from(w).toCanvas().get('canvas');
+ const cv=await html2pdf().set({margin:0,html2canvas:{scale:2,backgroundColor:'#fff',scrollX:0,scrollY:0,windowWidth:w.offsetWidth,windowHeight:w.offsetHeight,width:w.offsetWidth,height:w.offsetHeight},jsPDF:jp}).from(w).toCanvas().get('canvas');
  const cx=cv.getContext('2d'),px=cx.getImageData(0,0,cv.width,cv.height).data;let ink=0;for(let q=0;q<px.length;q+=4*97){if(px[q]<245||px[q+1]<245||px[q+2]<245){ink++;break}}
  if(!ink){alert('রিপোর্টের ছবি ফাঁকা এসেছে। পেজ রিলোড করে আবার চেষ্টা করুন।');return}
  const fn='report-'+({t:'daily',w:'weekly',m:'monthly',l:'last-month',a:'all'}[k]||'report')+'-'+today().replace(/\./g,'-');
