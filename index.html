@@ -757,8 +757,11 @@ function pickO(){const j=ofind(I.so);if(j>=0){I.so=MO[j].n;I.soc=MO[j].m||I.soc|
 function selO(i){const o=MO[i];if(!o)return;I.so=o.n;I.soc=o.m||'';renderForm();draw();toast('এএসএমের তথ্য বসানো হয়েছে')}
 function pickD(){const j=dfind(I.dname);if(j>=0){fillD(D[j]);toast('তালিকা থেকে তথ্য বসানো হয়েছে')}}
 function renderDP(){const t=($('#dps').value||'').trim().toLowerCase();
+if(DMm==='pay'){const L=allDue().filter(x=>x.due>0&&(!t||nk(x.name).indexOf(t)>=0)).sort((a,b)=>b.due-a.due);
+$('#dpl').innerHTML=L.length?L.map(x=>`<div class="prow" data-n="${e(x.name)}" onclick="selDueName(this.dataset.n)"><div><b>${e(x.name||'(নাম নেই)')}</b><small>${x.n}টি ইনভয়েসে বাকি</small></div><b style="color:var(--bad);white-space:nowrap">৳ ${fmt(x.due)}</b></div>`).join(''):'<div style="color:var(--mut);padding:10px">'+(t?'কিছু পাওয়া যায়নি':'কারও কোনো বাকি নেই')+'</div>';return}
 const L=D.map((d,i)=>[d,i]).filter(([d])=>!t||(d.n+' '+d.p+' '+d.m+' '+d.a).toLowerCase().includes(t));
 $('#dpl').innerHTML=L.length?L.map(([d,i])=>`<div class="prow" onclick="selD(${i})"><div><b>${e(d.n)}</b><small>${[d.p,d.m,d.a].filter(Boolean).map(e).join(' · ')}</small></div><span class="tick">›</span></div>`).join(''):'<div style="color:var(--mut);padding:10px">'+(D.length?'কিছু পাওয়া যায়নি':'ডিস্ট্রিবিউটর তালিকা খালি। ইনভয়েসে নাম লিখে সেভ করলেই নিজে যোগ হবে, অথবা ডিস্ট্রিবিউটর ট্যাব থেকে যোগ করুন')+'</div>'}
+function selDueName(n){closeDM();openL(n)}
 let DMm='inv';
 function openDM(m){DMm=m||'inv';$('#mo2').classList.add('on');$('#dps').value='';renderDP()}
 function closeDM(){$('#mo2').classList.remove('on')}
