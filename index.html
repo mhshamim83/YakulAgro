@@ -831,10 +831,18 @@ function stmPrint(){$('#lprint').innerHTML=shtml(LD);document.body.classList.add
 addEventListener('afterprint',()=>document.body.classList.remove('stm'));
 /* ---------- Ledger (khatiyan): running balance per distributor ---------- */
 function lgEntries(name){const k=nk(name),out=[];
-H.forEach(h=>{if(h.x||nk(h.dname)!==k)return;const d=pd(h.date);if(!d)return;const t=+h.total||0;
- if(h.pay==='credit'){out.push({d,date:h.date,ord:0,no:+h.no||0,inv:'#'+h.no,mrn:'',method:'',pay:0,bonus:0,dr:t,cr:0});const av=Math.min(+h.adv||0,t);if(av>0)out.push({d,date:h.date,ord:1,no:+h.no||0,inv:'#'+h.no,mrn:'',method:'অগ্রিম',pay:av,bonus:0,dr:0,cr:av})}});
-PY.forEach(y=>{if(nk(y.dn)!==k)return;const d=pd(y.date);if(!d)return;const amt=+y.amt||0,bon=+y.bonus||0,pay=r2(amt-bon);
- out.push({d,date:y.date,ord:2,no:0,inv:y.ref?'#'+String(y.ref).split('|')[0]:'সাধারণ',mrn:y.mrn||'',method:y.method||'নগদ',pay,bonus:bon,dr:0,cr:amt,note:y.note||''})});
+const ivs=H.filter(h=>!h.x&&nk(h.dname)===k&&pd(h.date)).sort((a,b)=>(pd(a.date)-pd(b.date))||((parseInt(a.no)||0)-(parseInt(b.no)||0)));
+const rem={};ivs.forEach(h=>{const t=+h.total||0;rem[h.no]=t-Math.min(+h.adv||0,t)});
+ivs.forEach(h=>{const d=pd(h.date),t=+h.total||0;
+ if(h.pay==='credit'){out.push({d,date:h.date,ord:0,no:+h.no||0,inv:'#'+h.no,mrn:'',method:'',pay:0,bonus:0,dr:t,cr:0});const av=Math.min(+h.adv||0,t);if(av>0)out.push({d,date:h.date,ord:1,no:+h.no||0,inv:'#'+h.no,mrn:'',method:'অগ্রিম',pay:av,bonus:0,dr:0,cr:av})}
+ else if(t>0){out.push({d,date:h.date,ord:0,no:+h.no||0,inv:'#'+h.no,mrn:'',method:'',pay:0,bonus:0,dr:t,cr:0});out.push({d,date:h.date,ord:1,no:+h.no||0,inv:'#'+h.no,mrn:'',method:'নগদ',pay:t,bonus:0,dr:0,cr:t})}});
+// payments in date order; each one is matched to the invoice(s) it settles
+const ps=PY.filter(y=>nk(y.dn)===k&&pd(y.date)).sort((a,b)=>(pd(a.date)-pd(b.date)));
+ps.forEach(y=>{const amt=+y.amt||0,bon=+y.bonus||0,pay=r2(amt-bon),touched=[];let left=amt;
+ if(y.ref){const no=String(y.ref).split('|')[0];if(rem[no]!==undefined&&rem[no]>0){const x=Math.min(left,rem[no]);rem[no]-=x;left-=x;touched.push('#'+no)}}
+ for(const h of ivs){if(left<=0)break;if(rem[h.no]>0){const x=Math.min(left,rem[h.no]);rem[h.no]-=x;left-=x;if(!touched.includes('#'+h.no))touched.push('#'+h.no)}}
+ if(left>0&&!touched.length)touched.push('অগ্রিম');
+ out.push({d:pd(y.date),date:y.date,ord:2,no:0,inv:touched.join(', ')||'-',mrn:y.mrn||'',method:y.method||'নগদ',pay:r2(pay),bonus:bon,dr:0,cr:amt,note:y.note||''})});
 out.sort((a,b)=>(a.d-b.d)||(a.ord-b.ord)||(a.no-b.no));return out}
 function lgRange(){const f=$('#lgf').value,t=$('#lgt').value;return {a:f?new Date(f+'T00:00:00'):null,b:t?new Date(t+'T00:00:00'):null}}
 function lgAll(){$('#lgf').value='';$('#lgt').value='';renderLG()}
