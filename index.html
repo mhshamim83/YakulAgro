@@ -469,7 +469,7 @@ if(total()>5e6&&!confirm('মোট টাকা ৳ '+fmt(total())+' — অন
 function save0(){
 autoD();autoO();I._s=1;
 I.total=total();const rec=JSON.parse(JSON.stringify(I));const j=H.findIndex(h=>h.no===I.no&&h.date===I.date);
-if(j>=0)H[j]=rec;else H.unshift(rec);
+if(j>=0)H[j]=rec;else{const f=invFP(rec);if(H.some(h=>invFP(h)===f)){toast('এই ইনভয়েসটি আগেই সেভ আছে, নতুন করে যোগ হয়নি');return}H.unshift(rec)}
 const n=parseInt(I.no);if(n>=ld('inv_next',1))sv('inv_next',n+1);
 sv('inv_hist',H);sv('inv_cat',C);renderHist();$('#cat').innerHTML=Object.keys(C).map(k=>`<option value="${e(k)}">`).join('');
 refreshP();
@@ -916,8 +916,11 @@ const gone=[];COLLS.forEach(c=>{Object.keys(BASE[c]||{}).forEach(k=>{if(L[c][k]!
 if(gone.length>5){gone.forEach(([c,k])=>setB(c,k,''));toast('ক্লাউডের ডেটা কমে গেছে, আপনার ফোনের ডেটা আবার ক্লাউডে তোলা হচ্ছে')}
 COLLS.forEach(c=>{const ks=new Set([...Object.keys(L[c]),...Object.keys(BASE[c]||{}),...Object.keys(CL[c]||{})]);ks.forEach(k=>{if(only&&!only.has(c+'/'+k))return;recKey(c,k,L,ops)})});
 applyQ();flush(ops)}
+function invFP(h){const it=(h.items||[]).map(x=>[x.p,x.a,x.k,String(x.pr),String(x.q)].map(v=>String(v==null?'':v).trim()));
+return JSON.stringify([String(h.no),String(h.date),String(h.dname||'').trim(),String(h.prop||''),String(h.dcont||''),String(h.daddr||''),String(h.perm||''),String(h.driver||''),String(h.disc||''),String(h.pay||''),String(h.adv||''),String(h.total||''),!!h.x,it])}
+function dedupInv(list){const seen=new Set();let dropped=0;const out=[];list.forEach(h=>{const f=invFP(h);if(seen.has(f)){dropped++;return}seen.add(f);out.push(h)});return {list:out,dropped}}
 function applyQ(){if(!APPQ.length)return;const by={};APPQ.forEach(x=>{(by[x[0]]=by[x[0]]||[]).push([x[1],x[2]])});APPQ=[];
-if(by.invoices){const m=new Map(H.map(h=>[ik(h),h]));by.invoices.forEach(([k,v])=>{if(v==null)m.delete(k);else m.set(k,fixInv(v))});H=[...m.values()].sort(newer);rawS('inv_hist',H)}
+if(by.invoices){const m=new Map(H.map(h=>[ik(h),h]));by.invoices.forEach(([k,v])=>{if(v==null)m.delete(k);else m.set(k,fixInv(v))});H=[...m.values()].sort(newer);const dd=dedupInv(H);if(dd.dropped){H=dd.list;setTimeout(()=>recAll(null),60)}rawS('inv_hist',H)}
 if(by.payments){const m=new Map(PY.map(y=>[pk(y),y]));by.payments.forEach(([k,v])=>{if(v==null)m.delete(k);else m.set(k,v)});PY=[...m.values()];rawS('inv_pay',PY)}
 if(by.products){const m=new Map(Object.keys(C).map(n=>[ek(n),n]));by.products.forEach(([k,v])=>{const old=m.get(k);if(v==null){if(old!==undefined)delete C[old]}else{if(old!==undefined&&old!==v.n)delete C[old];(()=>{const o={a:v.a||'',k:v.k||'',pr:v.pr||'',t:v.t};if(v.ty)o.ty=v.ty;C[v.n]=o})()}});C=orderC(C);rawS('inv_cat',C)}
 if(by.distributors){const m=new Map(D.map(d=>[ek(nk(d.n)),d]));by.distributors.forEach(([k,v])=>{if(v==null)m.delete(k);else m.set(k,{n:v.n,p:v.p||'',m:v.m||'',a:v.a||'',t:v.t})});D=[...m.values()].sort((a,b)=>(a.t||0)-(b.t||0));rawS('inv_dist',D)}
