@@ -832,10 +832,12 @@ addEventListener('afterprint',()=>document.body.classList.remove('stm'));
 /* ---------- Ledger (khatiyan): running balance per distributor ---------- */
 function lgEntries(name){const k=nk(name),out=[];
 const ivs=H.filter(h=>!h.x&&nk(h.dname)===k&&pd(h.date)).sort((a,b)=>(pd(a.date)-pd(b.date))||((parseInt(a.no)||0)-(parseInt(b.no)||0)));
-const rem={};ivs.forEach(h=>{const t=+h.total||0;rem[h.no]=t-Math.min(+h.adv||0,t)});
-ivs.forEach(h=>{const d=pd(h.date),t=+h.total||0;
- if(h.pay==='credit'){out.push({d,date:h.date,ord:0,no:+h.no||0,inv:'#'+h.no,mrn:'',method:'',pay:0,bonus:0,dr:t,cr:0});const av=Math.min(+h.adv||0,t);if(av>0)out.push({d,date:h.date,ord:1,no:+h.no||0,inv:'#'+h.no,mrn:'',method:'অগ্রিম',pay:av,bonus:0,dr:0,cr:av})}
- else if(t>0){out.push({d,date:h.date,ord:0,no:+h.no||0,inv:'#'+h.no,mrn:'',method:'',pay:0,bonus:0,dr:t,cr:0});out.push({d,date:h.date,ord:1,no:+h.no||0,inv:'#'+h.no,mrn:'',method:'নগদ',pay:t,bonus:0,dr:0,cr:t})}});
+const rem={};ivs.forEach(h=>{if(h.pay!=='credit')return;const t=+h.total||0;rem[h.no]=t-Math.min(+h.adv||0,t)});
+ivs.forEach(h=>{const d=pd(h.date),t=+h.total||0,av=h.pay==='credit'?Math.min(+h.adv||0,t):t;
+ if(t<=0)return;
+ if(av>=t){out.push({d,date:h.date,ord:0,no:+h.no||0,inv:'#'+h.no,mrn:'',method:h.pay==='credit'?'অগ্রিম':'নগদ',pay:t,bonus:0,dr:t,cr:t});return}
+ out.push({d,date:h.date,ord:0,no:+h.no||0,inv:'#'+h.no,mrn:'',method:'',pay:0,bonus:0,dr:t,cr:0});
+ if(av>0)out.push({d,date:h.date,ord:1,no:+h.no||0,inv:'#'+h.no,mrn:'',method:'অগ্রিম',pay:av,bonus:0,dr:0,cr:av})});
 // payments in date order; each one is matched to the invoice(s) it settles
 const ps=PY.filter(y=>nk(y.dn)===k&&pd(y.date)).sort((a,b)=>(pd(a.date)-pd(b.date)));
 ps.forEach(y=>{const amt=+y.amt||0,bon=+y.bonus||0,pay=r2(amt-bon),touched=[];let left=amt;
