@@ -249,6 +249,7 @@ label{font-size:12px}
 .lpage table.inl th,.lpage table.inl td{border:1px solid #000;padding:4px 6px;vertical-align:middle;overflow-wrap:anywhere}.lpage table.inl th{background:#e6efe9;font-weight:700}
 .dsg{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;background:var(--acc);color:var(--ai);vertical-align:middle}
 .nb{display:inline-block;padding:1px 8px;border-radius:7px;color:#fff;font-weight:700;line-height:1.5}.nb.ng{background:#2fb36b}.nb.nr{background:#e0443a}.nb.nx{background:#8a958f}
+.lgt th,.lgt td{font-size:12px;padding:5px 4px}
 </style></head><body class="td">
 <header class="top no"><img id="hlogo" alt=""><div style="flex:1"><b id="hco"></b><small>ইনভয়েস ও ডিস্ট্রিবিউটর ম্যানেজার</small></div><button id="setb" class="thbtn" onclick="tab('s')" title="সেটিংস" aria-label="সেটিংস"><span class="cnt" id="cn_s"></span><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button><button id="thm" class="thbtn" onclick="togTheme()" title="ডার্ক / লাইট মোড" aria-label="ডার্ক / লাইট মোড"></button><span id="sdot" class="sdot s_off" onclick="tab('s')" title="সিঙ্ক"></span></header>
 <div class="app">
@@ -329,8 +330,13 @@ label{font-size:12px}
 <div class="mo no" id="mo2" onclick="if(event.target===this)closeDM()"><div class="sheet"><div class="row" style="justify-content:space-between;align-items:center"><b>ডিস্ট্রিবিউটর বেছে নিন</b><button onclick="closeDM()">বন্ধ করুন</button></div><input id="dps" placeholder="🔍 নাম, মোবাইল বা ঠিকানা দিয়ে খুঁজুন…" oninput="renderDP()" style="margin-top:8px"><div class="lst" id="dpl"></div></div></div>
 <div class="mo no" id="mo3" onclick="if(event.target===this)closeL()"><div class="sheet" style="max-height:94%"><div class="row" style="justify-content:space-between;align-items:center"><b id="lt">হিসাব</b><button onclick="closeL()">বন্ধ করুন</button></div>
 <div class="lst" id="lb" style="margin-top:10px"><div id="lsum"></div>
-<div class="card" style="box-shadow:none"><h2>নতুন পেমেন্ট</h2><div class="g"><label>টাকার অঙ্ক<input id="pa_" type="number" inputmode="decimal"></label><label>তারিখ<input id="pd_" type="date"></label><label class="w">কোন ইনভয়েসের জন্য<select id="pf_"></select></label><label class="w">নোট (ঐচ্ছিক)<input id="pn_"></label></div><div class="row" style="margin-top:10px"><button class="p" onclick="savePay()">পেমেন্ট সেভ করুন</button></div></div>
+<div class="card" style="box-shadow:none"><h2>নতুন পেমেন্ট</h2><div class="g"><label>টাকার অঙ্ক<input id="pa_" type="number" inputmode="decimal"></label><label>তারিখ<input id="pd_" type="date"></label><label class="w">কোন ইনভয়েসের জন্য<select id="pf_"></select></label><label>মাধ্যম<select id="pm_"><option value="নগদ">নগদ</option><option value="বিকাশ">বিকাশ</option><option value="ড্রাইভার (নগদ)">ড্রাইভার (নগদ)</option><option value="ব্যাংক">ব্যাংক</option></select></label><label>মানি রিসিপ্ট নং<input id="pmr_"></label><label>বোনাস (ঐচ্ছিক)<input id="pb_" type="number" inputmode="decimal"></label><label class="w">নোট (ঐচ্ছিক)<input id="pn_"></label></div><div class="row" style="margin-top:10px"><button class="p" onclick="savePay()">পেমেন্ট সেভ করুন</button></div></div>
 <div id="llist"></div>
+<div class="card" style="box-shadow:none;margin-top:12px"><h2>খতিয়ান (Ledger)</h2>
+<div class="g"><label>থেকে<input id="lgf" type="date" onchange="renderLG()"></label><label>পর্যন্ত<input id="lgt" type="date" onchange="renderLG()"></label></div>
+<div class="row" style="margin-top:8px"><button onclick="lgAll()">সব সময়</button><button onclick="lgMonth()">এই মাস</button></div>
+<div id="lgr" style="margin-top:10px"></div>
+<div class="row" style="margin-top:10px"><button onclick="lgPDF()">খতিয়ান PDF</button><button onclick="lgPrint()">খতিয়ান প্রিন্ট</button></div></div>
 <div class="row" style="margin:14px 0 4px"><button onclick="stmPDF()">A4 হিসাব PDF</button><button onclick="stmPrint()">প্রিন্ট</button></div></div></div></div>
 <div class="mo no" id="mo4"><div class="sheet"><b>লগইন করুন</b><div style="color:var(--mut);font-size:14px;margin-top:4px">মালিক যে ইমেইল ও পাসওয়ার্ড দিয়েছেন সেটা লিখুন।</div><div class="g" style="margin-top:10px"><label class="w">ইমেইল<input id="lg_e" type="email" autocomplete="username"></label><label class="w">পাসওয়ার্ড<input id="lg_p" type="password" autocomplete="current-password"></label></div><div id="lg_err" style="color:var(--bad);margin-top:8px;font-size:14px"></div><div class="row" style="margin-top:12px"><button class="p" onclick="fbDoLogin()">লগইন</button><button onclick="fbHideLogin()">পরে, অফলাইনে চালাব</button></div></div></div>
 <div class="toast no" id="toast"></div>
@@ -800,7 +806,7 @@ const tot=r2(A.reduce((s2,x)=>s2+x.due,0)),cnt=A.filter(x=>x.due>0).length,mo=to
 $('#dsum').innerHTML=[['মোট বাকি','৳ '+fmt(tot)],['বাকিদার',cnt+' জন'],['এই মাসে জমা','৳ '+fmt(r2(mc))]].map(x=>`<div class="stat${/বাকি/.test(x[0])?' red':/জমা/.test(x[0])?' grn':''}"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('');
 $('#dlst2').innerHTML=L.length?L.map(x=>`<div class="h" data-n="${e(x.name)}" onclick="openL(this.dataset.n)" style="cursor:pointer"><div><b>${e(x.name||'(নাম নেই)')}</b><br><small>${x.due>0?x.n+'টি ইনভয়েসে বাকি':'অতিরিক্ত জমা ৳ '+fmt(x.credit)}${x.last?' · শেষ জমা '+e(x.last):''}</small></div><b style="color:${x.due>0?'var(--bad)':'var(--acc)'}">${x.due>0?'৳ '+fmt(x.due):'✓'}</b></div>`).join(''):'<div style="color:var(--mut);padding:8px 0">'+(A.length?'কিছু পাওয়া যায়নি':'এখনো কোনো বাকি নেই। ইনভয়েসে "বাকি" বেছে নিলে এখানে জমা হবে।')+'</div>'}
 let LD='',LRef='';
-function openL(name,ref){LD=name;LRef=ref||'';$('#mo3').classList.add('on');$('#lt').textContent=name||'(নাম নেই)';$('#pa_').value='';$('#pn_').value='';$('#pd_').value=iso(new Date());$('#pf_').value='';renderL();$('#pf_').value=LRef}
+function openL(name,ref){LD=name;LRef=ref||'';$('#mo3').classList.add('on');$('#lt').textContent=name||'(নাম নেই)';$('#pa_').value='';$('#pn_').value='';$('#pd_').value=iso(new Date());$('#pf_').value='';renderL();$('#pf_').value=LRef;renderLG()}
 function closeL(){$('#mo3').classList.remove('on');renderDue();renderHist();cnts()}
 function renderL(){const L=ledger(LD),pv=$('#pf_').value;
 $('#lsum').innerHTML=`<div class="g stats" style="margin-bottom:10px"><div class="stat red"><small>মোট বাকি</small><b>৳ ${fmt(L.due)}</b></div><div class="stat red"><small>বাকি ইনভয়েস</small><b>${L.rows.filter(r=>r.due>0).length}টি</b></div></div>`+(L.credit>0?`<div style="color:var(--acc);font-size:14px;margin-bottom:8px">অতিরিক্ত জমা ৳ ${fmt(L.credit)}। নতুন বাকি ইনভয়েসে এটা নিজে থেকে কাটবে।</div>`:'');
@@ -808,9 +814,9 @@ $('#pf_').innerHTML='<option value="">সাধারণ জমা (সবচে
 $('#pf_').value=pv;if($('#pf_').value!==pv)$('#pf_').value='';
 $('#llist').innerHTML=(L.rows.length?'<h2 style="margin:12px 0 6px">বাকির ইনভয়েস</h2>'+tbl(['ইনভয়েস','মোট','জমা','বাকি'],L.rows.map(r=>['#'+e(r.h.no)+'<br><small style="color:var(--mut)">'+e(r.h.date)+'</small>',fmt(r.tot),fmt(r.paid),r.due>0?'<b style="color:var(--bad)">'+fmt(r.due)+'</b>':'✓'])):'<div style="color:var(--mut);margin:10px 0">এই ডিস্ট্রিবিউটরের কোনো বাকি ইনভয়েস নেই</div>')+(L.pays.length?'<h2 style="margin:14px 0 6px">পেমেন্টের ইতিহাস</h2>'+L.pays.slice().reverse().map(y=>`<div class="h"><div><b>৳ ${fmt(y.amt)}</b> <small style="color:var(--mut)">${e(y.date)}${y.ref?' · #'+e(String(y.ref).split('|')[0]):' · সাধারণ'}${y.note?' · '+e(y.note):''}</small></div><button class="d" onclick="delPay(${y._i})" aria-label="মুছুন">✕</button></div>`).join(''):'')}
 function savePay(){const amt=r2(parseFloat($('#pa_').value)||0);if(amt<=0){alert('টাকার অঙ্ক লিখুন');return}
-PY.push({id:Date.now()+Math.random(),dn:LD,date:fromIso($('#pd_').value),amt:amt,ref:$('#pf_').value||'',note:$('#pn_').value.trim()});sv('inv_pay',PY);
-$('#pa_').value='';$('#pn_').value='';$('#pf_').value='';renderL();renderDue();cnts();toast('৳ '+fmt(amt)+' পেমেন্ট সেভ হয়েছে')}
-function delPay(i){if(confirm('এই পেমেন্টটি মুছবেন?')){PY.splice(i,1);sv('inv_pay',PY);renderL();renderDue();cnts()}}
+const bon=r2(parseFloat($('#pb_').value)||0);PY.push({id:Date.now()+Math.random(),dn:LD,date:fromIso($('#pd_').value),amt:r2(amt+bon),bonus:bon,method:$('#pm_').value||'নগদ',mrn:$('#pmr_').value.trim(),ref:$('#pf_').value||'',note:$('#pn_').value.trim()});sv('inv_pay',PY);
+$('#pa_').value='';$('#pn_').value='';$('#pf_').value='';$('#pb_').value='';$('#pmr_').value='';renderL();renderLG();renderDue();cnts();toast('৳ '+fmt(amt)+' পেমেন্ট সেভ হয়েছে')}
+function delPay(i){if(confirm('এই পেমেন্টটি মুছবেন?')){PY.splice(i,1);sv('inv_pay',PY);renderL();renderLG();renderDue();cnts()}}
 function shtml(dn){const L=ledger(dn),dd=D.find(x=>nk(x.n)===nk(dn))||{},sT=L.rows.reduce((a,r)=>a+r.tot,0),sP=L.rows.reduce((a,r)=>a+r.paid,0);
 const ir=L.rows.map((r,i)=>`<tr><td>${i+1}</td><td>${e(r.h.date)}</td><td>#${e(r.h.no)}</td><td>${fmt(r.tot)}</td><td>${fmt(r.paid)}</td><td>${fmt(r.due)}</td></tr>`).join('');
 const pr=L.pays.map(y=>`<tr><td>${e(y.date)}</td><td>${fmt(y.amt)}</td><td>${y.ref?'#'+e(String(y.ref).split('|')[0]):'General'}</td><td class="l">${e(y.note||'')}</td></tr>`).join('');
@@ -821,6 +827,41 @@ ${pr?`<div style="margin:12px 0 4px;font-weight:700">Payments received</div><tab
 <div style="margin-top:14px;text-align:right;font-size:13px;line-height:1.7">Total Credit Sales: <b>${fmt(r2(sT))}</b><br>Total Received: <b>${fmt(r2(sP))}</b><br><span style="font-size:17px">Total Due: <b>${fmt(L.due)}</b></span>${L.credit>0?'<br>Advance Balance: <b>'+fmt(L.credit)+'</b>':''}</div></div>`}
 function stmPrint(){$('#lprint').innerHTML=shtml(LD);document.body.classList.add('stm');setTimeout(()=>window.print(),150)}
 addEventListener('afterprint',()=>document.body.classList.remove('stm'));
+/* ---------- Ledger (khatiyan): running balance per distributor ---------- */
+function lgEntries(name){const k=nk(name),out=[];
+H.forEach(h=>{if(h.x||nk(h.dname)!==k)return;const d=pd(h.date);if(!d)return;const t=+h.total||0;
+ if(h.pay==='credit'){out.push({d,date:h.date,ord:0,no:+h.no||0,inv:'#'+h.no,mrn:'',method:'',pay:0,bonus:0,dr:t,cr:0});const av=Math.min(+h.adv||0,t);if(av>0)out.push({d,date:h.date,ord:1,no:+h.no||0,inv:'#'+h.no,mrn:'',method:'অগ্রিম',pay:av,bonus:0,dr:0,cr:av})}});
+PY.forEach(y=>{if(nk(y.dn)!==k)return;const d=pd(y.date);if(!d)return;const amt=+y.amt||0,bon=+y.bonus||0,pay=r2(amt-bon);
+ out.push({d,date:y.date,ord:2,no:0,inv:y.ref?'#'+String(y.ref).split('|')[0]:'সাধারণ',mrn:y.mrn||'',method:y.method||'নগদ',pay,bonus:bon,dr:0,cr:amt,note:y.note||''})});
+out.sort((a,b)=>(a.d-b.d)||(a.ord-b.ord)||(a.no-b.no));return out}
+function lgRange(){const f=$('#lgf').value,t=$('#lgt').value;return {a:f?new Date(f+'T00:00:00'):null,b:t?new Date(t+'T00:00:00'):null}}
+function lgAll(){$('#lgf').value='';$('#lgt').value='';renderLG()}
+function lgMonth(){const n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),1),b=new Date(n.getFullYear(),n.getMonth()+1,0);$('#lgf').value=iso(a);$('#lgt').value=iso(b);renderLG()}
+function lgBuild(name){const R=lgRange(),E=lgEntries(name);let bal=0;
+const opening=E.filter(x=>R.a&&x.d<R.a).reduce((z,x)=>z+x.dr-x.cr,0);bal=opening;
+const rows=[];E.forEach(x=>{if(R.a&&x.d<R.a)return;if(R.b&&x.d>R.b)return;bal+=x.dr-x.cr;rows.push(Object.assign({bal:r2(bal)},x))});
+const dr=r2(rows.reduce((z,x)=>z+x.dr,0)),cr=r2(rows.reduce((z,x)=>z+x.cr,0)),bonusT=r2(rows.reduce((z,x)=>z+(x.bonus||0),0));
+return {opening:r2(opening),rows,dr,cr,bonusT,close:r2(bal)}}
+function lgTable(G,L){const f=n=>(n<0?'-':'')+fmt(Math.abs(n));
+return `<div style="overflow-x:auto"><table class="dt cp lgt"><thead><tr><th>তারিখ</th><th>ইনভয়েস নং</th><th style="text-align:right">ইনভয়েসের টাকা</th><th>মানি রিসিপ্ট</th><th>মাধ্যম</th><th style="text-align:right">পেমেন্ট</th><th style="text-align:right">বোনাস</th><th style="text-align:right">ব্যালেন্স</th></tr></thead><tbody>`+
+`<tr><td colspan="7"><b>${L.open}</b></td><td style="text-align:right"><b>${f(G.opening)}</b></td></tr>`+
+G.rows.map(r=>`<tr><td>${e(r.date)}</td><td>${e(r.inv||'')}</td><td style="text-align:right">${r.dr?fmt(r.dr):''}</td><td>${e(r.mrn||'')}</td><td>${e(r.method||'')}</td><td style="text-align:right">${r.pay?fmt(r.pay):''}</td><td style="text-align:right">${r.bonus?fmt(r.bonus):''}</td><td style="text-align:right;color:${r.bal>0?'var(--bad)':'var(--acc)'}">${f(r.bal)}</td></tr>`).join('')+
+`<tr><td colspan="2"><b>${L.total}</b></td><td style="text-align:right"><b>${fmt(G.dr)}</b></td><td colspan="2"></td><td style="text-align:right"><b>${fmt(G.cr-G.bonusT)}</b></td><td style="text-align:right"><b>${fmt(G.bonusT)}</b></td><td style="text-align:right"><b>${f(G.close)}</b></td></tr></tbody></table></div>`}
+function renderLG(){const el=$('#lgr');if(!el||!LD){return}const G=lgBuild(LD);
+el.innerHTML=(G.rows.length||G.opening?lgTable(G,{open:'শুরুর ব্যালেন্স',total:'মোট'}):'<div style="color:var(--mut)">এই সময়ে কোনো লেনদেন নেই</div>')+
+`<div style="margin-top:8px;font-size:13px;color:var(--mut)">${G.close>0?'মোট বাকি ৳ '+fmt(G.close):G.close<0?'অতিরিক্ত জমা ৳ '+fmt(-G.close):'হিসাব সমান (বাকি নেই)'}</div>`}
+function lgHTML(name){const G=lgBuild(name),dd=D.find(x=>nk(x.n)===nk(name))||{},R=lgRange();
+const per=R.a||R.b?`Period: ${R.a?iso(R.a):'শুরু'} to ${R.b?iso(R.b):'আজ'}`:'Period: All';
+const f=n=>(n<0?'-':'')+fmt(Math.abs(n));
+return `<div class="lpage"><div class="lh"><img src="${LOGO}" alt=""><div><div style="font:italic 700 20px 'Times New Roman',serif">${e(S.co)}</div><div style="font-size:14px;font-weight:700">Customer's Ledger Book</div></div><div style="margin-left:auto;text-align:right;font-size:12px">Date: ${today()}<br>${per}</div></div>
+<div style="margin:6px 0 10px;font-size:13px"><b>Customer: ${e(name)}</b>${dd.p?' · Proprietor: '+e(dd.p):''}${dd.m?' · Mobile: '+e(dd.m):''}${dd.a?'<br>'+e(dd.a):''}</div>
+${lgTable(G,{open:'Opening Balance',total:'Total'})}
+<div style="margin-top:12px;text-align:right;font-size:15px"><b>${G.close>0?'Total Due: '+fmt(G.close):G.close<0?'Advance Balance: '+fmt(-G.close):'Balance: Nil'}</b></div></div>`}
+function lgPrint(){if(!LD)return;$('#lprint').innerHTML=lgHTML(LD);document.body.classList.add('stm');setTimeout(()=>window.print(),150)}
+function lgPDF(){if(!LD)return;scrollTo(0,0);const w=document.createElement('div');w.style.cssText='position:absolute;left:0;top:0;width:794px;background:#fff;z-index:99999';
+const c=document.createElement('div');c.style.width='794px';c.innerHTML=lgHTML(LD);w.appendChild(c);document.body.appendChild(w);
+html2pdf().set({margin:10,filename:'Ledger-'+String(LD).trim().replace(/[^\w\u0980-\u09FF]+/g,'_').slice(0,30)+'-'+today().replace(/\./g,'-')+'.pdf',image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,scrollX:0,scrollY:0,windowWidth:794,backgroundColor:'#fff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:'tr'}}).from(c).save().then(()=>w.remove()).catch(x=>{w.remove();alert('PDF বানানো যায়নি। "খতিয়ান প্রিন্ট" চেপে Save as PDF করুন।')})}
+
 function stmPDF(){scrollTo(0,0);const w=document.createElement('div');w.style.cssText='position:absolute;left:0;top:0;width:794px;background:#fff;z-index:99999';
 const c=document.createElement('div');c.style.width='794px';c.innerHTML=shtml(LD);w.appendChild(c);document.body.appendChild(w);
 html2pdf().set({margin:10,filename:'Statement-'+String(LD).trim().replace(/[^\w\u0980-\u09FF]+/g,'_').slice(0,30)+'-'+today().replace(/\./g,'-')+'.pdf',image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,scrollX:0,scrollY:0,windowWidth:794,backgroundColor:'#fff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:'tr'}}).from(c).save().then(()=>w.remove()).catch(x=>{w.remove();alert('PDF বানানো যায়নি। "প্রিন্ট" চেপে Save as PDF করুন।')})}
