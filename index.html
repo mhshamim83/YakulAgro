@@ -130,6 +130,8 @@ body.tb #v-due{display:block}body.to #v-off{display:block}
 select{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:2px}
 .nav button{font-size:9.5px}
 @media print{body.stm #lprint{display:block}body.stm .app{display:none}}
+@page bk{size:A4 landscape;margin:10mm}
+.lpage.bk{page:bk}
 .sdot{width:12px;height:12px;border-radius:50%;background:#9aa;flex:none;cursor:pointer;box-shadow:0 0 0 3px rgba(150,170,160,.2)}
 .s_ok{background:#2fb36b;box-shadow:0 0 0 3px rgba(47,179,107,.25)}.s_pend{background:#f0a020;box-shadow:0 0 0 3px rgba(240,160,32,.25)}.s_conn{background:#8aa;animation:pl 1s infinite}
 .s_login,.s_rules,.s_err{background:#e0443a;box-shadow:0 0 0 3px rgba(224,68,58,.25)}@keyframes pl{50%{opacity:.35}}
@@ -251,7 +253,7 @@ label{font-size:12px}
 .nb{display:inline-block;padding:1px 8px;border-radius:7px;color:#fff;font-weight:700;line-height:1.5}.nb.ng{background:#2fb36b}.nb.nr{background:#e0443a}.nb.nx{background:#8a958f}
 .lgt th,.lgt td{font-size:12px;padding:5px 4px}
 .dnl{cursor:pointer;color:var(--acc);text-decoration:underline;text-decoration-color:transparent;transition:text-decoration-color .15s}.dnl:hover{text-decoration-color:currentColor}.dnl-i{cursor:pointer;font-size:13px;margin-left:2px}
-.lbk th,.lbk td{font-size:11.5px;padding:5px 4px;border:1px solid #000;text-align:left}.lbk th{background:#eee}.lbk .n{text-align:right;white-space:nowrap}
+.lbk{border-collapse:collapse!important;border:0!important}.lbk th,.lbk td{font-size:11.5px;padding:5px 4px;border:1px solid #000!important;text-align:left}.lbk th{background:#eee}.lbk .n{text-align:right;white-space:nowrap}
 </style></head><body class="td">
 <header class="top no"><img id="hlogo" alt=""><div style="flex:1"><b id="hco"></b><small>ইনভয়েস ও ডিস্ট্রিবিউটর ম্যানেজার</small></div><button id="setb" class="thbtn" onclick="tab('s')" title="সেটিংস" aria-label="সেটিংস"><span class="cnt" id="cn_s"></span><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button><button id="thm" class="thbtn" onclick="togTheme()" title="ডার্ক / লাইট মোড" aria-label="ডার্ক / লাইট মোড"></button><span id="sdot" class="sdot s_off" onclick="tab('s')" title="সিঙ্ক"></span></header>
 <div class="app">
@@ -863,20 +865,21 @@ G.rows.map(r=>`<tr><td>${e(r.date)}</td><td>${e(r.inv||'')}</td><td style="text-
 function renderLG(){const el=$('#lgr');if(!el||!LD){return}const G=lgBuild(LD);
 el.innerHTML=(G.rows.length||G.opening?lgTable(G,{open:'শুরুর ব্যালেন্স',total:'মোট'}):'<div style="color:var(--mut)">এই সময়ে কোনো লেনদেন নেই</div>')+
 `<div style="margin-top:8px;font-size:13px;color:var(--mut)">${G.close>0?'মোট বাকি ৳ '+fmt(G.close):G.close<0?'অতিরিক্ত জমা ৳ '+fmt(-G.close):'হিসাব সমান (বাকি নেই)'}</div>`}
+const EN={'নগদ':'Cash','বিকাশ':'bKash','অগ্রিম':'Advance','ড্রাইভার (নগদ)':'Driver (Cash)','ব্যাংক':'Bank'};
 function lgHTML(name){const G=lgBuild(name),dd=D.find(x=>nk(x.n)===nk(name))||{},R=lgRange(),f=n=>(n<0?'-':'')+fmt(Math.abs(n));
 const per=R.a||R.b?`Period: ${R.a?iso(R.a):'Start'} to ${R.b?iso(R.b):'Today'}`:'Period: All';
-const rowsH=G.rows.map(r=>{const cr=r.kind==='credit'?fmt(r.dr):'',ca=r.kind==='cash'?fmt(r.dr):'',pay=(r.kind==='pay'||(r.kind==='credit'&&r.pay))?fmt(r.pay):'';
-return `<tr><td>${e(r.date)}</td><td>${e(r.inv==='-'?'':r.inv)}</td><td class="n">${cr}</td><td class="n">${ca}</td><td>${e(r.mrn||'')}</td><td>${e(r.method||'')}</td><td class="n">${pay}</td><td class="n">${r.bonus?fmt(r.bonus):''}</td><td class="n" style="color:${r.bal>0?'#b3261e':'#1f6b45'}">${f(r.bal)}</td></tr>`}).join('');
-return `<div class="lpage"><div class="lh"><img src="${LOGO}" alt=""><div><div style="font:italic 700 20px 'Times New Roman',serif">${e(S.co)}</div><div style="font-size:14px;font-weight:700">Customer's Ledger Book</div></div><div style="margin-left:auto;text-align:right;font-size:12px">Date: ${today()}<br>${per}</div></div>
+const rowsH=G.rows.map(r=>{const cr=r.kind==='credit'?fmt(r.dr):'',ca=r.kind==='cash'?fmt(r.dr):'',pay=(r.kind==='pay'||r.pay)?fmt(r.pay):'';
+return `<tr><td>${e(r.date)}</td><td>${e(r.inv==='-'?'':r.inv)}</td><td class="n">${cr}</td><td class="n">${ca}</td><td>${e(r.mrn||'')}</td><td>${e(EN[r.method]||r.method||'')}</td><td class="n">${pay}</td><td class="n">${r.bonus?fmt(r.bonus):''}</td><td class="n" style="color:${r.bal>0?'#b3261e':'#1f6b45'}">${f(r.bal)}</td></tr>`}).join('');
+return `<div class="lpage bk"><div class="lh"><img src="${LOGO}" alt=""><div><div style="font:italic 700 20px 'Times New Roman',serif">${e(S.co)}</div><div style="font-size:15px;font-weight:700;letter-spacing:.5px">LEDGER BOOK (Customer's Ledger)</div></div><div style="margin-left:auto;text-align:right;font-size:12px">Date: ${today()}<br>${per}</div></div>
 <div style="margin:6px 0 10px;font-size:13px"><b>Customer's Name &amp; Id: ${e(name)}</b>${dd.p?'<br>Proprietor: '+e(dd.p):''}${dd.m?' · Mobile: '+e(dd.m):''}${dd.a?' · Territory: '+e(dd.a):''}</div>
 <table class="lt lbk"><thead><tr><th>DATE</th><th>INVOICE NO</th><th>CREDIT INVOICE AMOUNT</th><th>CASH INVOICE AMOUNT</th><th>MONEY RECEIPT NO</th><th>PAYMENT MODE</th><th>PAYMENT AMOUNT</th><th>BONUS AMOUNT</th><th>RECEIVABLE AMOUNT</th></tr></thead><tbody>
 <tr><td colspan="8"><b>Opening Balance</b></td><td class="n"><b>${f(G.opening)}</b></td></tr>${rowsH}
-<tr><td colspan="2"><b>Total</b></td><td class="n"><b>${fmt(G.rows.filter(r=>r.kind==='credit').reduce((z,r)=>z+r.dr,0))}</b></td><td class="n"><b>${fmt(G.rows.filter(r=>r.kind==='cash').reduce((z,r)=>z+r.dr,0))}</b></td><td colspan="2"></td><td class="n"><b>${fmt(G.rows.reduce((z,r)=>z+(r.kind==='pay'?r.pay:(r.kind==='credit'?r.pay:0)),0))}</b></td><td class="n"><b>${fmt(G.bonusT)}</b></td><td class="n"><b>${f(G.close)}</b></td></tr></tbody></table>
+<tr><td colspan="2"><b>Total</b></td><td class="n"><b>${fmt(G.rows.filter(r=>r.kind==='credit').reduce((z,r)=>z+r.dr,0))}</b></td><td class="n"><b>${fmt(G.rows.filter(r=>r.kind==='cash').reduce((z,r)=>z+r.dr,0))}</b></td><td colspan="2"></td><td class="n"><b>${fmt(G.rows.reduce((z,r)=>z+(r.pay||0),0))}</b></td><td class="n"><b>${fmt(G.bonusT)}</b></td><td class="n"><b>${f(G.close)}</b></td></tr></tbody></table>
 <div style="margin-top:12px;text-align:right;font-size:15px"><b>${G.close>0?'Total Receivable: '+fmt(G.close):G.close<0?'Advance Balance: '+fmt(-G.close):'Balance: Nil'}</b></div></div>`}
 function lgPrint(){if(!LD)return;$('#lprint').innerHTML=lgHTML(LD);document.body.classList.add('stm');setTimeout(()=>window.print(),150)}
-function lgPDF(){if(!LD)return;scrollTo(0,0);const w=document.createElement('div');w.style.cssText='position:absolute;left:0;top:0;width:794px;background:#fff;z-index:99999';
-const c=document.createElement('div');c.style.width='794px';c.innerHTML=lgHTML(LD);w.appendChild(c);document.body.appendChild(w);
-html2pdf().set({margin:10,filename:'Ledger-'+String(LD).trim().replace(/[^\w\u0980-\u09FF]+/g,'_').slice(0,30)+'-'+today().replace(/\./g,'-')+'.pdf',image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,scrollX:0,scrollY:0,windowWidth:794,backgroundColor:'#fff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:'tr'}}).from(c).save().then(()=>w.remove()).catch(x=>{w.remove();alert('PDF বানানো যায়নি। "খতিয়ান প্রিন্ট" চেপে Save as PDF করুন।')})}
+function lgPDF(){if(!LD)return;scrollTo(0,0);const w=document.createElement('div');w.style.cssText='position:absolute;left:0;top:0;width:1080px;background:#fff;z-index:99999';
+const c=document.createElement('div');c.style.width='1080px';c.innerHTML=lgHTML(LD);w.appendChild(c);document.body.appendChild(w);
+html2pdf().set({margin:10,filename:'Ledger-'+String(LD).trim().replace(/[^\w\u0980-\u09FF]+/g,'_').slice(0,30)+'-'+today().replace(/\./g,'-')+'.pdf',image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,scrollX:0,scrollY:0,windowWidth:1080,backgroundColor:'#fff'},jsPDF:{unit:'mm',format:'a4',orientation:'landscape'},pagebreak:{mode:['css','legacy'],avoid:'tr'}}).from(c).save().then(()=>w.remove()).catch(x=>{w.remove();alert('PDF বানানো যায়নি। "খতিয়ান প্রিন্ট" চেপে Save as PDF করুন।')})}
 
 function stmPDF(){scrollTo(0,0);const w=document.createElement('div');w.style.cssText='position:absolute;left:0;top:0;width:794px;background:#fff;z-index:99999';
 const c=document.createElement('div');c.style.width='794px';c.innerHTML=shtml(LD);w.appendChild(c);document.body.appendChild(w);
