@@ -868,13 +868,22 @@ el.innerHTML=(G.rows.length||G.opening?lgTable(G,{open:'শুরুর ব্�
 const EN={'নগদ':'Cash','বিকাশ':'bKash','অগ্রিম':'Advance','ড্রাইভার (নগদ)':'Driver (Cash)','ব্যাংক':'Bank'};
 function lgHTML(name){const G=lgBuild(name),dd=D.find(x=>nk(x.n)===nk(name))||{},R=lgRange(),f=n=>(n<0?'-':'')+fmt(Math.abs(n));
 const per=R.a||R.b?`Period: ${R.a?iso(R.a):'Start'} to ${R.b?iso(R.b):'Today'}`:'Period: All';
-const rowsH=G.rows.map(r=>{const cr=r.kind==='credit'?fmt(r.dr):'',ca=r.kind==='cash'?fmt(r.dr):'',pay=(r.kind==='pay'||r.pay)?fmt(r.pay):'';
-return `<tr><td>${e(r.date)}</td><td>${e(r.inv==='-'?'':r.inv)}</td><td class="n">${cr}</td><td class="n">${ca}</td><td>${e(r.mrn||'')}</td><td>${e(EN[r.method]||r.method||'')}</td><td class="n">${pay}</td><td class="n">${r.bonus?fmt(r.bonus):''}</td><td class="n" style="color:${r.bal>0?'#b3261e':'#1f6b45'}">${f(r.bal)}</td></tr>`}).join('');
+const fm=n=>n?fmt(n):'';let rec=0,tInv=0,tPay=0,tBon=0,rowsArr=[];
+const iRow=(r,bal)=>`<tr><td>${e(r.date)}</td><td>${e(r.inv==='-'?'':r.inv)}</td><td class="n"></td><td class="n">${fmt(r.dr)}</td><td></td><td></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n" style="color:${bal>0?'#b3261e':'#1f6b45'}">${f(bal)}</td></tr>`;
+const pRow=(r)=>{rec+=r.pay||0;tPay+=r.pay||0;tBon+=r.bonus||0;return `<tr><td>${e(r.date)}</td><td>${e(r.inv==='-'?'':r.inv)}</td><td></td><td></td><td>${e(r.mrn||'')}</td><td>${e(EN[r.method]||r.method||'')}</td><td class="n">${fm(r.pay)}</td><td class="n">${fm(rec)}</td><td class="n">${r.bonus?fmt(r.bonus):''}</td><td class="n" style="color:${r.bal>0?'#b3261e':'#1f6b45'}">${f(r.bal)}</td></tr>`};
+G.rows.forEach(r=>{
+ if(r.dr>0){tInv+=r.dr;
+   if(r.cr>0){ /* same-day / advance settlement: invoice line first, payment on the next line */
+     rowsArr.push(iRow(r,r.bal+r.cr)); rowsArr.push(pRow(r));
+   } else rowsArr.push(iRow(r,r.bal));
+ } else rowsArr.push(pRow(r));
+});
+const rowsH=rowsArr.join('');
 return `<div class="lpage bk"><div class="lh"><img src="${LOGO}" alt=""><div><div style="font:italic 700 20px 'Times New Roman',serif">${e(S.co)}</div><div style="font-size:15px;font-weight:700;letter-spacing:.5px">LEDGER BOOK (Customer's Ledger)</div></div><div style="margin-left:auto;text-align:right;font-size:12px">Date: ${today()}<br>${per}</div></div>
 <div style="margin:6px 0 10px;font-size:13px"><b>Customer's Name &amp; Id: ${e(name)}</b>${dd.p?'<br>Proprietor: '+e(dd.p):''}${dd.m?' · Mobile: '+e(dd.m):''}${dd.a?' · Territory: '+e(dd.a):''}</div>
-<table class="lt lbk"><thead><tr><th>DATE</th><th>INVOICE NO</th><th>CREDIT INVOICE AMOUNT</th><th>CASH INVOICE AMOUNT</th><th>MONEY RECEIPT NO</th><th>PAYMENT MODE</th><th>PAYMENT AMOUNT</th><th>BONUS AMOUNT</th><th>RECEIVABLE AMOUNT</th></tr></thead><tbody>
-<tr><td colspan="8"><b>Opening Balance</b></td><td class="n"><b>${f(G.opening)}</b></td></tr>${rowsH}
-<tr><td colspan="2"><b>Total</b></td><td class="n"><b>${fmt(G.rows.filter(r=>r.kind==='credit').reduce((z,r)=>z+r.dr,0))}</b></td><td class="n"><b>${fmt(G.rows.filter(r=>r.kind==='cash').reduce((z,r)=>z+r.dr,0))}</b></td><td colspan="2"></td><td class="n"><b>${fmt(G.rows.reduce((z,r)=>z+(r.pay||0),0))}</b></td><td class="n"><b>${fmt(G.bonusT)}</b></td><td class="n"><b>${f(G.close)}</b></td></tr></tbody></table>
+<table class="lt lbk"><thead><tr><th>DATE</th><th>INVOICE NO</th><th>CREDIT INVOICE AMOUNT</th><th>CASH INVOICE AMOUNT</th><th>MONEY RECEIPT NO</th><th>PAYMENT MODE</th><th>PAYMENT AMOUNT</th><th>RECOVER AMOUNT</th><th>BONUS AMOUNT</th><th>RECEIVABLE AMOUNT</th></tr></thead><tbody>
+<tr><td colspan="9"><b>Opening Balance</b></td><td class="n"><b>${f(G.opening)}</b></td></tr>${rowsH}
+<tr><td colspan="2"><b>Total</b></td><td class="n"></td><td class="n"><b>${fmt(tInv)}</b></td><td></td><td></td><td class="n"><b>${fmt(tPay)}</b></td><td class="n"><b>${fmt(rec)}</b></td><td class="n"><b>${fmt(tBon)}</b></td><td class="n"><b>${f(G.close)}</b></td></tr></tbody></table>
 <div style="margin-top:12px;text-align:right;font-size:15px"><b>${G.close>0?'Total Receivable: '+fmt(G.close):G.close<0?'Advance Balance: '+fmt(-G.close):'Balance: Nil'}</b></div></div>`}
 function lgPrint(){if(!LD)return;$('#lprint').innerHTML=lgHTML(LD);document.body.classList.add('stm');setTimeout(()=>window.print(),150)}
 function lgPDF(){if(!LD)return;scrollTo(0,0);const w=document.createElement('div');w.style.cssText='position:absolute;left:0;top:0;width:1080px;background:#fff;z-index:99999';
