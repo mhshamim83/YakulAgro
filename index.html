@@ -267,27 +267,7 @@ label{font-size:12px}
 .lbk td{white-space:nowrap}.lbk th{white-space:normal;line-height:1.25;vertical-align:middle}.lbk td.rm{white-space:normal}
 .lgt td:first-child,.lgt th:first-child{white-space:nowrap}.lbk th,.lbk td{font-size:10.5px;padding:3px 3px;border:1px solid #000!important;text-align:left;overflow-wrap:anywhere}.lbk th{background:#eee}.lbk .n{text-align:right;white-space:nowrap;font-size:11px;padding:3px 2px}
 .lbk td.rm{white-space:normal;font-size:10px;padding:3px 3px;overflow-wrap:anywhere}
-
-/* ===== Distributor ledger: exact A4 landscape layout (screen print + PDF share this) ===== */
-.lpage.lgbk{width:277mm;max-width:277mm;margin:0;padding:0;box-sizing:border-box;background:#fff;color:#000;font:10pt/1.2 Arial,Helvetica,"Liberation Sans","Hind Siliguri",sans-serif}
-.lpage.lgbk .lh{margin:0 0 3mm;padding-bottom:2mm;border-bottom:2px solid #6eb67e}
-.lpage.lgbk .lh img{width:26mm;height:auto}
-.lpage.lgbk .lgttl{text-align:center;font-weight:700;font-size:12pt;margin:0 0 3mm}
-.lpage.lgbk .lgcu{font-size:10pt;margin:0 0 3mm;line-height:1.5}
-.lpage.lgbk .lgcu b{font-weight:700}
-.lpage.lgbk .gp{margin-right:6mm}
-.lpage.lgbk table.lgt2{width:100%;border-collapse:collapse;table-layout:fixed;margin:0}
-.lpage.lgbk table.lgt2 th,.lpage.lgbk table.lgt2 td{border:1px solid #000;padding:1.4mm 1mm;text-align:center;vertical-align:middle;font-size:10pt;line-height:1.2;color:#000;background:#fff;font-weight:400;overflow-wrap:anywhere}
-.lpage.lgbk table.lgt2 th{background:#e8edf3;font-weight:700;font-size:8.5pt;padding:2.4mm 1mm;line-height:1.25}
-.lpage.lgbk table.lgt2 td.n{text-align:right;padding-right:2mm}
-.lpage.lgbk table.lgt2 td.nw{white-space:nowrap}
-.lpage.lgbk table.lgt2 td.dt{white-space:nowrap}
-.lpage.lgbk table.lgt2 td.l{text-align:left;font-size:9pt}
-.lpage.lgbk table.lgt2 tr.tt td{font-weight:700}
-.lpage.lgbk table.lgt2 thead{display:table-header-group}
-.lpage.lgbk table.lgt2 tr{page-break-inside:avoid;break-inside:avoid}
-.lpage.lgbk .lgft{display:flex;justify-content:space-between;align-items:baseline;margin-top:4mm;font-size:10pt;font-weight:700}
-</style></head><body class="td">
+/* ledger box + font size from screenshot */.lbk th{background:#e8edf3;font-size:8.5pt;padding:2.4mm 1mm;line-height:1.25}.lbk td{font-size:10pt;padding:1.4mm 1mm}.lbk .n{font-size:10pt;padding:1.4mm 2mm 1.4mm 1mm}.lbk td.rm{font-size:10pt;padding:1.4mm 1mm}.lbk .dt-d,.lbk td.dt-d{font-size:10pt}</style></head><body class="td">
 <header class="top no"><img id="hlogo" alt=""><div style="flex:1"><b id="hco"></b><small>ইনভয়েস ও ডিস্ট্রিবিউটর ম্যানেজার</small></div><button id="setb" class="thbtn" onclick="tab('s')" title="সেটিংস" aria-label="সেটিংস"><span class="cnt" id="cn_s"></span><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button><button id="thm" class="thbtn" onclick="togTheme()" title="ডার্ক / লাইট মোড" aria-label="ডার্ক / লাইট মোড"></button><span id="sdot" class="sdot s_off" onclick="tab('s')" title="সিঙ্ক"></span></header>
 <div class="app">
 <section id="v-inv" class="view">
@@ -904,32 +884,27 @@ const EN={'নগদ':'Cash','বিকাশ':'bKash','নগদ (মোবা�
 function lgHTML(name){const G=lgBuild(name),dd=D.find(x=>nk(x.n)===nk(name))||{},R=lgRange(),f=n=>(n<0?'-':'')+fmt(Math.abs(n));
 const per=R.a||R.b?`Period: ${R.a?iso(R.a):'Start'} to ${R.b?iso(R.b):'Today'}`:'Period: All';
 const fm=n=>n?fmt(n):'';let rec=0,tInv=0,tPay=0,tBon=0,rowsArr=[];
-const iRow=(r,bal)=>`<tr><td class="dt">${e(r.date)}</td><td>${e(r.inv==='-'?'':r.inv)}</td><td></td><td class="n">${fmt(r.dr)}</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="n">${f(bal)}</td><td class="l">${e(r.rmk||'')}</td></tr>`;
-const pRow=(r)=>{rec+=r.pay||0;tPay+=r.pay||0;tBon+=r.bonus||0;return `<tr><td></td><td>${e(r.inv==='-'?'':r.inv)}</td><td></td><td></td><td class="dt">${e(r.date)}</td><td>${e(r.mrn||'')}</td><td>${e(EN[r.method]||r.method||'')}</td><td class="n">${fm(r.pay)}</td><td class="n">${fm(rec)}</td><td class="n">${r.bonus?fmt(r.bonus):''}</td><td class="n">${f(r.bal)}</td><td class="l">${e(r.rmk||'')}</td></tr>`};
+const iRow=(r,bal)=>`<tr><td class="dt-d">${e(r.date)}</td><td>${e(r.inv==='-'?'':r.inv)}</td><td class="n"></td><td class="n">${fmt(r.dr)}</td><td></td><td></td><td></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n" style="color:${bal>0?'#b3261e':'#1f6b45'}">${f(bal)}</td><td class="rm">${e(r.rmk||'')}</td></tr>`;
+const pRow=(r)=>{rec+=r.pay||0;tPay+=r.pay||0;tBon+=r.bonus||0;return `<tr><td></td><td>${e(r.inv==='-'?'':r.inv)}</td><td></td><td></td><td class="dt-d">${e(r.date)}</td><td>${e(r.mrn||'')}</td><td>${e(EN[r.method]||r.method||'')}</td><td class="n">${fm(r.pay)}</td><td class="n">${fm(rec)}</td><td class="n">${r.bonus?fmt(r.bonus):''}</td><td class="n" style="color:${r.bal>0?'#b3261e':'#1f6b45'}">${f(r.bal)}</td><td class="rm">${e(r.rmk||'')}</td></tr>`};
 G.rows.forEach(r=>{
  if(r.dr>0){tInv+=r.dr;
-   if(r.cr>0){rowsArr.push(iRow(r,r.bal+r.cr));rowsArr.push(pRow(r));}
-   else rowsArr.push(iRow(r,r.bal));
+   if(r.cr>0){ /* same-day / advance settlement: invoice line first, payment on the next line */
+     rowsArr.push(iRow(r,r.bal+r.cr)); rowsArr.push(pRow(r));
+   } else rowsArr.push(iRow(r,r.bal));
  } else rowsArr.push(pRow(r));
 });
 const rowsH=rowsArr.join('');
-const COLS=[8.6,7.5,9.0,8.6,8.6,7.5,7.7,8.7,8.9,8.9,8.7,7.3].map(p=>`<col style="width:${p}%">`).join('');
-let l2='';if(dd.p)l2+=`<span class="gp"><b>Proprietor:</b> ${e(dd.p)}</span>`;if(dd.m)l2+=`<span class="gp"><b>Mobile:</b> ${e(dd.m)}</span>`;if(dd.a)l2+=`<span class="gp"><b>Territory:</b> ${e(dd.a)}</span>`;
-const bal=G.close>0?'Total Receivable: '+fmt(G.close):G.close<0?'Advance Balance: '+fmt(-G.close):'Balance: Nil';
-return `<div class="lpage bk lgbk"><div class="lh"><img src="${LOGO}" alt=""><div><div style="font:italic 700 20px 'Times New Roman',serif">${e(S.co)}</div></div></div>
-<div class="lgttl">LEDGER BOOK (Customer's Ledger)</div>
-<div class="lgcu"><div><b>Customer's Name &amp; Id:</b> ${e(name)}</div>${l2?`<div>${l2}</div>`:''}</div>
-<table class="lgt2"><colgroup>${COLS}</colgroup><thead><tr><th>DATE</th><th>INVOICE NO</th><th>CREDIT INVOICE AMOUNT</th><th>CASH INVOICE AMOUNT</th><th>PAYMENT DATE</th><th>MONEY RECEIPT NO</th><th>PAYMENT MODE</th><th>PAYMENT AMOUNT</th><th>RECOVER AMOUNT</th><th>BONUS AMOUNT</th><th>RECEIVABLE AMOUNT</th><th>REMARK</th></tr></thead><tbody>
-<tr><td class="nw" style="text-align:left">Opening Balance</td>${'<td></td>'.repeat(9)}<td class="n">${f(G.opening)}</td><td></td></tr>
-${rowsH}
-<tr class="tt"><td class="nw" style="text-align:left">Total</td><td></td><td></td><td class="n">${fmt(tInv)}</td><td></td><td></td><td></td><td class="n">${fmt(tPay)}</td><td class="n">${fmt(rec)}</td><td class="n">${fmt(tBon)}</td><td class="n">${f(G.close)}</td><td></td></tr>
-</tbody></table>
-<div class="lgft"><span>Date: ${today()}</span><span>${per}</span><span>${bal}</span></div></div>`}
+return `<div class="lpage bk"><div class="lh"><img src="${LOGO}" alt=""><div><div style="font:italic 700 20px 'Times New Roman',serif">${e(S.co)}</div><div style="font-size:15px;font-weight:700;letter-spacing:.5px">LEDGER BOOK (Customer's Ledger)</div></div><div style="margin-left:auto;text-align:right;font-size:12px">Date: ${today()}<br>${per}</div></div>
+<div style="margin:6px 0 10px;font-size:13px"><b>Customer's Name &amp; Id: ${e(name)}</b>${dd.p?'<br>Proprietor: '+e(dd.p):''}${dd.m?' · Mobile: '+e(dd.m):''}${dd.a?' · Territory: '+e(dd.a):''}</div>
+<table class="lt lbk"><colgroup><col style="width:8.6%"><col style="width:7.5%"><col style="width:9.0%"><col style="width:8.6%"><col style="width:8.6%"><col style="width:7.5%"><col style="width:7.7%"><col style="width:8.7%"><col style="width:8.9%"><col style="width:8.9%"><col style="width:8.7%"><col style="width:7.3%"></colgroup><thead><tr><th>DATE</th><th>INVOICE NO</th><th>CREDIT INVOICE AMOUNT</th><th>CASH INVOICE AMOUNT</th><th>PAYMENT DATE</th><th>MONEY RECEIPT NO</th><th>PAYMENT MODE</th><th>PAYMENT AMOUNT</th><th>RECOVER AMOUNT</th><th>BONUS AMOUNT</th><th>RECEIVABLE AMOUNT</th><th>REMARK</th></tr></thead><tbody>
+<tr><td colspan="10"><b>Opening Balance</b></td><td class="n"><b>${f(G.opening)}</b></td><td></td></tr>${rowsH}
+<tr><td colspan="2"><b>Total</b></td><td class="n"></td><td class="n"><b>${fmt(tInv)}</b></td><td></td><td></td><td></td><td class="n"><b>${fmt(tPay)}</b></td><td class="n"><b>${fmt(rec)}</b></td><td class="n"><b>${fmt(tBon)}</b></td><td class="n"><b>${f(G.close)}</b></td><td></td></tr></tbody></table>
+<div style="margin-top:12px;text-align:right;font-size:15px"><b>${G.close>0?'Total Receivable: '+fmt(G.close):G.close<0?'Advance Balance: '+fmt(-G.close):'Balance: Nil'}</b></div></div>`}
 function lgPrint(){if(!LD)return;$('#lprint').innerHTML=lgHTML(LD);document.body.classList.add('stm');let st=document.getElementById('lgps');if(!st){st=document.createElement('style');st.id='lgps';document.head.appendChild(st)}st.textContent='@page{size:A4 landscape;margin:10mm}';setTimeout(()=>window.print(),150)}
 addEventListener('afterprint',()=>{const st=document.getElementById('lgps');if(st)st.textContent=''});
-function lgPDF(){if(!LD)return;scrollTo(0,0);const w=document.createElement('div');w.style.cssText='position:absolute;left:0;top:0;width:297mm;background:#fff;z-index:99999';
-const c=document.createElement('div');c.innerHTML=lgHTML(LD);w.appendChild(c);document.body.appendChild(w);
-html2pdf().set({margin:10,filename:'Ledger-'+String(LD).trim().replace(/[^\w\u0980-\u09FF]+/g,'_').slice(0,30)+'-'+today().replace(/\./g,'-')+'.pdf',image:{type:'jpeg',quality:0.98},html2canvas:{scale:3,scrollX:0,scrollY:0,windowWidth:1123,backgroundColor:'#fff'},jsPDF:{unit:'mm',format:'a4',orientation:'landscape'},pagebreak:{mode:['css','legacy'],avoid:'tr'}}).from(c.firstElementChild).save().then(()=>w.remove()).catch(x=>{w.remove();alert('PDF বানানো যায়নি। "খতিয়ান প্রিন্ট" চেপে Save as PDF করুন।')})}
+function lgPDF(){if(!LD)return;scrollTo(0,0);const w=document.createElement('div');w.style.cssText='position:absolute;left:0;top:0;width:1000px;background:#fff;z-index:99999';
+const c=document.createElement('div');c.style.width='1000px';c.innerHTML=lgHTML(LD);w.appendChild(c);document.body.appendChild(w);
+html2pdf().set({margin:10,filename:'Ledger-'+String(LD).trim().replace(/[^\w\u0980-\u09FF]+/g,'_').slice(0,30)+'-'+today().replace(/\./g,'-')+'.pdf',image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,scrollX:0,scrollY:0,windowWidth:1080,backgroundColor:'#fff'},jsPDF:{unit:'mm',format:'a4',orientation:'landscape'},pagebreak:{mode:['css','legacy'],avoid:'tr'}}).from(c).save().then(()=>w.remove()).catch(x=>{w.remove();alert('PDF বানানো যায়নি। "খতিয়ান প্রিন্ট" চেপে Save as PDF করুন।')})}
 
 function stmPDF(){scrollTo(0,0);const w=document.createElement('div');w.style.cssText='position:absolute;left:0;top:0;width:794px;background:#fff;z-index:99999';
 const c=document.createElement('div');c.style.width='794px';c.innerHTML=shtml(LD);w.appendChild(c);document.body.appendChild(w);
