@@ -255,6 +255,12 @@ label{font-size:12px}
 .dnl{cursor:pointer;color:var(--acc);text-decoration:underline;text-decoration-color:transparent;transition:text-decoration-color .15s}.dnl:hover{text-decoration-color:currentColor}.dnl-i{cursor:pointer;font-size:13px;margin-left:2px}
 .lbk{border-collapse:collapse!important;border:0!important;table-layout:fixed;width:100%;max-width:100%}
 .lgt th{white-space:normal;line-height:1.3;vertical-align:bottom}
+.lgt{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+.lgt th,.lgt td{border:1px solid var(--line);padding:7px 6px}
+.lgt th{background:var(--bg);color:var(--mut);font-size:12.5px;font-weight:600}
+.lgt tbody tr:nth-child(even) td{background:rgba(127,127,127,.06)}
+.lgt tbody tr:hover td{background:rgba(79,181,132,.10)}
+.lgt tfoot td,.lgt tr:last-child td{font-weight:700}
 .lpage.bk{width:100%;box-sizing:border-box}.lbk td:first-child{white-space:nowrap}
 .dt-d{white-space:nowrap!important;word-break:keep-all}
 .lbk td:first-child,.lbk tr>td:nth-child(1){white-space:nowrap}
@@ -890,7 +896,7 @@ G.rows.forEach(r=>{
 const rowsH=rowsArr.join('');
 return `<div class="lpage bk"><div class="lh"><img src="${LOGO}" alt=""><div><div style="font:italic 700 20px 'Times New Roman',serif">${e(S.co)}</div><div style="font-size:15px;font-weight:700;letter-spacing:.5px">LEDGER BOOK (Customer's Ledger)</div></div><div style="margin-left:auto;text-align:right;font-size:12px">Date: ${today()}<br>${per}</div></div>
 <div style="margin:6px 0 10px;font-size:13px"><b>Customer's Name &amp; Id: ${e(name)}</b>${dd.p?'<br>Proprietor: '+e(dd.p):''}${dd.m?' · Mobile: '+e(dd.m):''}${dd.a?' · Territory: '+e(dd.a):''}</div>
-<table class="lt lbk"><colgroup><col style="width:11%"><col style="width:7%"><col style="width:6%"><col style="width:9%"><col style="width:8%"><col style="width:8%"><col style="width:9%"><col style="width:9%"><col style="width:7%"><col style="width:9%"><col style="width:17%"></colgroup><thead><tr><th>DATE</th><th>INVOICE NO</th><th>CREDIT INVOICE AMOUNT</th><th>CASH INVOICE AMOUNT</th><th>MONEY RECEIPT NO</th><th>PAYMENT MODE</th><th>PAYMENT AMOUNT</th><th>RECOVER AMOUNT</th><th>BONUS AMOUNT</th><th>RECEIVABLE AMOUNT</th><th>REMARK</th></tr></thead><tbody>
+<table class="lt lbk"><colgroup><col style="width:9%"><col style="width:7%"><col style="width:5%"><col style="width:8%"><col style="width:7%"><col style="width:7%"><col style="width:8%"><col style="width:8%"><col style="width:7%"><col style="width:9%"><col style="width:25%"></colgroup><thead><tr><th>DATE</th><th>INVOICE NO</th><th>CREDIT INVOICE AMOUNT</th><th>CASH INVOICE AMOUNT</th><th>MONEY RECEIPT NO</th><th>PAYMENT MODE</th><th>PAYMENT AMOUNT</th><th>RECOVER AMOUNT</th><th>BONUS AMOUNT</th><th>RECEIVABLE AMOUNT</th><th>REMARK</th></tr></thead><tbody>
 <tr><td colspan="9"><b>Opening Balance</b></td><td></td><td class="n"><b>${f(G.opening)}</b></td></tr>${rowsH}
 <tr><td colspan="2"><b>Total</b></td><td class="n"></td><td class="n"><b>${fmt(tInv)}</b></td><td></td><td></td><td class="n"><b>${fmt(tPay)}</b></td><td class="n"><b>${fmt(rec)}</b></td><td class="n"><b>${fmt(tBon)}</b></td><td class="n"><b>${f(G.close)}</b></td><td></td></tr></tbody></table>
 <div style="margin-top:12px;text-align:right;font-size:15px"><b>${G.close>0?'Total Receivable: '+fmt(G.close):G.close<0?'Advance Balance: '+fmt(-G.close):'Balance: Nil'}</b></div></div>`}
