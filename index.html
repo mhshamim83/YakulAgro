@@ -262,11 +262,11 @@ label{font-size:12px}
 .lgt tbody tr:hover td{background:rgba(79,181,132,.10)}
 .lgt tfoot td,.lgt tr:last-child td{font-weight:700}
 .lpage.bk{width:100%;box-sizing:border-box}.lbk td:first-child{white-space:nowrap}
-.dt-d{white-space:nowrap!important;word-break:keep-all}
+.dt-d{white-space:nowrap!important;word-break:keep-all;font-size:11px}
 .lbk td:first-child,.lbk tr>td:nth-child(1){white-space:nowrap}
 .lbk td{white-space:nowrap}.lbk th{white-space:normal;line-height:1.25;vertical-align:middle}.lbk td.rm{white-space:normal}
-.lgt td:first-child,.lgt th:first-child{white-space:nowrap}.lbk th,.lbk td{font-size:9.5px;padding:3px 3px;border:1px solid #000!important;text-align:left;overflow-wrap:anywhere}.lbk th{background:#eee}.lbk .n{text-align:right;white-space:nowrap;font-size:9.5px;padding:3px 2px}
-.lbk td.rm{white-space:normal;font-size:9.5px;padding:3px 3px;overflow-wrap:anywhere}
+.lgt td:first-child,.lgt th:first-child{white-space:nowrap}.lbk th,.lbk td{font-size:10.5px;padding:3px 3px;border:1px solid #000!important;text-align:left;overflow-wrap:anywhere}.lbk th{background:#eee}.lbk .n{text-align:right;white-space:nowrap;font-size:11px;padding:3px 2px}
+.lbk td.rm{white-space:normal;font-size:10px;padding:3px 3px;overflow-wrap:anywhere}
 </style></head><body class="td">
 <header class="top no"><img id="hlogo" alt=""><div style="flex:1"><b id="hco"></b><small>ইনভয়েস ও ডিস্ট্রিবিউটর ম্যানেজার</small></div><button id="setb" class="thbtn" onclick="tab('s')" title="সেটিংস" aria-label="সেটিংস"><span class="cnt" id="cn_s"></span><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button><button id="thm" class="thbtn" onclick="togTheme()" title="ডার্ক / লাইট মোড" aria-label="ডার্ক / লাইট মোড"></button><span id="sdot" class="sdot s_off" onclick="tab('s')" title="সিঙ্ক"></span></header>
 <div class="app">
@@ -902,8 +902,8 @@ return `<div class="lpage bk"><div class="lh"><img src="${LOGO}" alt=""><div><di
 <div style="margin-top:12px;text-align:right;font-size:15px"><b>${G.close>0?'Total Receivable: '+fmt(G.close):G.close<0?'Advance Balance: '+fmt(-G.close):'Balance: Nil'}</b></div></div>`}
 function lgPrint(){if(!LD)return;$('#lprint').innerHTML=lgHTML(LD);document.body.classList.add('stm');let st=document.getElementById('lgps');if(!st){st=document.createElement('style');st.id='lgps';document.head.appendChild(st)}st.textContent='@page{size:A4 landscape;margin:10mm}';setTimeout(()=>window.print(),150)}
 addEventListener('afterprint',()=>{const st=document.getElementById('lgps');if(st)st.textContent=''});
-function lgPDF(){if(!LD)return;scrollTo(0,0);const w=document.createElement('div');w.style.cssText='position:absolute;left:0;top:0;width:1080px;background:#fff;z-index:99999';
-const c=document.createElement('div');c.style.width='1080px';c.innerHTML=lgHTML(LD);w.appendChild(c);document.body.appendChild(w);
+function lgPDF(){if(!LD)return;scrollTo(0,0);const w=document.createElement('div');w.style.cssText='position:absolute;left:0;top:0;width:1000px;background:#fff;z-index:99999';
+const c=document.createElement('div');c.style.width='1000px';c.innerHTML=lgHTML(LD);w.appendChild(c);document.body.appendChild(w);
 html2pdf().set({margin:10,filename:'Ledger-'+String(LD).trim().replace(/[^\w\u0980-\u09FF]+/g,'_').slice(0,30)+'-'+today().replace(/\./g,'-')+'.pdf',image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,scrollX:0,scrollY:0,windowWidth:1080,backgroundColor:'#fff'},jsPDF:{unit:'mm',format:'a4',orientation:'landscape'},pagebreak:{mode:['css','legacy'],avoid:'tr'}}).from(c).save().then(()=>w.remove()).catch(x=>{w.remove();alert('PDF বানানো যায়নি। "খতিয়ান প্রিন্ট" চেপে Save as PDF করুন।')})}
 
 function stmPDF(){scrollTo(0,0);const w=document.createElement('div');w.style.cssText='position:absolute;left:0;top:0;width:794px;background:#fff;z-index:99999';
