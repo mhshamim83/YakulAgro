@@ -253,11 +253,13 @@ label{font-size:12px}
 .nb{display:inline-block;padding:1px 8px;border-radius:7px;color:#fff;font-weight:700;line-height:1.5}.nb.ng{background:#2fb36b}.nb.nr{background:#e0443a}.nb.nx{background:#8a958f}
 .lgt th,.lgt td{font-size:12px;padding:5px 4px}
 .dnl{cursor:pointer;color:var(--acc);text-decoration:underline;text-decoration-color:transparent;transition:text-decoration-color .15s}.dnl:hover{text-decoration-color:currentColor}.dnl-i{cursor:pointer;font-size:13px;margin-left:2px}
-.lbk{border-collapse:collapse!important;border:0!important;table-layout:auto;width:100%}.lbk td:first-child{white-space:nowrap}
+.lbk{border-collapse:collapse!important;border:0!important;table-layout:fixed;width:100%;max-width:100%}
+.lpage.bk{width:100%;box-sizing:border-box}.lbk td:first-child{white-space:nowrap}
 .dt-d{white-space:nowrap!important;word-break:keep-all}
+.lbk td:first-child,.lbk tr>td:nth-child(1){white-space:nowrap}
 .lbk td,.lbk th{white-space:nowrap}.lbk td:nth-child(2){white-space:nowrap}
-.lgt td:first-child,.lgt th:first-child{white-space:nowrap}.lbk th,.lbk td{font-size:11.5px;padding:5px 4px;border:1px solid #000!important;text-align:left}.lbk th{background:#eee}.lbk .n{text-align:right;white-space:nowrap;font-size:10.5px;padding:4px 3px}
-.lbk td.rm{white-space:normal;font-size:10.5px;min-width:90px}
+.lgt td:first-child,.lgt th:first-child{white-space:nowrap}.lbk th,.lbk td{font-size:9.5px;padding:3px 3px;border:1px solid #000!important;text-align:left;overflow-wrap:anywhere}.lbk th{background:#eee}.lbk .n{text-align:right;white-space:nowrap;font-size:9.5px;padding:3px 2px}
+.lbk td.rm{white-space:normal;font-size:9.5px;padding:3px 3px;overflow-wrap:anywhere}
 </style></head><body class="td">
 <header class="top no"><img id="hlogo" alt=""><div style="flex:1"><b id="hco"></b><small>ইনভয়েস ও ডিস্ট্রিবিউটর ম্যানেজার</small></div><button id="setb" class="thbtn" onclick="tab('s')" title="সেটিংস" aria-label="সেটিংস"><span class="cnt" id="cn_s"></span><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button><button id="thm" class="thbtn" onclick="togTheme()" title="ডার্ক / লাইট মোড" aria-label="ডার্ক / লাইট মোড"></button><span id="sdot" class="sdot s_off" onclick="tab('s')" title="সিঙ্ক"></span></header>
 <div class="app">
@@ -864,10 +866,10 @@ const rows=[];E.forEach(x=>{if(R.a&&x.d<R.a)return;if(R.b&&x.d>R.b)return;bal+=x
 const dr=r2(rows.reduce((z,x)=>z+x.dr,0)),cr=r2(rows.reduce((z,x)=>z+x.cr,0)),bonusT=r2(rows.reduce((z,x)=>z+(x.bonus||0),0));
 return {opening:r2(opening),rows,dr,cr,bonusT,close:r2(bal)}}
 function lgTable(G,L){const f=n=>(n<0?'-':'')+fmt(Math.abs(n));
-return `<div style="overflow-x:auto"><table class="dt cp lgt"><thead><tr><th>তারিখ</th><th>ইনভয়েস নং</th><th style="text-align:right">ইনভয়েসের টাকা</th><th>মানি রিসিপ্ট</th><th>মাধ্যম</th><th style="text-align:right">পেমেন্ট</th><th style="text-align:right">বোনাস</th><th style="text-align:right">ব্যালেন্স</th></tr></thead><tbody>`+
-`<tr><td colspan="7"><b>${L.open}</b></td><td style="text-align:right"><b>${f(G.opening)}</b></td></tr>`+
-G.rows.map(r=>`<tr><td class="dt-d">${e(r.date)}</td><td>${e(r.inv||'')}</td><td style="text-align:right">${r.dr?fmt(r.dr):''}</td><td>${e(r.mrn||'')}</td><td>${e(r.method||'')}</td><td style="text-align:right">${r.pay?fmt(r.pay):''}</td><td style="text-align:right">${r.bonus?fmt(r.bonus):''}</td><td style="text-align:right;color:${r.bal>0?'var(--bad)':'var(--acc)'}">${f(r.bal)}</td></tr>`).join('')+
-`<tr><td colspan="2"><b>${L.total}</b></td><td style="text-align:right"><b>${fmt(G.dr)}</b></td><td colspan="2"></td><td style="text-align:right"><b>${fmt(G.cr-G.bonusT)}</b></td><td style="text-align:right"><b>${fmt(G.bonusT)}</b></td><td style="text-align:right"><b>${f(G.close)}</b></td></tr></tbody></table></div>`}
+return `<div style="overflow-x:auto"><table class="dt cp lgt"><thead><tr><th>তারিখ</th><th>ইনভয়েস নং</th><th style="text-align:right">ইনভয়েসের টাকা</th><th>মানি রিসিপ্ট</th><th>মাধ্যম</th><th style="text-align:right">পেমেন্ট</th><th style="text-align:right">বোনাস</th><th style="text-align:right">ব্যালেন্স</th><th>রিমার্ক</th></tr></thead><tbody>`+
+`<tr><td colspan="7"><b>${L.open}</b></td><td style="text-align:right"><b>${f(G.opening)}</b></td><td></td></tr>`+
+G.rows.map(r=>`<tr><td class="dt-d">${e(r.date)}</td><td>${e(r.inv||'')}</td><td style="text-align:right">${r.dr?fmt(r.dr):''}</td><td>${e(r.mrn||'')}</td><td>${e(r.method||'')}</td><td style="text-align:right">${r.pay?fmt(r.pay):''}</td><td style="text-align:right">${r.bonus?fmt(r.bonus):''}</td><td style="text-align:right;color:${r.bal>0?'var(--bad)':'var(--acc)'}">${f(r.bal)}</td><td style="white-space:normal;min-width:110px">${e(r.rmk||'')}</td></tr>`).join('')+
+`<tr><td colspan="2"><b>${L.total}</b></td><td style="text-align:right"><b>${fmt(G.dr)}</b></td><td colspan="2"></td><td style="text-align:right"><b>${fmt(G.cr-G.bonusT)}</b></td><td style="text-align:right"><b>${fmt(G.bonusT)}</b></td><td style="text-align:right"><b>${f(G.close)}</b></td><td></td></tr></tbody></table></div>`}
 function renderLG(){const el=$('#lgr');if(!el||!LD){return}const G=lgBuild(LD);
 el.innerHTML=(G.rows.length||G.opening?lgTable(G,{open:'শুরুর ব্যালেন্স',total:'মোট'}):'<div style="color:var(--mut)">এই সময়ে কোনো লেনদেন নেই</div>')+
 `<div style="margin-top:8px;font-size:13px;color:var(--mut)">${G.close>0?'মোট বাকি ৳ '+fmt(G.close):G.close<0?'অতিরিক্ত জমা ৳ '+fmt(-G.close):'হিসাব সমান (বাকি নেই)'}</div>`}
@@ -887,7 +889,7 @@ G.rows.forEach(r=>{
 const rowsH=rowsArr.join('');
 return `<div class="lpage bk"><div class="lh"><img src="${LOGO}" alt=""><div><div style="font:italic 700 20px 'Times New Roman',serif">${e(S.co)}</div><div style="font-size:15px;font-weight:700;letter-spacing:.5px">LEDGER BOOK (Customer's Ledger)</div></div><div style="margin-left:auto;text-align:right;font-size:12px">Date: ${today()}<br>${per}</div></div>
 <div style="margin:6px 0 10px;font-size:13px"><b>Customer's Name &amp; Id: ${e(name)}</b>${dd.p?'<br>Proprietor: '+e(dd.p):''}${dd.m?' · Mobile: '+e(dd.m):''}${dd.a?' · Territory: '+e(dd.a):''}</div>
-<table class="lt lbk"><thead><tr><th>DATE</th><th>INVOICE NO</th><th>CREDIT INVOICE AMOUNT</th><th>CASH INVOICE AMOUNT</th><th>MONEY RECEIPT NO</th><th>PAYMENT MODE</th><th>PAYMENT AMOUNT</th><th>RECOVER AMOUNT</th><th>BONUS AMOUNT</th><th>RECEIVABLE AMOUNT</th><th>REMARK</th></tr></thead><tbody>
+<table class="lt lbk"><colgroup><col style="width:11%"><col style="width:7%"><col style="width:6%"><col style="width:9%"><col style="width:8%"><col style="width:8%"><col style="width:9%"><col style="width:9%"><col style="width:7%"><col style="width:9%"><col style="width:17%"></colgroup><thead><tr><th>DATE</th><th>INVOICE NO</th><th>CREDIT INVOICE AMOUNT</th><th>CASH INVOICE AMOUNT</th><th>MONEY RECEIPT NO</th><th>PAYMENT MODE</th><th>PAYMENT AMOUNT</th><th>RECOVER AMOUNT</th><th>BONUS AMOUNT</th><th>RECEIVABLE AMOUNT</th><th>REMARK</th></tr></thead><tbody>
 <tr><td colspan="9"><b>Opening Balance</b></td><td></td><td class="n"><b>${f(G.opening)}</b></td></tr>${rowsH}
 <tr><td colspan="2"><b>Total</b></td><td class="n"></td><td class="n"><b>${fmt(tInv)}</b></td><td></td><td></td><td class="n"><b>${fmt(tPay)}</b></td><td class="n"><b>${fmt(rec)}</b></td><td class="n"><b>${fmt(tBon)}</b></td><td class="n"><b>${f(G.close)}</b></td><td></td></tr></tbody></table>
 <div style="margin-top:12px;text-align:right;font-size:15px"><b>${G.close>0?'Total Receivable: '+fmt(G.close):G.close<0?'Advance Balance: '+fmt(-G.close):'Balance: Nil'}</b></div></div>`}
