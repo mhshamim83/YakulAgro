@@ -128,7 +128,6 @@ body.tb #v-due{display:block}body.to #v-off{display:block}
 .dt.cp.rt{table-layout:fixed;width:100%}.dt.cp.rt th:nth-child(2),.dt.cp.rt td:nth-child(2){width:84px}.dt.cp.rt th:nth-child(3),.dt.cp.rt td:nth-child(3){width:118px}
 .dt.cp{min-width:0;font-size:13px;table-layout:auto}.dt.cp td:first-child{white-space:normal;word-break:break-word}.dt.cp th,.dt.cp td{padding:6px 5px}.dt.cp th{font-size:12px;white-space:nowrap}
 select{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:2px}
-.nav button{font-size:9.5px}
 @media print{body.stm #lprint{display:block}body.stm .app{display:none}}
 @page bk{size:A4 landscape;margin:10mm}
 .lpage.bk{page:bk}
@@ -235,7 +234,6 @@ body.td #v-dash{display:block}
 .ostat{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut)}.ostat .rd{color:var(--bad);font-weight:700;margin-left:auto}
 #sheet .info>table.inl{flex:1 1 auto;max-width:60%}#sheet .info>table.inl td:first-child{white-space:nowrap;width:34mm}#sheet .info>table.inl td:nth-child(2){width:4mm;padding:1px 0}#sheet .info>table:not(.inl){flex:0 0 auto;max-width:40%}#sheet .info>table:not(.inl) td:first-child{white-space:nowrap}#sheet .info td{overflow-wrap:anywhere}#sheet .info{align-items:flex-start}
 @media screen and (min-width:900px){#olst{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:12px}#olst .oc{margin-bottom:0}}
-.nav button{font-size:9px}
 
 /* কমপ্যাক্ট ইনপুট */
 input,select{padding:6px 10px!important;border-radius:8px!important;font-size:14.5px;margin-top:1px;line-height:1.35}
@@ -273,6 +271,9 @@ label{font-size:12px}
 .lbk td:nth-child(7){text-align:center!important}
 .lgt th{text-align:center;vertical-align:middle}
 .lgt td:nth-child(5){text-align:center}
+/* মেনুর ফন্ট: কম্পিউটারে বড়, মোবাইলে ছোট */
+@media screen and (min-width:900px){.nav button{font-size:15px}}
+@media (max-width:899px){.nav button{font-size:9px}}
 </style></head><body class="td">
 <header class="top no"><img id="hlogo" alt=""><div style="flex:1"><b id="hco"></b><small>ইনভয়েস ও ডিস্ট্রিবিউটর ম্যানেজার</small></div><button id="setb" class="thbtn" onclick="tab('s')" title="সেটিংস" aria-label="সেটিংস"><span class="cnt" id="cn_s"></span><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button><button id="thm" class="thbtn" onclick="togTheme()" title="ডার্ক / লাইট মোড" aria-label="ডার্ক / লাইট মোড"></button><span id="sdot" class="sdot s_off" onclick="tab('s')" title="সিঙ্ক"></span></header>
 <div class="app">
@@ -558,7 +559,7 @@ async function repPDF(mode){
  const ok=Object.keys(ROd).sort((x,y)=>ROd[y].a-ROd[x].a);
  const on=ok.reduce((z,x)=>z+ROd[x].n,0),oa=ok.reduce((z,x)=>z+ROd[x].a,0);
  const html=`<style>.rp table{width:100%;border-collapse:collapse;margin:2px 0 4px;font-size:11.5px}.rp th,.rp td{border:1px solid #9aa89f;padding:4px 6px}.rp th{background:#e6efe9}.rp .tt td{font-weight:700;background:#f4f7f4}.rp tr,.rp h3{page-break-inside:avoid}</style>
-<div class="rp" style="font-family:'Hind Siliguri',sans-serif;color:#111;background:#fff;padding:10mm 12mm;width:186mm;font-size:12px;line-height:1.45">
+<div class="rp" style="font-family:'Hind Siliguri',sans-serif;color:#111;background:#fff;padding:10mm 12mm;width:794px;box-sizing:border-box;font-size:12px;line-height:1.45">
 <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #1f6b45;padding-bottom:8px">
  <div style="display:flex;align-items:center;gap:10px"><img src="${LOGO}" alt="" style="height:52px;width:auto;display:block"><div><div style="font-size:20px;font-weight:700;color:#1f6b45">${e(S.co||'Yakul Agro Chemicals')}</div><div style="color:#555">${e(S.addr||'')}</div>${S.mob?'<div style="color:#555">মোবাইল: '+e(S.mob)+'</div>':''}</div></div>
  <div style="text-align:right"><div style="font-size:16px;font-weight:700">${T} বিক্রয় প্রতিবেদন</div><div style="color:#555">সময়কাল: ${period}</div></div>
@@ -576,20 +577,27 @@ ${ok.length?tb(['এএসএম','ইনভয়েস','টাকা'],ok.map
  <div style="width:45%;border-top:1px solid #333;padding-top:4px">প্রস্তুতকারীর স্বাক্ষর ও নাম</div>
  <div style="width:45%;border-top:1px solid #333;padding-top:4px">প্রতিষ্ঠান প্রধানের স্বাক্ষর ও তারিখ</div>
 </div></div>`;
- scrollTo(0,0);const w=document.createElement('div');w.style.cssText='position:fixed;left:0;top:0;background:#fff;z-index:99999;width:210mm;margin:0;padding:0;';w.innerHTML=html;document.body.appendChild(w);await new Promise(r=>setTimeout(r,200));
- /* একটি A4 পাতায় ফিট করা: বড় তালিকা হলে পুরো পাতা আনুপাতিকভাবে ছোট করা হয় */
- const rp=w.querySelector('.rp');let RH=rp.offsetHeight,MAXH=1100;if(!RH)throw new Error('রিপোর্টের উচ্চতা শূন্য দেখাচ্ছে');
- if(RH>MAXH){const sc=MAXH/RH;rp.style.transform='scale('+sc+')';rp.style.transformOrigin='top center';w.style.height=Math.floor(RH*sc)+'px'}
- try{const jp={unit:'mm',format:'a4',orientation:'portrait'};
- const cv=await html2pdf().set({margin:0,html2canvas:{scale:2,backgroundColor:'#fff',scrollX:0,scrollY:0,windowWidth:w.offsetWidth,windowHeight:w.offsetHeight,width:w.offsetWidth,height:w.offsetHeight},jsPDF:jp}).from(w).toCanvas().get('canvas');
- const cx=cv.getContext('2d'),px=cx.getImageData(0,0,cv.width,cv.height).data;let ink=0;for(let q=0;q<px.length;q+=4*97){if(px[q]<245||px[q+1]<245||px[q+2]<245){ink++;break}}
- if(!ink){alert('রিপোর্টের ছবি ফাঁকা এসেছে। পেজ রিলোড করে আবার চেষ্টা করুন।');return}
- const fn='report-'+({t:'daily',w:'weekly',m:'monthly',l:'last-month',a:'all'}[k]||'report')+'-'+today().replace(/\./g,'-');
- if(mode==='img'){const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download=fn+'.png';document.body.appendChild(a);a.click();a.remove();return}
- await html2pdf().set({margin:0,filename:fn+'.pdf',image:{type:'jpeg',quality:0.98},jsPDF:jp}).from(cv,'canvas').save()}
- catch(x){console.error(x);alert('রিপোর্ট বানানো যায়নি: '+(x&&x.message?x.message:String(x))+(typeof html2pdf==='undefined'?' [PDF লাইব্রেরি লোড হয়নি, html2pdf.bundle.min.js ফাইল চেক করুন]':''))}
- finally{w.remove()}
+ const f=isoFrame(html,'@page{size:A4 portrait;margin:0}body{margin:0}',794);
+ try{
+  await isoReady(f);
+  const d=f.contentDocument, rp=d.querySelector('.rp');
+  const RH=rp.offsetHeight; if(!RH)throw new Error('রিপোর্টের উচ্চতা শূন্য দেখাচ্ছে');
+  const MAXH=1100;
+  if(RH>MAXH){const sc=MAXH/RH;rp.style.transform='scale('+sc+')';rp.style.transformOrigin='top center';rp.style.marginBottom=(-(RH*(1-sc)))+'px'}
+  const wk=html2pdf().set({margin:0,html2canvas:{scale:2,backgroundColor:'#fff',windowWidth:794,scrollX:0,scrollY:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).from(d.body).toContainer();
+  const c=await wk.get('container');c.style.left='0px';c.style.right='auto';c.style.top='0px';c.style.margin='0';c.style.width='794px';
+  const cv=await wk.toCanvas().get('canvas');
+  c.remove();
+  const cx=cv.getContext('2d'),px=cx.getImageData(0,0,cv.width,cv.height).data;let ink=0;for(let q=0;q<px.length;q+=4*97){if(px[q]<245||px[q+1]<245||px[q+2]<245){ink++;break}}
+  if(!ink){alert('রিপোর্টের ছবি ফাঁকা এসেছে। পেজ রিলোড করে আবার চেষ্টা করুন।');return}
+  const fn='report-'+({t:'daily',w:'weekly',m:'monthly',l:'last-month',a:'all'}[k]||'report')+'-'+today().replace(/\./g,'-');
+  const jp={unit:'mm',format:'a4',orientation:'portrait'};
+  if(mode==='img'){const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download=fn+'.png';document.body.appendChild(a);a.click();a.remove();return}
+  await html2pdf().set({margin:0,filename:fn+'.pdf',image:{type:'jpeg',quality:0.98},jsPDF:jp}).from(cv,'canvas').save();
+ }catch(x){console.error(x);alert('রিপোর্ট বানানো যায়নি: '+(x&&x.message?x.message:String(x))+(typeof html2pdf==='undefined'?' [PDF লাইব্রেরি লোড হয়নি, html2pdf.bundle.min.js ফাইল চেক করুন]':''))}
+ finally{f.remove()}
 }
+
 function repCSV(){const L=['type,name,invoices,cartons,amount'];Object.keys(RPd).forEach(k=>L.push(['product',k,'',RPd[k].q,RPd[k].a].map(qt).join(',')));Object.keys(RDd).forEach(k=>L.push(['distributor',k,RDd[k].n,'',RDd[k].a].map(qt).join(',')));Object.keys(ROd).forEach(k=>L.push(['officer',k,ROd[k].n,'',ROd[k].a].map(qt).join(',')));
 dl('\ufeff'+L.join('\r\n'),'report-'+today().replace(/\./g,'-')+'.csv','text/csv;charset=utf-8')}
 function stor(){let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);n+=k.length+(localStorage.getItem(k)||'').length}}catch(x){}
@@ -683,15 +691,13 @@ function lhtml(np){const P=18,pg=Math.max(1,Math.ceil(D.length/P));let h='';
 for(let k=0;k<pg;k++){const rows=D.slice(k*P,k*P+P).map((d,j)=>`<tr><td>${k*P+j+1}</td><td class="l">${e(d.n)}</td><td class="l">${e(d.p)}</td><td>${e(d.m)}</td><td class="l">${e(d.a)}</td></tr>`).join('');
 h+=`<div class="lpage${k<pg-1&&!np?' pb':''}"><div class="lh"><img src="${LOGO}" alt=""><div><div style="font:italic 700 20px 'Times New Roman',serif">${e(S.co)}</div><div style="font-size:14px;font-weight:700">Distributor List</div></div><div style="margin-left:auto;text-align:right;font-size:12px">Date: ${today()}<br>Page ${k+1} / ${pg}</div></div><table class="inl"><colgroup><col style="width:7%"><col style="width:24%"><col style="width:20%"><col style="width:16%"><col style="width:33%"></colgroup><thead><tr><th>SL</th><th>Distributor Name</th><th>Proprietor Name</th><th>Mobile No.</th><th>Address</th></tr></thead><tbody>${rows}</tbody></table>${k==pg-1?`<div style="margin-top:8px;font-weight:700">Total Distributors: ${D.length}</div>`:''}</div>`}
 return h}
-function lprint(){if(!D.length){alert('তালিকা খালি');return}$('#lprint').innerHTML=lhtml();setTimeout(()=>window.print(),150)}
-function lpdf(){if(!D.length){alert('তালিকা খালি');return}scrollTo(0,0);
-const w=document.createElement('div');w.style.cssText='position:absolute;left:0;top:0;width:794px;background:#fff;z-index:99999';
-const c=document.createElement('div');c.style.width='794px';c.innerHTML=lhtml(true);w.appendChild(c);document.body.appendChild(w);
-const pg=[].slice.call(c.querySelectorAll('.lpage'));
-const o={margin:[10,10,10,10],filename:'Distributor-List-'+today().replace(/\./g,'-')+'.pdf',image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,scrollX:0,scrollY:0,windowWidth:794,backgroundColor:'#fff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css']}};
-let k=html2pdf().set(o).from(pg[0]).toPdf();
-for(let i=1;i<pg.length;i++)k=k.get('pdf').then(f=>{f.addPage()}).from(pg[i]).toContainer().toCanvas().toPdf();
-k.save().then(()=>w.remove()).catch(x=>{w.remove();alert('PDF বানানো যায়নি। "A4 প্রিন্ট" চেপে Save as PDF করুন।')})}
+function lprint(){if(!D.length){alert('তালিকা খালি');return}isoPrint(lhtml(),PORT_CSS,794)}
+
+function lpdf(){
+  if(!D.length){alert('তালিকা খালি');return}
+  isoPDF(lhtml(true),PORT_CSS,794,'Distributor-List-'+today().replace(/\./g,'-')+'.pdf','portrait');
+}
+
 function exportD(){const L=['sl,name,proprietor,mobile,address'];D.forEach((d,i)=>L.push([i+1,d.n,d.p,d.m,d.a].map(qt).join(',')));
 dl('\ufeff'+L.join('\r\n'),'distributors-backup-'+today().replace(/\./g,'-')+'.csv','text/csv;charset=utf-8');sv('dist_bk',Date.now());bkD()}
 function importD(inp){const fl=inp.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{try{const R=parseCSV(rd.result),hd=R.shift().map(x=>x.trim().toLowerCase());let a=0,u=0;
@@ -871,7 +877,8 @@ return `<div class="lpage"><div class="lh"><img src="${LOGO}" alt=""><div><div s
 <table class="inl"><thead><tr><th>SL</th><th>Date</th><th>Invoice</th><th>Total</th><th>Paid</th><th>Due</th></tr></thead><tbody>${ir||'<tr><td colspan="6">No credit invoices</td></tr>'}</tbody></table>
 ${pr?`<div style="margin:12px 0 4px;font-weight:700">Payments received</div><table class="inl"><thead><tr><th>Date</th><th>Amount</th><th>For</th><th>Note</th></tr></thead><tbody>${pr}</tbody></table>`:''}
 <div style="margin-top:14px;text-align:right;font-size:13px;line-height:1.7">Total Credit Sales: <b>${fmt(r2(sT))}</b><br>Total Received: <b>${fmt(r2(sP))}</b><br><span style="font-size:17px">Total Due: <b>${fmt(L.due)}</b></span>${L.credit>0?'<br>Advance Balance: <b>'+fmt(L.credit)+'</b>':''}</div></div>`}
-function stmPrint(){$('#lprint').innerHTML=shtml(LD);document.body.classList.add('stm');setTimeout(()=>window.print(),150)}
+function stmPrint(){if(!LD)return;isoPrint(shtml(LD),PORT_CSS,794)}
+
 addEventListener('afterprint',()=>document.body.classList.remove('stm'));
 /* ---------- Ledger (khatiyan): running balance per distributor ---------- */
 function lgEntries(name){const k=nk(name),out=[];
@@ -894,6 +901,74 @@ out.sort((a,b)=>(a.d-b.d)||(a.ord-b.ord)||(a.no-b.no));return out}
 function lgRange(){const f=$('#lgf').value,t=$('#lgt').value;return {a:f?new Date(f+'T00:00:00'):null,b:t?new Date(t+'T00:00:00'):null}}
 function lgAll(){$('#lgf').value='';$('#lgt').value='';renderLG()}
 function lgMonth(){const n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),1),b=new Date(n.getFullYear(),n.getMonth()+1,0);$('#lgf').value=iso(a);$('#lgt').value=iso(b);renderLG()}
+/* ===== আলাদা ফ্রেমে (iframe) PDF ও প্রিন্ট: অ্যাপের স্ক্রিন/মেনু/মিডিয়া কুয়েরির প্রভাব থেকে মুক্ত ===== */
+const ISO_CSS=`
+html,body{margin:0;background:#fff;color:#000}
+.lpage{font:13px/1.35 "Times New Roman","Hind Siliguri",serif;width:100%;box-sizing:border-box;color:#000}
+.lh{display:flex;align-items:center;gap:14px;border-bottom:2px solid #6eb67e;padding-bottom:6px;margin-bottom:8px}
+.lh img{width:110px;height:auto}
+table{border-collapse:collapse}
+table.inl,table.lbk{width:100%;table-layout:fixed}
+th,td{border:1px solid #000;padding:4px 6px;text-align:center;vertical-align:middle;overflow-wrap:anywhere;word-break:break-word}
+th{background:#e8edf3;font-weight:700}
+td.l,td.rm{text-align:left}
+td.n{text-align:right;white-space:nowrap}
+.dt-d{white-space:nowrap}
+.lbk th{font-size:10px;padding:3px 2px}
+.lbk td{font-size:11.5px;padding:3px 3px}
+.lbk td.n{font-size:11.5px;padding:3px 4px}
+.pb{page-break-after:always;break-after:page}
+tr{page-break-inside:avoid;break-inside:avoid}
+thead{display:table-header-group}
+`;
+const LAND_CSS='@page{size:A4 landscape;margin:10mm}';
+const PORT_CSS='@page{size:A4 portrait;margin:10mm}';
+function isoFontCSS(){let s='';for(const sh of document.styleSheets){try{for(const r of sh.cssRules){if(r.type===5)s+=r.cssText+'\n'}}catch(x){}}return s}
+function isoFrame(bodyHtml,css,w){
+  const f=document.createElement('iframe');
+  f.setAttribute('aria-hidden','true');
+  f.style.cssText='position:fixed;left:0;top:0;width:'+w+'px;height:1400px;border:0;opacity:0;pointer-events:none;background:#fff;z-index:-1';
+  document.body.appendChild(f);
+  const d=f.contentDocument;
+  d.open();
+  d.write('<!doctype html><html><head><meta charset="utf-8"><style>'+isoFontCSS()+ISO_CSS+css+'</style></head><body>'+bodyHtml+'</body></html>');
+  d.close();
+  return f;
+}
+async function isoReady(f){
+  const d=f.contentDocument;
+  try{await d.fonts.ready}catch(x){}
+  await Promise.all([].map.call(d.images,i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
+  await new Promise(r=>setTimeout(r,200));
+}
+async function isoPDF(bodyHtml,css,w,fname,orient){
+  const f=isoFrame(bodyHtml,css,w);
+  try{
+    await isoReady(f);
+    const wk=html2pdf().set({
+      margin:[8,8,8,8],
+      filename:fname,
+      image:{type:'jpeg',quality:0.98},
+      html2canvas:{scale:2,scrollX:0,scrollY:0,windowWidth:w,backgroundColor:'#fff'},
+      jsPDF:{unit:'mm',format:'a4',orientation:orient},
+      pagebreak:{mode:['css','legacy'],avoid:['tr']}
+    }).from(f.contentDocument.body).toContainer();
+    const c=await wk.get('container');
+    c.style.left='0px';c.style.right='auto';c.style.top='0px';c.style.margin='0';
+    await wk.save();
+  }catch(x){console.error(x);alert('PDF বানানো যায়নি। "প্রিন্ট" চেপে Save as PDF করুন।')}
+  finally{f.remove()}
+}
+async function isoPrint(bodyHtml,css,w){
+  const f=isoFrame(bodyHtml,css,w);
+  await isoReady(f);
+  f.style.opacity='1';f.style.zIndex='99999';f.style.height='100vh';
+  const cw=f.contentWindow;
+  const done=()=>{f.remove();cw.removeEventListener&&cw.removeEventListener('afterprint',done)};
+  cw.addEventListener('afterprint',done);
+  setTimeout(done,120000);
+  cw.focus();cw.print();
+}
 function lgBuild(name){const R=lgRange(),E=lgEntries(name);let bal=0;
 const opening=E.filter(x=>R.a&&x.d<R.a).reduce((z,x)=>z+x.dr-x.cr,0);bal=opening;
 const rows=[];E.forEach(x=>{if(R.a&&x.d<R.a)return;if(R.b&&x.d>R.b)return;bal+=x.dr-x.cr;rows.push(Object.assign({bal:r2(bal)},x))});
@@ -927,15 +1002,18 @@ return `<div class="lpage bk"><div class="lh"><img src="${LOGO}" alt=""><div><di
 <tr><td colspan="10"><b>Opening Balance</b></td><td class="n"><b>${f(G.opening)}</b></td><td></td></tr>${rowsH}
 <tr><td colspan="2"><b>Total</b></td><td class="n"></td><td class="n"><b>${fmt(tInv)}</b></td><td></td><td></td><td></td><td class="n"><b>${fmt(tPay)}</b></td><td class="n"><b>${fmt(rec)}</b></td><td class="n"><b>${fmt(tBon)}</b></td><td class="n"><b>${f(G.close)}</b></td><td></td></tr></tbody></table>
 <div style="margin-top:12px;text-align:right;font-size:15px"><b>${G.close>0?'Total Receivable: '+fmt(G.close):G.close<0?'Advance Balance: '+fmt(-G.close):'Balance: Nil'}</b></div></div>`}
-function lgPrint(){if(!LD)return;$('#lprint').innerHTML=lgHTML(LD);document.body.classList.add('stm');let st=document.getElementById('lgps');if(!st){st=document.createElement('style');st.id='lgps';document.head.appendChild(st)}st.textContent='@page{size:A4 landscape;margin:10mm}';setTimeout(()=>window.print(),150)}
-addEventListener('afterprint',()=>{const st=document.getElementById('lgps');if(st)st.textContent=''});
-function lgPDF(){if(!LD)return;scrollTo(0,0);const w=document.createElement('div');w.style.cssText='position:absolute;left:0;top:0;width:1000px;background:#fff;z-index:99999';
-const c=document.createElement('div');c.style.width='1000px';c.innerHTML=lgHTML(LD);w.appendChild(c);document.body.appendChild(w);
-html2pdf().set({margin:10,filename:'Ledger-'+String(LD).trim().replace(/[^\w\u0980-\u09FF]+/g,'_').slice(0,30)+'-'+today().replace(/\./g,'-')+'.pdf',image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,scrollX:0,scrollY:0,windowWidth:1080,backgroundColor:'#fff'},jsPDF:{unit:'mm',format:'a4',orientation:'landscape'},pagebreak:{mode:['css','legacy'],avoid:'tr'}}).from(c).save().then(()=>w.remove()).catch(x=>{w.remove();alert('PDF বানানো যায়নি। "খতিয়ান প্রিন্ট" চেপে Save as PDF করুন।')})}
+function lgPrint(){if(!LD)return;isoPrint(lgHTML(LD),LAND_CSS,1040)}
 
-function stmPDF(){scrollTo(0,0);const w=document.createElement('div');w.style.cssText='position:absolute;left:0;top:0;width:794px;background:#fff;z-index:99999';
-const c=document.createElement('div');c.style.width='794px';c.innerHTML=shtml(LD);w.appendChild(c);document.body.appendChild(w);
-html2pdf().set({margin:10,filename:'Statement-'+String(LD).trim().replace(/[^\w\u0980-\u09FF]+/g,'_').slice(0,30)+'-'+today().replace(/\./g,'-')+'.pdf',image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,scrollX:0,scrollY:0,windowWidth:794,backgroundColor:'#fff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:'tr'}}).from(c).save().then(()=>w.remove()).catch(x=>{w.remove();alert('PDF বানানো যায়নি। "প্রিন্ট" চেপে Save as PDF করুন।')})}
+addEventListener('afterprint',()=>{const st=document.getElementById('lgps');if(st)st.textContent=''});
+function lgPDF(){
+  if(!LD)return;
+  isoPDF(lgHTML(LD),LAND_CSS,1040,'Ledger-'+String(LD).trim().replace(/[^\w\u0980-\u09FF]+/g,'_').slice(0,30)+'-'+today().replace(/\./g,'-')+'.pdf','landscape');
+}
+
+function stmPDF(){
+  if(!LD)return;
+  isoPDF(shtml(LD),PORT_CSS,794,'Statement-'+String(LD).trim().replace(/[^\w\u0980-\u09FF]+/g,'_').slice(0,30)+'-'+today().replace(/\./g,'-')+'.pdf','portrait');
+}
 
 /* ================= Firebase live sync ================= */
 const FB_URL='https://yakulagro-default-rtdb.asia-southeast1.firebasedatabase.app',FB_KEY='AIzaSyCOunH7LhZ8bby6vIZzNMOdqRYAzgx2OzM';
