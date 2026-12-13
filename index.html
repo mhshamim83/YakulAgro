@@ -291,7 +291,7 @@ label{font-size:12px}
 <h2>প্রিভিউ</h2></div>
 <div id="rcol"><div class="seg no ors" id="oseg"><button data-o="l" onclick="setOri('l')">▭ ল্যান্ডস্কেপ</button><button data-o="p" onclick="setOri('p')">▯ পোর্ট্রেট</button></div><div id="pv"><div id="sheet"></div></div>
 <div class="no" style="height:12px"></div>
-<div class="bar no"><b id="tt">৳ 0</b><div class="acts"><button class="t3" onclick="nw()">নতুন</button><button class="t3" onclick="saveOnly()">💾 সেভ</button><button class="t3" onclick="doPrint()">প্রিন্ট</button><button class="b3 bp" onclick="pdf()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>পিডিএফ</button><button class="b3 bi" onclick="imgInv()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>ছবি</button></div></div></div>
+<div class="bar no"><b id="tt">৳ 0</b><div class="acts"><button class="t3" onclick="nw()">নতুন</button><button class="t3" onclick="saveOnly()">💾 সেভ</button><button class="t3" onclick="doPrint()">প্রিন্ট</button><button class="t3" onclick="shareOpen()">↗ শেয়ার</button><button class="b3 bp" onclick="pdf()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>পিডিএফ</button><button class="b3 bi" onclick="imgInv()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>ছবি</button></div></div></div>
 </section>
 <section id="v-dash" class="view no">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px"><div id="gwrap" style="display:inline-flex;flex-direction:column;align-items:flex-start;color:var(--bad)"><span id="gweek" style="display:block;font-weight:700;-webkit-text-stroke:.7px currentColor;font-size:18px;line-height:1.2;white-space:nowrap"></span><span id="gdate" style="display:block;font-size:13px;line-height:1.3;white-space:nowrap"></span></div><div style="display:flex;gap:8px;flex:0 0 auto"><button class="p" onclick="nw();tab('i')" style="font-weight:700;-webkit-text-stroke:.6px currentColor;text-shadow:0 0 .4px currentColor">+ নতুন ইনভয়েস</button><button onclick="openDM('pay')" style="font-weight:700;-webkit-text-stroke:.6px currentColor;text-shadow:0 0 .4px currentColor">💰 পেমেন্ট নিন</button></div></div>
@@ -363,6 +363,9 @@ label{font-size:12px}
 <div class="row" style="margin-top:10px"><button onclick="lgPDF()">খতিয়ান PDF</button><button onclick="lgPrint()">খতিয়ান প্রিন্ট</button></div></div>
 <div class="row" style="margin:14px 0 4px"><button onclick="stmPDF()">A4 হিসাব PDF</button><button onclick="stmPrint()">প্রিন্ট</button></div></div></div></div>
 <div class="mo no" id="mo4"><div class="sheet"><b>লগইন করুন</b><div style="color:var(--mut);font-size:14px;margin-top:4px">মালিক যে ইমেইল ও পাসওয়ার্ড দিয়েছেন সেটা লিখুন।</div><div class="g" style="margin-top:10px"><label class="w">ইমেইল<input id="lg_e" type="email" autocomplete="username"></label><label class="w">পাসওয়ার্ড<input id="lg_p" type="password" autocomplete="current-password"></label></div><div id="lg_err" style="color:var(--bad);margin-top:8px;font-size:14px"></div><div class="row" style="margin-top:12px"><button class="p" onclick="fbDoLogin()">লগইন</button><button onclick="fbHideLogin()">পরে, অফলাইনে চালাব</button></div></div></div>
+<div class="mo no" id="moS" onclick="if(event.target===this)shareClose()"><div class="sheet" style="max-width:420px"><b style="font-size:17px">ইনভয়েস শেয়ার করুন</b><div style="color:var(--mut);font-size:14px;margin-top:4px">কোনটা পাঠাবেন?</div>
+<div style="display:grid;gap:10px;margin-top:14px"><button class="p" style="padding:14px" onclick="shareDo('png')">🖼 ছবি (PNG)</button><button class="p" style="padding:14px" onclick="shareDo('pdf')">📄 PDF</button></div>
+<div class="row" style="margin-top:12px"><button onclick="shareClose()">বাতিল</button></div></div></div>
 <div class="toast no" id="toast"></div>
 <script src="html2pdf.bundle.min.js"></script>
 <script>
@@ -597,6 +600,24 @@ if(!confirm(old.length+'টি পুরনো ইনভয়েস সরা�
 exportCSV();setTimeout(()=>{if(confirm('ব্যাকআপ ফাইলটি ফোনে নেমেছে কি? নেমে থাকলে '+old.length+'টি পুরনো ইনভয়েস এখন মুছে যাবে।')){H=H.filter(h=>old.indexOf(h)<0);sv('inv_hist',H);renderHist();toast(old.length+'টি পুরনো ইনভয়েস সরানো হয়েছে')}},1500)}
 
 async function saveOnly(){if(!total()){alert('আগে পণ্য ও পরিমাণ দিন');return}if(!await save())return;toast('ইনভয়েস #'+I.no+' সেভ হয়েছে। ইতিহাসে দেখতে পাবেন')}
+/* ---------- Share: choose PNG or PDF, then send with the phone's share sheet ---------- */
+function shareOpen(){const m=document.getElementById('moS');if(m)m.classList.add('on')}
+function shareClose(){const m=document.getElementById('moS');if(m)m.classList.remove('on')}
+async function shareDo(kind){shareClose();if(!await save())return;scrollTo(0,0);lay();
+const pt=OR==='p',w=document.createElement('div');w.style.cssText='position:absolute;left:0;top:0;background:#fff;z-index:99999;padding:0;width:'+(pt?210:297)+'mm';
+const c=$('#sheet').cloneNode(true);c.style.zoom=1;c.style.margin='0';c.style.boxShadow='none';w.appendChild(c);document.body.appendChild(w);
+const base='Invoice-'+I.no+'-'+String(I.dname||'').trim().replace(/[^\w\u0980-\u09FF]+/g,'_').slice(0,30);
+try{
+ const jp={unit:'mm',format:'a4',orientation:pt?'portrait':'landscape'};
+ let file;
+ if(kind==='png'){const cv=await html2pdf().set({margin:0,html2canvas:{scale:2,backgroundColor:'#fff'},jsPDF:jp}).from(c).toCanvas().get('canvas');
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));file=new File([blob],base+'.png',{type:'image/png'})}
+ else{const blob=await html2pdf().set({margin:0,html2canvas:{scale:2,backgroundColor:'#fff'},jsPDF:jp}).from(c).outputPdf('blob');
+  file=new File([blob],base+'.pdf',{type:'application/pdf'})}
+ w.remove();
+ if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:file.name})}
+ else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('শেয়ার সুবিধা নেই, ফাইলটি ডাউনলোড হয়েছে')}
+}catch(x){w.remove();if(!(x&&x.name==='AbortError'))alert('শেয়ার করা যায়নি। আবার চেষ্টা করুন বা PDF ডাউনলোড করুন।')}}
 async function pdf(){if(!await save())return;scrollTo(0,0);lay();
 const pt=OR==='p',w=document.createElement('div');w.style.cssText='position:absolute;left:0;top:0;background:#fff;z-index:99999;padding:0;width:'+(pt?210:297)+'mm';
 const c=$('#sheet').cloneNode(true);c.style.zoom=1;c.style.margin='0';c.style.boxShadow='none';w.appendChild(c);document.body.appendChild(w);
