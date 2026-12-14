@@ -695,7 +695,7 @@ function editD(i){ED=i;const d=D[i];$('#fn').value=d.n;$('#fp').value=d.p;$('#fm
 const cancelD=clrD;
 function delD(i){if(confirm(D[i].n+' কে তালিকা থেকে মুছবেন?')){D.splice(i,1);clrD();sd()}}
 function sortD(){if(confirm('নাম অনুযায়ী সাজালে সিরিয়াল নম্বর বদলে যাবে। করবেন?')){D.sort((a,b)=>a.n.localeCompare(b.n));D.forEach((d,i)=>d.t=i+1);sd()}}
-function openLedgerD(i){const d=D[i];if(!d)return;openL(d.n)}
+function openLedgerD(i){const d=D[i];if(!d)return;tab('lg');LGQ='';const q=document.getElementById('lgq');if(q)q.value='';lgFilter();const k=LGL.findIndex(n=>nk(n)===nk(d.n));LGI=k<0?0:k;lgShow()}
 function renderD(){const t=($('#fs').value||'').trim().toLowerCase();
 const L=D.map((d,i)=>[d,i]).filter(([d])=>!t||(d.n+' '+d.p+' '+d.m+' '+d.a).toLowerCase().includes(t));
 $('#dlst').innerHTML=L.length?`<div class="tw"><table class="dt"><thead><tr><th>SL</th><th>ডিস্ট্রিবিউটর</th><th>প্রোপাইটর</th><th>মোবাইল</th><th>ঠিকানা</th><th></th></tr></thead><tbody>${L.map(([d,i])=>`<tr><td>${i+1}</td><td><b class="dnl" onclick="openLedgerD(${i})" title="লেজার বুক খুলুন">${e(d.n)}</b> </td><td>${e(d.p)}</td><td>${callBtn(d.m)}${e(d.m)}</td><td>${e(d.a)}</td><td class="ac"><button onclick="editD(${i})">এডিট</button> <button class="d" onclick="delD(${i})" aria-label="মুছুন">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<div style="color:var(--mut)">'+(D.length?'কিছু পাওয়া যায়নি':'এখনো কোনো ডিস্ট্রিবিউটর যোগ করা হয়নি')+'</div>';
