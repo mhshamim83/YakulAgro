@@ -358,7 +358,8 @@ label{font-size:12px}
 <div class="card" id="pm"><h2>সব পণ্য (<span id="pcount">0</span>টি)</h2><div class="row" id="padd" style="margin-bottom:6px"><button class="p" style="width:100%;display:flex;justify-content:space-between;align-items:center" onclick="pTog()">+ নতুন পণ্য যোগ করুন<span class="chev">▾</span></button></div><div id="pform" hidden><div class="g"><label class="w">পণ্যের নাম<input id="pn"></label><label class="w">Active Ingredients<input id="pa"></label>
 <label>প্যাক সাইজ<input id="pkk" placeholder="যেমন 1 Kg"></label><label>কার্টন প্রতি দাম<input id="pp" type="number" inputmode="decimal"></label><label class="w">আইকন<select id="pty"><option value="p">📦 প্যাকেট</option><option value="b">🧴 বোতল</option><option value="g">🛍 ব্যাগ</option></select></label></div>
 <div class="row" style="margin-top:10px"><button class="p" id="pbtn" onclick="saveP()">পণ্য সেভ করুন</button><button id="pcancel" hidden onclick="pClose()">বাতিল</button></div></div>
-<input id="pq" placeholder="🔍 পণ্য খুঁজুন…" oninput="renderP()" style="margin-top:14px"><div id="pl" style="margin-top:10px"></div></div></section>
+<input id="pq" placeholder="🔍 পণ্য খুঁজুন…" oninput="renderP()" style="margin-top:14px"><div id="pl" style="margin-top:10px"></div></div>
+<div class="card" style="margin-top:12px"><h2>স্টক রিপোর্ট (পণ্য অনুযায়ী)</h2><div id="stkRep" style="overflow-x:auto"></div><div class="row" style="margin-top:10px"><button class="p" onclick="stkRepPDF()">PDF ↓</button><button onclick="stkRepPrint()">প্রিন্ট</button></div></div></section>
 <section id="v-set" class="view no"><h1>সেটিংস ও ব্যাকআপ</h1>
 <div class="card"><h2>কোম্পানির তথ্য</h2><div class="g" id="set"></div></div>
 <div class="card"><h2>ব্যাকআপ</h2><div id="warn" style="color:var(--bad);font-size:14px;margin-bottom:6px"></div><div class="row"><button onclick="exportCSV()">সব ইনভয়েস, পেমেন্ট, পণ্য ও ডিস্ট্রিবিউটর CSV ডাউনলোড</button><button onclick="document.getElementById('imp').click()">CSV ইমপোর্ট</button><input id="imp" type="file" accept=".csv,text/csv,text/plain" hidden onchange="importCSV(this)"></div><div id="bk" style="color:var(--mut);font-size:14px;margin-top:6px"></div></div>
@@ -456,10 +457,38 @@ p:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" s
 g:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 9.5V8a4.5 4.5 0 0 1 9 0v1.5"/><circle cx="11.5" cy="10.5" r=".6" fill="currentColor"/><circle cx="20.5" cy="10.5" r=".6" fill="currentColor"/><path d="M6.5 10.5h19l1.2 17.5H5.3z"/><path d="M10 10.5 9 27.2M5.3 28l4.6-2.2"/></svg>'};
 const pty=c=>c&&(c.ty==='b'||c.ty==='g')?c.ty:'p';
 const pIcon=c=>ICO[pty(c)];
-function renderP(){const K=pkeys();$('#pcount').textContent=K.length;const q=nk(($('#pq')||{}).value);
+/* ---------- Stock (per product, in the পণ্য tab) ---------- */
+let STK=ld('inv_stock',[]),STKOPEN=null;
+function stkIn(n){return STK.filter(x=>nk(x.p)===nk(n))}
+function stkOut(n){const rows=[];H.forEach(h=>{if(h.x)return;const d=pd(h.date);if(!d)return;(h.items||[]).forEach(it=>{if(nk(it.p)===nk(n)&&(+it.q||0)>0)rows.push({d,date:h.date,no:+h.no||0,inv:'#'+h.no,q:+it.q})})});return rows}
+function stkBal(n){return r2(stkIn(n).reduce((z,x)=>z+(+x.q||0),0)-stkOut(n).reduce((z,x)=>z+x.q,0))}
+function stkLedger(n){const ins=stkIn(n).map(x=>({d:pd(x.date)||0,date:x.date,desc:'স্টক ঢোকানো'+(x.rmk?' · '+x.rmk:''),inQ:+x.q||0,outQ:0,id:x.id})),outs=stkOut(n).map(x=>({d:x.d,date:x.date,desc:'বিক্রি '+x.inv,inQ:0,outQ:x.q,id:null}));
+ const all=ins.concat(outs).sort((a,b)=>(a.d-b.d)||((b.inQ>0)-(a.inQ>0)));let bal=0;all.forEach(r=>{bal=r2(bal+r.inQ-r.outQ);r.bal=bal});return all}
+function stkToggle(n){STKOPEN=STKOPEN===n?null:n;renderP();if(STKOPEN){const el=document.querySelector('.stkp');if(el&&el.scrollIntoView)el.scrollIntoView({block:'center'})}}
+function stkPanel(n){const L=stkLedger(n);
+ const rows=L.length?L.map(r=>`<tr><td class="dt-d">${e(r.date)}</td><td>${e(r.desc)}</td><td style="text-align:right">${r.inQ?fmt(r.inQ):''}</td><td style="text-align:right">${r.outQ?fmt(r.outQ):''}</td><td style="text-align:right;color:${r.bal<0?'var(--bad)':'inherit'}"><b>${fmt(r.bal)}</b></td><td>${r.id?`<button class="d" onclick="stkDel('${r.id}')" aria-label="মুছুন">✕</button>`:''}</td></tr>`).join(''):'<tr><td colspan="6" style="color:var(--mut)">এখনো কোনো স্টক নেই</td></tr>';
+ return `<div class="stkp" style="margin-top:12px;border-top:1px dashed var(--line);padding-top:12px"><b>স্টক (${e(n)})</b>
+<div class="g" style="margin-top:8px"><label>তারিখ<span>${dfField('sk',ddIso(todayDD()),'')}</span></label><label>কার্টন<input id="skq" type="number" inputmode="decimal"></label><label class="w">রিমার্ক<input id="skr"></label></div>
+<div class="row" style="margin-top:8px"><button class="p" onclick="stkAdd()">স্টকে যোগ করুন</button></div>
+<div class="tw" style="margin-top:10px"><table class="dt"><thead><tr><th>তারিখ</th><th>বিবরণ</th><th style="text-align:right">ঢোকা</th><th style="text-align:right">বের</th><th style="text-align:right">ব্যালেন্স</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>`}
+function todayDD(){return today()}
+function stkAdd(){const n=STKOPEN;if(!n)return;const q=parseFloat(($('#skq')||{}).value);if(!q||q<=0){alert('কার্টনের সংখ্যা লিখুন');return}
+ const iso=parseTyped((document.getElementById('sk_t')||{}).value)||(document.getElementById('sk_p')||{}).value||iso0();
+ STK.push({id:Date.now()+Math.random(),p:n,date:isoDD(iso)||today(),q:q,rmk:(($('#skr')||{}).value||'').trim()});sv('inv_stock',STK);renderP();toast('স্টক যোগ হয়েছে')}
+function iso0(){return iso(new Date())}
+function stkDel(id){if(!confirm('এই স্টক এন্ট্রিটি মুছবেন?'))return;STK=STK.filter(x=>String(x.id)!==String(id));sv('inv_stock',STK);renderP()}
+function stkReport(){return pkeys().map(n=>{const i=stkIn(n).reduce((z,x)=>z+(+x.q||0),0),o=stkOut(n).reduce((z,x)=>z+x.q,0);return {n,i:r2(i),o:r2(o),b:r2(i-o)}})}
+function stkRepHTML(){const R=stkReport();const body=R.map((r,k)=>`<tr><td class="c">${k+1}</td><td>${e(r.n)}</td><td class="n">${fmt(r.i)}</td><td class="n">${fmt(r.o)}</td><td class="n">${fmt(r.b)}</td></tr>`).join('');
+ return `<div class="outr" style="font-family:'Hind Siliguri',sans-serif;color:#000"><div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #6eb67e;padding-bottom:6px;margin-bottom:8px"><img src="${LOGO}" alt="" style="width:90px"><div><div style="font:italic 700 18px 'Times New Roman',serif">${e(S.co)}</div><div style="font-size:13px;font-weight:700">Stock Report (Product-wise)</div></div><div style="margin-left:auto;text-align:right;font-size:11px">Date: ${today()}</div></div>
+<table style="width:100%;border-collapse:collapse;font-size:10px;table-layout:fixed"><colgroup><col style="width:6%"><col style="width:40%"><col style="width:18%"><col style="width:18%"><col style="width:18%"></colgroup><thead><tr style="background:#eee"><th>SL</th><th>Product</th><th>Stock In (ctn)</th><th>Stock Out (ctn)</th><th>Balance (ctn)</th></tr></thead><tbody>${body}</tbody></table>
+<style>.outr td,.outr th{border:1px solid #000;padding:3px 4px;text-align:left}.outr td.c{text-align:center}.outr td.n{text-align:right;white-space:nowrap}</style></div>`}
+function stkRepRender(){const el=document.getElementById('stkRep');if(el)el.innerHTML=pkeys().length?stkRepHTML().replace(/<style>[\s\S]*?<\/style>/,''):'<div style="color:var(--mut)">কোনো পণ্য নেই</div>'}
+function stkRepPrint(){isoPrint(stkRepHTML(),PORT_CSS,794)}
+function stkRepPDF(){isoPDF(stkRepHTML(),PORT_CSS,794,'Stock-Report-'+today().replace(/\./g,'-')+'.pdf','portrait')}
+function renderP(){const K=pkeys();$('#pcount').textContent=K.length;stkRepRender();const q=nk(($('#pq')||{}).value);
 const L=K.filter(n=>!q||nk(n+' '+(C[n].a||'')).indexOf(q)>=0);
 $('#pl').innerHTML=L.length?L.map(n=>{const c=C[n],ch=Array.from(String(n).trim())[0]||'?';
-return `<div class="pc"><div class="pc1"><span class="pav">${pIcon(c)}</span><div class="pnm"><b>${e(n)}</b><span class="pgn">${c.a?e(c.a):'জেনেরিক নাম দেওয়া হয়নি'}</span></div></div><div class="pac"><button data-n="${e(n)}" onclick="editP(this.dataset.n)">✎ এডিট</button><button class="d" data-n="${e(n)}" onclick="delP(this.dataset.n)" aria-label="মুছুন">✕</button><span class="pch">${c.k?`<span class="chp">📦 ${e(c.k)}</span>`:''}${c.pr?`<span class="chp pr">৳ ${e(c.pr)}</span>`:''}${!c.k&&!c.pr?'<span class="chp">প্যাক ও দাম দেওয়া হয়নি</span>':''}</span></div></div>`}).join(''):'<div style="color:var(--mut)">'+(K.length?'কিছু পাওয়া যায়নি':'এখনো কোনো পণ্য নেই')+'</div>'}
+return `<div class="pc"><div class="pc1"><span class="pav">${pIcon(c)}</span><div class="pnm"><b>${e(n)}</b><span class="pgn">${c.a?e(c.a):'জেনেরিক নাম দেওয়া হয়নি'}</span></div></div><div class="pac"><button data-n="${e(n)}" onclick="editP(this.dataset.n)">✎ এডিট</button><button data-n="${e(n)}" onclick="stkToggle(this.dataset.n)">📦 স্টক</button><button class="d" data-n="${e(n)}" onclick="delP(this.dataset.n)" aria-label="মুছুন">✕</button><span class="pch">${c.k?`<span class="chp">📦 ${e(c.k)}</span>`:''}${c.pr?`<span class="chp pr">৳ ${e(c.pr)}</span>`:''}${!c.k&&!c.pr?'<span class="chp">প্যাক ও দাম দেওয়া হয়নি</span>':''}<span class="chp ${stkBal(n)<0?'du':''}">স্টক ${fmt(stkBal(n))} কার্টন</span></span></div>${STKOPEN===n?stkPanel(n):''}</div>`}).join(''):'<div style="color:var(--mut)">'+(K.length?'কিছু পাওয়া যায়নি':'এখনো কোনো পণ্য নেই')+'</div>'}
 function pTog(){if($('#pform').hidden)pOpen();else pClose()}
 function pOpen(){clrP();$('#pform').hidden=false;$('#padd').classList.add('open');$('#pcancel').hidden=false;const x=$('#pn');if(x&&x.focus)x.focus()}
 function pClose(){clrP();$('#pform').hidden=true;$('#padd').classList.remove('open')}
