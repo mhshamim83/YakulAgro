@@ -697,7 +697,7 @@ const cancelD=clrD;
 function delD(i){if(confirm(D[i].n+' কে তালিকা থেকে মুছবেন?')){D.splice(i,1);clrD();sd()}}
 function sortD(){if(confirm('নাম অনুযায়ী সাজালে সিরিয়াল নম্বর বদলে যাবে। করবেন?')){D.sort((a,b)=>a.n.localeCompare(b.n));D.forEach((d,i)=>d.t=i+1);sd()}}
 function openLedgerD(i){const d=D[i];if(!d)return;tab('lg');LGQ='';const q=document.getElementById('lgq');if(q)q.value='';lgFilter();const k=LGL.findIndex(n=>nk(n)===nk(d.n));LGI=k<0?0:k;lgShow()}
-function renderOutScr(){const el=document.getElementById('outScr');if(el)el.innerHTML=D.length?outHTML():'<div style="color:var(--mut)">ডিস্ট্রিবিউটর তালিকা খালি</div>'}
+function renderOutScr(){const el=document.getElementById('outScr');if(el)el.innerHTML=D.length?outScreenHTML():'<div style="color:var(--mut)">ডিস্ট্রিবিউটর তালিকা খালি</div>'}
 function renderD(){const t=($('#fs').value||'').trim().toLowerCase();
 const L=D.map((d,i)=>[d,i]).filter(([d])=>!t||(d.n+' '+d.p+' '+d.m+' '+d.a).toLowerCase().includes(t));
 $('#dlst').innerHTML=L.length?`<div class="tw"><table class="dt"><thead><tr><th>SL</th><th>ডিস্ট্রিবিউটর</th><th>প্রোপাইটর</th><th>মোবাইল</th><th>ঠিকানা</th><th></th></tr></thead><tbody>${L.map(([d,i])=>`<tr><td>${i+1}</td><td><b class="dnl" onclick="openLedgerD(${i})" title="লেজার বুক খুলুন">${e(d.n)}</b> </td><td>${e(d.p)}</td><td>${callBtn(d.m)}${e(d.m)}</td><td>${e(d.a)}</td><td class="ac"><button onclick="editD(${i})">এডিট</button> <button class="d" onclick="delD(${i})" aria-label="মুছুন">✕</button></td></tr>`).join('')}</tbody></table></div>`:'<div style="color:var(--mut)">'+(D.length?'কিছু পাওয়া যায়নি':'এখনো কোনো ডিস্ট্রিবিউটর যোগ করা হয়নি')+'</div>';
@@ -1040,11 +1040,16 @@ return `<div class="lpage bk"><div class="lh"><img src="${LOGO}" alt=""><div><di
 <tr><td colspan="2"><b>Total</b></td><td class="n"></td><td class="n"><b>${fmt(tInv)}</b></td><td></td><td></td><td></td><td class="n"><b>${fmt(tPay)}</b></td><td class="n"><b>${fmt(rec)}</b></td><td class="n"><b>${fmt(tBon)}</b></td><td class="n"><b>${f(G.close)}</b></td><td></td></tr></tbody></table>
 <div style="margin-top:12px;text-align:right;font-size:15px"><b>${G.close>0?'Total Receivable: '+fmt(G.close):G.close<0?'Advance Balance: '+fmt(-G.close):'Balance: Nil'}</b></div></div>`}
 /* ---------- Outstanding report: every distributor, in distributor-list order, one page ---------- */
-function outHTML(){
- const f=n=>(n<0?'-':'')+fmt(Math.abs(n));
- const rowsArr=D.map((d,i)=>{const sales=r2(H.filter(h=>!h.x&&nk(h.dname)===nk(d.n)).reduce((z,h)=>z+(+h.total||0),0));
+function outRows(){const rowsArr=D.map((d,i)=>{const sales=r2(H.filter(h=>!h.x&&nk(h.dname)===nk(d.n)).reduce((z,h)=>z+(+h.total||0),0));
   const L=ledger(d.n),due=r2(L.due),coll=r2(sales-due);return {i:i+1,d,sales,coll,due,adv:r2(L.credit)}});
- const tS=r2(rowsArr.reduce((z,r)=>z+r.sales,0)),tC=r2(rowsArr.reduce((z,r)=>z+r.coll,0)),tD=r2(rowsArr.reduce((z,r)=>z+r.due,0));
+ return {rowsArr,tS:r2(rowsArr.reduce((z,r)=>z+r.sales,0)),tC:r2(rowsArr.reduce((z,r)=>z+r.coll,0)),tD:r2(rowsArr.reduce((z,r)=>z+r.due,0))}}
+/* on screen: the app's own table style (same as the dashboard tables) */
+function outScreenHTML(){const f=n=>(n<0?'-':'')+fmt(Math.abs(n));const {rowsArr,tS,tC,tD}=outRows();
+ const body=rowsArr.map(r=>`<tr><td>${e(r.d.n)}</td><td style="text-align:right">${fmt(r.sales)}</td><td style="text-align:right">${f(r.coll)}</td><td style="text-align:right;color:${r.due>0?'var(--bad)':'var(--acc)'}">${r.due>0?fmt(r.due):(r.due<0?'অগ্রিম '+fmt(-r.due):'শূন্য')}</td></tr>`).join('');
+ return `<div class="tw"><table class="dt"><thead><tr><th>ডিস্ট্রিবিউটর</th><th style="text-align:right">বিক্রি</th><th style="text-align:right">আদায়</th><th style="text-align:right">বাকি</th></tr></thead><tbody>${body}</tbody><tfoot><tr><td><b>মোট</b></td><td style="text-align:right"><b>${fmt(tS)}</b></td><td style="text-align:right"><b>${fmt(tC)}</b></td><td style="text-align:right;color:var(--bad)"><b>${fmt(tD)}</b></td></tr></tfoot></table></div>`}
+/* PDF and print: the document layout */
+function outHTML(){
+ const f=n=>(n<0?'-':'')+fmt(Math.abs(n));const {rowsArr,tS,tC,tD}=outRows();
  const body=rowsArr.map(r=>`<tr><td class="c">${r.i}</td><td>${e(r.d.n)}</td><td>${e(r.d.p||'')}</td><td class="c">${e(r.d.m||'')}</td><td class="n">${fmt(r.sales)}</td><td class="n">${f(r.coll)}</td><td class="n" style="color:${r.due>0?'#b3261e':'#1f6b45'}">${r.due>0?fmt(r.due):(r.due<0?'Adv '+fmt(-r.due):'Nil')}</td></tr>`).join('');
  return `<div class="outr" style="font-family:'Hind Siliguri',sans-serif;color:#000"><div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #6eb67e;padding-bottom:6px;margin-bottom:8px"><img src="${LOGO}" alt="" style="width:90px"><div><div style="font:italic 700 18px 'Times New Roman',serif">${e(S.co)}</div><div style="font-size:13px;font-weight:700">Outstanding Report (All Distributors)</div></div><div style="margin-left:auto;text-align:right;font-size:11px">Date: ${today()}<br>Distributors: ${D.length}</div></div>
 <table style="width:100%;border-collapse:collapse;font-size:10px;table-layout:fixed">
