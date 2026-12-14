@@ -327,6 +327,7 @@ label{font-size:12px}
 <label>মোবাইল নং<input id="fm" type="tel" inputmode="tel"></label>
 <label class="w">ঠিকানা<input id="fa"></label></div>
 <div class="row" style="margin-top:10px"><button class="p" id="fb" onclick="saveD()">যোগ করুন</button><button id="fc" hidden onclick="cancelD()">বাতিল</button></div></div></div>
+<div class="row" style="margin-bottom:12px"><button onclick="outPDF()">Outstanding PDF ↓</button><button onclick="outPrint()">Outstanding প্রিন্ট</button></div>
 <div class="card"><h2>তালিকা (<span id="dc2">0</span>)</h2><input id="fs" placeholder="নাম, মোবাইল বা ঠিকানা দিয়ে খুঁজুন" oninput="renderD()"><div id="dlst" style="margin-top:8px"></div></div>
 <div class="card"><h2>A4 প্রিন্ট ও PDF</h2><div class="row"><button class="p" onclick="lpdf()">PDF ডাউনলোড</button><button onclick="lprint()">A4 প্রিন্ট</button><button onclick="sortD()">নাম অনুযায়ী সাজান</button></div></div>
 <div class="card"><h2>ব্যাকআপ</h2><div id="bkd" style="font-size:14px;margin-bottom:8px"></div><div class="row"><button onclick="exportD()">CSV ডাউনলোড</button><button onclick="document.getElementById('impd').click()">CSV ইমপোর্ট</button><input id="impd" type="file" accept=".csv,text/csv,text/plain" hidden onchange="importD(this)"></div></div>
@@ -1037,6 +1038,22 @@ return `<div class="lpage bk"><div class="lh"><img src="${LOGO}" alt=""><div><di
 <tr><td colspan="10"><b>Opening Balance</b></td><td class="n"><b>${f(G.opening)}</b></td><td></td></tr>${rowsH}
 <tr><td colspan="2"><b>Total</b></td><td class="n"></td><td class="n"><b>${fmt(tInv)}</b></td><td></td><td></td><td></td><td class="n"><b>${fmt(tPay)}</b></td><td class="n"><b>${fmt(rec)}</b></td><td class="n"><b>${fmt(tBon)}</b></td><td class="n"><b>${f(G.close)}</b></td><td></td></tr></tbody></table>
 <div style="margin-top:12px;text-align:right;font-size:15px"><b>${G.close>0?'Total Receivable: '+fmt(G.close):G.close<0?'Advance Balance: '+fmt(-G.close):'Balance: Nil'}</b></div></div>`}
+/* ---------- Outstanding report: every distributor, in distributor-list order, one page ---------- */
+function outHTML(){
+ const f=n=>(n<0?'-':'')+fmt(Math.abs(n));
+ const rowsArr=D.map((d,i)=>{const sales=r2(H.filter(h=>!h.x&&nk(h.dname)===nk(d.n)).reduce((z,h)=>z+(+h.total||0),0));
+  const L=ledger(d.n),due=r2(L.due),coll=r2(sales-due);return {i:i+1,d,sales,coll,due,adv:r2(L.credit)}});
+ const tS=r2(rowsArr.reduce((z,r)=>z+r.sales,0)),tC=r2(rowsArr.reduce((z,r)=>z+r.coll,0)),tD=r2(rowsArr.reduce((z,r)=>z+r.due,0));
+ const body=rowsArr.map(r=>`<tr><td class="c">${r.i}</td><td>${e(r.d.n)}</td><td>${e(r.d.p||'')}</td><td class="c">${e(r.d.m||'')}</td><td class="n">${fmt(r.sales)}</td><td class="n">${f(r.coll)}</td><td class="n" style="color:${r.due>0?'#b3261e':'#1f6b45'}">${r.due>0?fmt(r.due):(r.due<0?'Adv '+fmt(-r.due):'Nil')}</td></tr>`).join('');
+ return `<div style="font-family:'Hind Siliguri',sans-serif;color:#000"><div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #6eb67e;padding-bottom:6px;margin-bottom:8px"><img src="${LOGO}" alt="" style="width:90px"><div><div style="font:italic 700 18px 'Times New Roman',serif">${e(S.co)}</div><div style="font-size:13px;font-weight:700">Outstanding Report (All Distributors)</div></div><div style="margin-left:auto;text-align:right;font-size:11px">Date: ${today()}<br>Distributors: ${D.length}</div></div>
+<table style="width:100%;border-collapse:collapse;font-size:10px;table-layout:fixed">
+<colgroup><col style="width:5%"><col style="width:24%"><col style="width:17%"><col style="width:14%"><col style="width:13%"><col style="width:12%"><col style="width:15%"></colgroup>
+<thead><tr style="background:#eee"><th>SL</th><th>Distributor</th><th>Proprietor</th><th>Mobile</th><th>Total Sales</th><th>Collected</th><th>Outstanding</th></tr></thead>
+<tbody>${body}</tbody>
+<tfoot><tr><td colspan="4" style="font-weight:700">Total</td><td class="n" style="font-weight:700">${fmt(tS)}</td><td class="n" style="font-weight:700">${fmt(tC)}</td><td class="n" style="font-weight:700;color:#b3261e">${fmt(tD)}</td></tr></tfoot></table>
+<style>td,th{border:1px solid #000;padding:3px 4px;text-align:left;overflow-wrap:anywhere}td.c{text-align:center}td.n{text-align:right;white-space:nowrap}</style></div>`}
+function outPrint(){if(!D.length){alert('ডিস্ট্রিবিউটর তালিকা খালি');return}isoPrint(outHTML(),PORT_CSS,794)}
+function outPDF(){if(!D.length){alert('ডিস্ট্রিবিউটর তালিকা খালি');return}isoPDF(outHTML(),PORT_CSS,794,'Outstanding-'+today().replace(/\./g,'-')+'.pdf','portrait')}
 function lgPrint(){if(!LD)return;isoPrint(lgHTML(LD),LAND_CSS,1040)}
 
 addEventListener('afterprint',()=>{const st=document.getElementById('lgps');if(st)st.textContent=''});
