@@ -124,7 +124,8 @@ button.p{background:linear-gradient(135deg,var(--acc),#277a50);border:0;box-shad
 .bd{background:var(--bad);color:#fff;border-radius:6px;padding:1px 7px;font-size:12px}
 .sug{position:absolute;left:0;right:0;z-index:12;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);max-height:260px;overflow:auto;margin-top:3px}.sug:empty{display:none}
 .sug div{padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}.sug div:last-child{border:0}.sug b{display:block}.sug small{color:var(--mut)}
-body.tb #v-due{display:block}body.to #v-off{display:block}
+body.tb #v-due{display:block}
+body.tlg #v-lg{display:block}body.to #v-off{display:block}
 .dt.cp.rt{table-layout:fixed;width:100%}.dt.cp.rt th:nth-child(2),.dt.cp.rt td:nth-child(2){width:84px}.dt.cp.rt th:nth-child(3),.dt.cp.rt td:nth-child(3){width:118px}
 .dt.cp{min-width:0;font-size:13px;table-layout:auto}.dt.cp td:first-child{white-space:normal;word-break:break-word}.dt.cp th,.dt.cp td{padding:6px 5px}.dt.cp th{font-size:12px;white-space:nowrap}
 select{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:2px}
@@ -274,6 +275,10 @@ label{font-size:12px}
 /* মেনুর ফন্ট: কম্পিউটারে বড়, মোবাইলে ছোট */
 @media screen and (min-width:900px){.nav button{font-size:15px}}
 @media (max-width:899px){.nav button{font-size:9px}}
+.lgnav{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.lgarr{width:44px;height:44px;border-radius:50%;padding:0;font-size:24px;line-height:1;flex:none}
+.lgname{flex:1;text-align:center;min-width:0}.lgname b{display:block;font-size:17px;overflow-wrap:anywhere}.lgname small{color:var(--mut)}
+.lgi{text-align:center;color:var(--mut);font-size:14px;margin-top:8px;line-height:1.6}
 </style></head><body class="td">
 <header class="top no"><img id="hlogo" alt=""><div style="flex:1"><b id="hco"></b><small>ইনভয়েস ও ডিস্ট্রিবিউটর ম্যানেজার</small></div><button id="setb" class="thbtn" onclick="tab('s')" title="সেটিংস" aria-label="সেটিংস"><span class="cnt" id="cn_s"></span><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button><button id="thm" class="thbtn" onclick="togTheme()" title="ডার্ক / লাইট মোড" aria-label="ডার্ক / লাইট মোড"></button><span id="sdot" class="sdot s_off" onclick="tab('s')" title="সিঙ্ক"></span></header>
 <div class="app">
@@ -336,6 +341,13 @@ label{font-size:12px}
 <div class="row" style="margin-top:10px"><button class="p" id="ob_" onclick="saveO()">যোগ করুন</button><button id="oc_" hidden onclick="clrO()">বাতিল</button></div></div></div>
 <div class="card"><h2>কে কত বিক্রি করলেন</h2><div class="seg" id="oper"><button class="chipb" data-p="t" onclick="setOP('t')">আজ</button><button class="chipb" data-p="w" onclick="setOP('w')">এই সপ্তাহ</button><button class="chipb" data-p="m" onclick="setOP('m')">এই মাস</button><button class="chipb" data-p="l" onclick="setOP('l')">গত মাস</button><button class="chipb" data-p="a" onclick="setOP('a')">সব</button></div>
 <div class="sortbar" id="osrt"><div class="sortlbl">সাজান অনুযায়ী</div><div class="seg"><button class="chipb" data-s="s" onclick="setOS('s')">বেশি বিক্রি</button><button class="chipb" data-s="c" onclick="setOS('c')">কার্টন</button><button class="chipb" data-s="n" onclick="setOS('n')">ইনভয়েস</button><button class="chipb" data-s="d" onclick="setOS('d')">বেশি বাকি</button><button class="chipb" data-s="k" onclick="setOS('k')">নাম</button></div></div><div class="g stats" id="osum"></div><div id="olst"></div></div></section>
+<section id="v-lg" class="view no"><h1>লেজার</h1>
+<input id="lgq" placeholder="Search..." oninput="lgSearch()" style="margin-bottom:12px">
+<div class="lgnav"><button class="lgarr" onclick="lgMove(-1)" aria-label="আগের">‹</button><div class="lgname" id="lgn"></div><button class="lgarr" onclick="lgMove(1)" aria-label="পরের">›</button></div>
+<div id="lgi" class="lgi"></div>
+<div class="card" style="margin-top:12px;padding:8px"><div id="lgtb" style="overflow-x:auto"></div></div>
+<div class="row" style="margin-top:12px"><button class="p" onclick="lgPDFNow()">PDF ↓</button><button onclick="lgCSVNow()">ডাউনলোড (CSV)</button><button onclick="lgPrintNow()">প্রিন্ট</button></div>
+</section>
 <section id="v-pro" class="view no"><h1>পণ্যের তালিকা</h1>
 <div class="card" id="pm"><h2>সব পণ্য (<span id="pcount">0</span>টি)</h2><div class="row" id="padd" style="margin-bottom:6px"><button class="p" style="width:100%;display:flex;justify-content:space-between;align-items:center" onclick="pTog()">+ নতুন পণ্য যোগ করুন<span class="chev">▾</span></button></div><div id="pform" hidden><div class="g"><label class="w">পণ্যের নাম<input id="pn"></label><label class="w">Active Ingredients<input id="pa"></label>
 <label>প্যাক সাইজ<input id="pkk" placeholder="যেমন 1 Kg"></label><label>কার্টন প্রতি দাম<input id="pp" type="number" inputmode="decimal"></label><label class="w">আইকন<select id="pty"><option value="p">📦 প্যাকেট</option><option value="b">🧴 বোতল</option><option value="g">🛍 ব্যাগ</option></select></label></div>
@@ -349,7 +361,7 @@ label{font-size:12px}
 </div>
 <div class="card"><h2>সেভ করা ডেটার জায়গা</h2><div id="stor"></div><div class="row" style="margin-top:10px"><button onclick="arch(3)">৩ মাসের আগের ইনভয়েস সরান</button><button onclick="arch(6)">৬ মাসের আগের সরান</button></div><div style="color:var(--mut);font-size:13px;margin-top:8px">সরানোর আগে নিজে থেকে ব্যাকআপ CSV নামবে। পরে দরকার হলে সেই CSV ইমপোর্ট করলেই ফিরে আসবে।</div></div></section>
 </div>
-<nav class="nav no" id="nav"><button data-t="i" onclick="tab('i')"><span class="cnt" id="cn_i"></span><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>ইনভয়েস</button><button data-t="h" onclick="tab('h')"><span class="cnt" id="cn_h"></span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>ইতিহাস</button><button data-t="l" onclick="tab('l')"><span class="cnt" id="dn"></span><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>ডিস্ট্রিবিউটর</button><button data-t="d" class="on" onclick="tab('d')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>ড্যাশবোর্ড</button><button data-t="o" onclick="tab('o')"><span class="cnt" id="cn_o"></span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>এএসএম</button><button data-t="b" onclick="tab('b')"><span class="cnt" id="cn_b"></span><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>বাকি</button><button data-t="p" onclick="tab('p')"><span class="cnt" id="cn_p"></span><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>পণ্য</button></nav>
+<nav class="nav no" id="nav"><button data-t="i" onclick="tab('i')"><span class="cnt" id="cn_i"></span><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>ইনভয়েস</button><button data-t="h" onclick="tab('h')"><span class="cnt" id="cn_h"></span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>ইতিহাস</button><button data-t="l" onclick="tab('l')"><span class="cnt" id="dn"></span><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>ডিস্ট্রিবিউটর</button><button data-t="d" class="on" onclick="tab('d')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>ড্যাশবোর্ড</button><button data-t="o" onclick="tab('o')"><span class="cnt" id="cn_o"></span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>এএসএম</button><button data-t="b" onclick="tab('b')"><span class="cnt" id="cn_b"></span><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>বাকি</button><button data-t="lg" onclick="tab('lg')"><svg viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M4 16a4 4 0 0 1 4-4h12"/><line x1="9" y1="8" x2="16" y2="8"/></svg>লেজার</button><button data-t="p" onclick="tab('p')"><span class="cnt" id="cn_p"></span><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>পণ্য</button></nav>
 <div id="lprint"></div>
 <div class="mo no" id="mo" onclick="if(event.target===this)closeM()"><div class="sheet"><div class="row" style="justify-content:space-between;align-items:center"><b>পণ্য বেছে নিন</b><button class="p" onclick="closeM()">হয়ে গেছে</button></div><input id="ps" placeholder="🔍 পণ্য খুঁজুন…" oninput="renderPick()" style="margin-top:8px"><div class="lst" id="chips"></div></div></div>
 <div class="mo no" id="mo2" onclick="if(event.target===this)closeDM()"><div class="sheet"><div class="row" style="justify-content:space-between;align-items:center"><b>ডিস্ট্রিবিউটর বেছে নিন</b><button onclick="closeDM()">বন্ধ করুন</button></div><input id="dps" placeholder="🔍 নাম, মোবাইল বা ঠিকানা দিয়ে খুঁজুন…" oninput="renderDP()" style="margin-top:8px"><div class="lst" id="dpl"></div></div></div>
@@ -491,7 +503,11 @@ function setOri(o){OR=o==='p'?'p':'l';sv('inv_ori',OR);draw()}
 addEventListener('resize',fit);addEventListener('beforeprint',()=>{lay();$('#sheet').style.zoom=1});addEventListener('afterprint',()=>{fit()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{lay();fit()});
 
-async function save(){if(I.items.some(x=>!String(x.p||'').trim()&&((+x.q)||(+x.pr)))){alert('পণ্যের নাম লিখুন');return false}
+async function save(){
+/* an empty invoice (no customer, no product, no quantity, no price) is never saved or printed */
+const blankInv=!String(I.dname||'').trim()&&!I.items.some(x=>String(x.p||'').trim()||(+x.q)||(+x.pr));
+if(blankInv){alert('ইনভয়েসে কিছু লেখা নেই। ক্রেতা বা পণ্য লিখুন, তারপর সেভ/প্রিন্ট করুন।');return false}
+if(I.items.some(x=>!String(x.p||'').trim()&&((+x.q)||(+x.pr)))){alert('পণ্যের নাম লিখুন');return false}
 if(total()>5e6&&!confirm('মোট টাকা ৳ '+fmt(total())+' — অনেক বেশি মনে হচ্ছে। পণ্যের দাম বা পরিমাণে ভুল সংখ্যা লেখা হয়নি তো? এভাবেই সেভ করবেন?'))return false;if(I.pay==='credit'&&!String(I.dname||'').trim()){alert('বাকির ইনভয়েসে ডিস্ট্রিবিউটরের নাম দিন, নাহলে বাকির হিসাবে ধরা যাবে না');return false}if(!I._s){const n=await reserveNo();I.no=String(n);I._id=nid();renderForm();draw()}save0();return true}
 function save0(){
 autoD();autoO();I._s=1;
@@ -793,7 +809,7 @@ $('#dbuy').innerHTML=bars(BY,o=>'৳ '+fmt(r2(o.a))+' · '+o.n+' টি',true);
 $('#dpsub').textContent='· '+DPL[DP];$('#dbsub').textContent='· '+DPL[DP]+' (চাপলে ইতিহাস)';
 if(DANIM){animStats();setTimeout(()=>{DANIM=false},700)}
 renderRep()}
-function _tab(x){document.body.className='t'+x;const sb=document.getElementById('setb');if(sb)sb.classList.toggle('on',x=='s');[].forEach.call(document.querySelectorAll('#nav button'),b=>b.className=b.dataset.t==x?'on':'');scrollTo(0,0);if(x=='i'){lay();fit()}else if(x=='l')renderD();else if(x=='o')renderOff();else if(x=='d'){DANIM=true;renderDash()}else if(x=='h')renderHist();else if(x=='b')renderDue();else if(x=='s'){stor();fbUI()}}
+function _tab(x){document.body.className='t'+x;const sb=document.getElementById('setb');if(sb)sb.classList.toggle('on',x=='s');[].forEach.call(document.querySelectorAll('#nav button'),b=>b.className=b.dataset.t==x?'on':'');scrollTo(0,0);if(x=='i'){lay();fit()}else if(x=='l')renderD();else if(x=='o')renderOff();else if(x=='d'){DANIM=true;renderDash()}else if(x=='h')renderHist();else if(x=='b')renderDue();else if(x=='lg'){lgOpen()}else if(x=='s'){stor();fbUI()}}
 let _tt;function toast(m){const t=$('#toast');t.textContent=m;t.className='toast on no';clearTimeout(_tt);_tt=setTimeout(()=>{t.className='toast no'},3500)}
 const dfind=n=>{n=String(n||'').trim().toLowerCase();return n?D.findIndex(d=>d.n.toLowerCase()===n):-1};
 function fillD(d){I.dname=d.n;I.daddr=d.a;I.prop=d.p;I.dcont=d.m;renderForm();draw()}
@@ -814,6 +830,25 @@ else{const o=MO[j];if(!o.m&&String(I.soc||'').trim()){o.m=String(I.soc).trim();s
 function pickO(){const j=ofind(I.so);if(j>=0){I.so=MO[j].n;I.soc=MO[j].m||I.soc||'';renderForm();draw()}}
 function selO(i){const o=MO[i];if(!o)return;I.so=o.n;I.soc=o.m||'';renderForm();draw();toast('এএসএমের তথ্য বসানো হয়েছে')}
 function pickD(){const j=dfind(I.dname);if(j>=0){fillD(D[j]);toast('তালিকা থেকে তথ্য বসানো হয়েছে')}}
+/* ---------- Ledger tab: one distributor at a time, full ledger, arrows to move ---------- */
+let LGL=[],LGI=0,LGQ='';
+function lgNames(){const names={};D.forEach(d=>{if(d&&d.n)names[nk(d.n)]=d.n});H.forEach(h=>{if(!h.x&&h.dname)names[nk(h.dname)]=names[nk(h.dname)]||h.dname});PY.forEach(y=>{if(y.dn)names[nk(y.dn)]=names[nk(y.dn)]||y.dn});return Object.keys(names).map(k=>names[k])}
+function lgInfo(nm){const dd=D.find(x=>nk(x.n)===nk(nm))||{};return dd}
+function lgFilter(){const q=nk(LGQ);LGL=lgNames().filter(n=>{if(!q)return true;const d=lgInfo(n);return [n,d.p,d.m,d.a].join(' ').toLowerCase().indexOf(q)>=0})}
+function lgOpen(){LGQ='';const q=document.getElementById('lgq');if(q)q.value='';lgFilter();LGI=0;lgShow()}
+function lgSearch(){LGQ=(document.getElementById('lgq')||{}).value||'';lgFilter();LGI=0;lgShow()}
+function lgMove(k){if(!LGL.length)return;LGI=(LGI+k+LGL.length)%LGL.length;lgShow()}
+function lgCur(){return LGL[LGI]||''}
+function lgShow(){const nm=lgCur(),el=document.getElementById('lgn');
+if(!nm){el.innerHTML='<span style="color:var(--mut)">কোনো ডিস্ট্রিবিউটর নেই</span>';document.getElementById('lgi').innerHTML='';document.getElementById('lgtb').innerHTML='';return}
+const dd=lgInfo(nm);el.innerHTML='<b>'+e(nm)+'</b><small>'+(LGI+1)+' / '+LGL.length+'</small>';
+document.getElementById('lgi').innerHTML=[dd.p?'প্রোপাইটর: '+e(dd.p):'',dd.m?'মোবাইল: '+e(dd.m):'',dd.a?'ঠিকানা: '+e(dd.a):''].filter(Boolean).join('<br>')||'<span style="color:var(--mut)">তথ্য যোগ করা হয়নি</span>';
+const G=lgBuild(nm);document.getElementById('lgtb').innerHTML=lgTable(G,{open:'শুরুর ব্যালেন্স',total:'মোট'})}
+function lgPDFNow(){if(!lgCur())return;LD=lgCur();lgPDF()}
+function lgPrintNow(){if(!lgCur())return;LD=lgCur();lgPrint()}
+function lgCSVNow(){const nm=lgCur();if(!nm)return;const G=lgBuild(nm);const L=['date,invoice_no,invoice_amount,payment_date,money_receipt_no,payment_mode,payment_amount,recover,bonus,receivable,remark'];let rec=0;
+G.rows.forEach(r=>{const isInv=r.dr>0;const pay=r.pay||0;if(!isInv||pay)rec+=pay;L.push([isInv?r.date:'',r.inv||'',isInv?r.dr:'',isInv?'':r.date,r.mrn||'',EN[r.method]||r.method||'',pay||'',rec,r.bonus||'',r.bal,r.rmk||''].map(qt).join(','))});
+dl('\ufeff'+L.join('\r\n'),'Ledger-'+nm.replace(/[^\w\u0980-\u09FF]+/g,'_')+'-'+today().replace(/\./g,'-')+'.csv','text/csv;charset=utf-8')}
 function renderDP(){const t=($('#dps').value||'').trim().toLowerCase();
 if(DMm==='pay'){const L=allDue().filter(x=>x.due>0&&(!t||nk(x.name).indexOf(t)>=0)).sort((a,b)=>b.due-a.due);
 $('#dpl').innerHTML=L.length?L.map(x=>`<div class="prow" data-n="${e(x.name)}" onclick="selDueName(this.dataset.n)"><div><b>${e(x.name||'(নাম নেই)')}</b><small>${x.n}টি ইনভয়েসে বাকি</small></div><b style="color:var(--bad);white-space:nowrap">৳ ${fmt(x.due)}</b></div>`).join(''):'<div style="color:var(--mut);padding:10px">'+(t?'কিছু পাওয়া যায়নি':'কারও কোনো বাকি নেই')+'</div>';return}
@@ -898,7 +933,7 @@ ps.forEach(y=>{const amt=+y.amt||0,bon=+y.bonus||0,pay=r2(amt-bon),touched=[];le
  out.push({d:pd(y.date),date:y.date,ord:2,no:0,inv:touched.join(', ')||'-',mrn:y.mrn||'',method:y.method||'নগদ',pay:r2(pay),bonus:bon,dr:0,cr:amt,note:y.note||'',kind:'pay'})});
 const remarkOf={};ivs.forEach(h=>{remarkOf['#'+h.no]=h.rmk||''});out.forEach(x=>{x.rmk=x.ord===2?(x.note||''):(remarkOf[x.inv]||'')});
 out.sort((a,b)=>(a.d-b.d)||(a.ord-b.ord)||(a.no-b.no));return out}
-function lgRange(){const f=$('#lgf').value,t=$('#lgt').value;return {a:f?new Date(f+'T00:00:00'):null,b:t?new Date(t+'T00:00:00'):null}}
+function lgRange(){const fe=document.getElementById('lgf'),te=document.getElementById('lgt');const f=fe?fe.value:'',t=te?te.value:'';return {a:f?new Date(f+'T00:00:00'):null,b:t?new Date(t+'T00:00:00'):null}}
 function lgAll(){$('#lgf').value='';$('#lgt').value='';renderLG()}
 function lgMonth(){const n=new Date(),a=new Date(n.getFullYear(),n.getMonth(),1),b=new Date(n.getFullYear(),n.getMonth()+1,0);$('#lgf').value=iso(a);$('#lgt').value=iso(b);renderLG()}
 /* ===== আলাদা ফ্রেমে (iframe) PDF ও প্রিন্ট: অ্যাপের স্ক্রিন/মেনু/মিডিয়া কুয়েরির প্রভাব থেকে মুক্ত ===== */
