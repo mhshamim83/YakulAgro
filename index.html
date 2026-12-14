@@ -279,6 +279,7 @@ label{font-size:12px}
 .lgarr{width:44px;height:44px;border-radius:50%;padding:0;font-size:24px;line-height:1;flex:none}
 .lgname{flex:1;text-align:center;min-width:0}.lgname b{display:block;font-size:17px;overflow-wrap:anywhere}.lgname small{color:var(--mut)}
 .lgi{text-align:center;color:var(--mut);font-size:14px;margin-top:8px;line-height:1.6}
+.outTbl{min-width:0!important;width:100%;table-layout:fixed}.outTbl td,.outTbl th{white-space:normal;overflow-wrap:anywhere;padding:7px 5px;font-size:13.5px}.outTbl td:not(:first-child),.outTbl th:not(:first-child){white-space:nowrap}
 </style></head><body class="td">
 <header class="top no"><img id="hlogo" alt=""><div style="flex:1"><b id="hco"></b><small>ইনভয়েস ও ডিস্ট্রিবিউটর ম্যানেজার</small></div><button id="setb" class="thbtn" onclick="tab('s')" title="সেটিংস" aria-label="সেটিংস"><span class="cnt" id="cn_s"></span><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button><button id="thm" class="thbtn" onclick="togTheme()" title="ডার্ক / লাইট মোড" aria-label="ডার্ক / লাইট মোড"></button><span id="sdot" class="sdot s_off" onclick="tab('s')" title="সিঙ্ক"></span></header>
 <div class="app">
@@ -1046,7 +1047,7 @@ function outRows(){const rowsArr=D.map((d,i)=>{const sales=r2(H.filter(h=>!h.x&&
 /* on screen: the app's own table style (same as the dashboard tables) */
 function outScreenHTML(){const f=n=>(n<0?'-':'')+fmt(Math.abs(n));const {rowsArr,tS,tC,tD}=outRows();
  const body=rowsArr.map(r=>`<tr><td>${e(r.d.n)}</td><td style="text-align:right">${fmt(r.sales)}</td><td style="text-align:right">${f(r.coll)}</td><td style="text-align:right;color:${r.due>0?'var(--bad)':'var(--acc)'}">${r.due>0?fmt(r.due):(r.due<0?'অগ্রিম '+fmt(-r.due):'শূন্য')}</td></tr>`).join('');
- return `<div class="tw"><table class="dt"><thead><tr><th>ডিস্ট্রিবিউটর</th><th style="text-align:right">বিক্রি</th><th style="text-align:right">আদায়</th><th style="text-align:right">বাকি</th></tr></thead><tbody>${body}</tbody><tfoot><tr><td><b>মোট</b></td><td style="text-align:right"><b>${fmt(tS)}</b></td><td style="text-align:right"><b>${fmt(tC)}</b></td><td style="text-align:right;color:var(--bad)"><b>${fmt(tD)}</b></td></tr></tfoot></table></div>`}
+ return `<div class="tw"><table class="dt outTbl"><colgroup><col style="width:40%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup><thead><tr><th>ডিস্ট্রিবিউটর</th><th style="text-align:right">বিক্রি</th><th style="text-align:right">আদায়</th><th style="text-align:right">বাকি</th></tr></thead><tbody>${body}</tbody><tfoot><tr><td><b>মোট</b></td><td style="text-align:right"><b>${fmt(tS)}</b></td><td style="text-align:right"><b>${fmt(tC)}</b></td><td style="text-align:right;color:var(--bad)"><b>${fmt(tD)}</b></td></tr></tfoot></table></div>`}
 /* PDF and print: the document layout */
 function outHTML(){
  const f=n=>(n<0?'-':'')+fmt(Math.abs(n));const {rowsArr,tS,tC,tD}=outRows();
