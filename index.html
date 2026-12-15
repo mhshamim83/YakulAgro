@@ -312,6 +312,14 @@ body.tk #v-stk{display:block}
 .kpan{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
 .kset{display:flex;gap:8px;align-items:flex-end;margin-top:8px}.kset label{flex:1;min-width:0}.kset button{flex:none}
 .stkh{white-space:nowrap;font-weight:700;font-size:12.5px}.stkh.ok{color:var(--kok)}.stkh.low{color:var(--kwarn)}.stkh.bad{color:var(--bad)}.stkh.new{color:var(--mut);font-weight:400}
+.kl-w{overflow-x:hidden;max-width:100%}
+.kl-t{min-width:0!important;width:100%;table-layout:fixed}
+.kl-t th,.kl-t td{padding:6px 3px;font-size:12px;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+.kl-t td:nth-child(3),.kl-t td:nth-child(4),.kl-t td:nth-child(5),.kl-t th:nth-child(3),.kl-t th:nth-child(4),.kl-t th:nth-child(5){text-align:right;white-space:nowrap;padding-left:2px;padding-right:2px}
+.kl-t th{font-size:11.5px}
+#v-stk,.kc,.kpan{min-width:0;max-width:100%;overflow-x:hidden}
+@media (max-width:520px){.kpan .g{grid-template-columns:1fr}.kl-t th,.kl-t td{font-size:11.5px}}
+.dfH{position:absolute;width:1px;height:1px;opacity:0;left:0;bottom:0;pointer-events:none;border:0;padding:0}
 </style></head><body class="td">
 <header class="top no"><img id="hlogo" alt=""><div style="flex:1"><b id="hco"></b><small>ইনভয়েস ও ডিস্ট্রিবিউটর ম্যানেজার</small></div><button id="setb" class="thbtn" onclick="tab('s')" title="সেটিংস" aria-label="সেটিংস"><span class="cnt" id="cn_s"></span><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button><button id="thm" class="thbtn" onclick="togTheme()" title="ডার্ক / লাইট মোড" aria-label="ডার্ক / লাইট মোড"></button><span id="sdot" class="sdot s_off" onclick="tab('s')" title="সিঙ্ক"></span></header>
 <div class="app">
@@ -527,7 +535,7 @@ function kPanel(n){const m=stkMeta(n),L=stkLedger(n);const ed=SKE!=null?STK.find
 return `<div class="kpan"><div class="g"><label>তারিখ<span>${dfField('sk',ddIso(ed?ed.date:today()),'')}</span></label><label>ধরন<select id="skt">${Object.keys(STKT).map(k=>`<option value="${k}"${(ed?ed.ty||'in':'in')===k?' selected':''}>${STKT[k]}</option>`).join('')}</select></label><label>কার্টন<input id="skq" type="number" inputmode="decimal" value="${ed?ed.q:''}"></label><label>রিমার্ক (ঐচ্ছিক)<input id="skr" placeholder="যেমন: ব্যাচ / সরবরাহকারী" value="${e(ed?ed.rmk||'':'')}"></label></div>
 <div class="row" style="margin-top:8px"><button class="p" onclick="stkAdd()">${ed?'এন্ট্রি আপডেট করুন':'স্টকে যোগ করুন'}</button>${ed?'<button onclick="stkCancelEdit()">বাতিল</button>':''}</div>
 <div class="kset"><label>সতর্কসীমা (কার্টন) — এর নিচে নামলে সতর্ক করবে<input id="kmin" type="number" inputmode="decimal" value="${m.min||''}"></label><button onclick="kMinSave()">সেভ</button></div>
-<div class="tw" style="margin-top:10px"><table class="dt"><thead><tr><th>তারিখ</th><th>বিবরণ</th><th style="text-align:right">ঢোকা</th><th style="text-align:right">বের</th><th style="text-align:right">ব্যালেন্স</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>`}
+<div class="tw kl-w" style="margin-top:10px"><table class="dt kl-t"><colgroup><col style="width:19%"><col style="width:33%"><col style="width:14%"><col style="width:14%"><col style="width:16%"><col style="width:4%"></colgroup><thead><tr><th>তারিখ</th><th>বিবরণ</th><th style="text-align:right">ঢোকা</th><th style="text-align:right">বের</th><th style="text-align:right">ব্যালেন্স</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>`}
 function kCard(n){const m=stkMeta(n),c=C[n]||{},open=STKOPEN===n;const pct=m.inQ>0?Math.max(0,Math.min(100,m.bal/m.inQ*100)):0;const lab={ok:'ঠিক আছে',low:'কম স্টক',out:m.bal<0?'বিক্রি বেশি':'স্টক শেষ',new:'স্টক যোগ হয়নি'}[m.st];
 return `<div class="kc ${m.st}" data-n="${e(n)}"><div class="kch"><span class="pav">${pIcon(c)}</span><div class="kmain"><b>${e(n)}</b><small>${e(c.a||'জেনেরিক নাম নেই')}${c.k?' · '+e(c.k):''}</small></div><div class="kbal"><b class="${m.bal<0?'neg':''}">${m.st==='new'?'—':fmt(m.bal)}</b><small>কার্টন</small></div></div>
 <div class="kmeter ${m.st}"><i style="width:${m.st==='new'?0:pct}%"></i></div>
@@ -939,7 +947,8 @@ function showDate(iso){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(iso||'');return m?
 function parseTyped(t){const m=/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2}|\d{4})$/.exec(String(t||'').trim());if(!m)return null;const y=m[3].length===2?'20'+m[3]:m[3],mo=+m[2],d=+m[1];if(mo<1||mo>12||d<1||d>31)return null;return y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
 function isoDD(iso){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(iso||'');return m?m[3]+'.'+m[2]+'.'+m[1].slice(2):''}
 function ddIso(dd){const m=/^(\d\d)\.(\d\d)\.(\d\d)$/.exec(dd||'');return m?'20'+m[3]+'-'+m[2]+'-'+m[1]:''}
-function dfField(id,iso,hook){return `<span class="dfw"><input id="${id}_t" class="dfT" placeholder="dd/mm/yyyy" inputmode="numeric" value="${showDate(iso)}" oninput="dfTyped('${id}','${hook}')"><span class="dfC" title="ক্যালেন্ডার">📅<input type="date" id="${id}_p" class="dfP" value="${iso||''}" onchange="dfPicked('${id}','${hook}')"></span></span>`}
+function dfField(id,iso,hook){return `<span class="dfw"><input id="${id}_t" class="dfT" placeholder="dd/mm/yyyy" inputmode="numeric" value="${showDate(iso)}" oninput="dfTyped('${id}','${hook}')" onclick="dfOpen('${id}')" onfocus="dfOpen('${id}')"><input type="date" id="${id}_p" class="dfH" value="${iso||''}" onchange="dfPicked('${id}','${hook}')" tabindex="-1" aria-hidden="true"></span>`}
+function dfOpen(id){const p=document.getElementById(id+'_p');if(!p)return;try{if(p.showPicker)p.showPicker();else p.focus()}catch(e){}}
 function dfHook(hook,iso){if(hook==='inv'&&iso){I.date=isoDD(iso);draw()}}
 function dfTyped(id,hook){const iso=parseTyped(document.getElementById(id+'_t').value);if(!iso)return;document.getElementById(id+'_p').value=iso;dfHook(hook,iso)}
 function dfPicked(id,hook){const iso=document.getElementById(id+'_p').value;document.getElementById(id+'_t').value=showDate(iso);dfHook(hook,iso)}
