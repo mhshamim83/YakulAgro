@@ -284,6 +284,34 @@ label{font-size:12px}
 .dfC{position:relative;width:46px;height:46px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;font-size:20px}
 .dfP{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0}
 .stkT{min-width:0!important;width:100%;table-layout:fixed}.stkT td,.stkT th{padding:5px 4px;font-size:13px;white-space:normal;overflow-wrap:anywhere;line-height:1.3}.stkT td:not(:first-child),.stkT th:not(:first-child){white-space:nowrap;text-align:right}
+
+:root{--kok:#1f8a52;--kwarn:#a86b00;--kbg-ok:rgba(47,179,107,.15);--kbg-warn:rgba(230,160,30,.2);--kbg-bad:rgba(224,68,58,.14);--kbg-new:rgba(150,170,160,.2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--kok:#5fd496;--kwarn:#f2c063;--kbg-warn:rgba(242,192,99,.18)}}
+:root[data-theme="dark"]{--kok:#5fd496;--kwarn:#f2c063;--kbg-warn:rgba(242,192,99,.18)}
+body.tk #v-stk{display:block}
+.kgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 12px}
+@media (min-width:700px){.kgrid{grid-template-columns:repeat(4,1fr)}}
+.kst{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.kst small{display:block;color:var(--mut);font-size:12px}.kst b{font-size:22px;line-height:1.25}
+.kst.ok b{color:var(--kok)}.kst.out b{color:var(--bad)}
+.kfl{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.kl2{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:900px){.kl2{grid-template-columns:1fr 1fr;align-items:start}}
+.kc{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow)}
+.kc.ok{border-left-color:var(--kok)}.kc.low{border-left-color:var(--kwarn)}.kc.out{border-left-color:var(--bad)}.kc.new{border-left-color:var(--mut)}
+.kch{display:flex;align-items:center;gap:10px}
+.kch .pav{width:38px;height:38px}
+.kmain{flex:1;min-width:0}.kmain b{display:block;overflow-wrap:anywhere}.kmain small{display:block;color:var(--mut);font-size:12.5px;overflow-wrap:anywhere}
+.kbal{text-align:right;flex:none}.kbal b{display:block;font-size:22px;line-height:1.1}.kbal small{color:var(--mut);font-size:11.5px}.kbal b.neg{color:var(--bad)}
+.kmeter{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;margin:10px 0 8px}
+.kmeter i{display:block;height:100%;border-radius:99px;background:var(--kok)}.kmeter.low i{background:var(--kwarn)}.kmeter.out i{background:var(--bad)}.kmeter.new i{background:var(--line)}
+.kfoot{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12.5px;color:var(--mut)}
+.kb{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:var(--kbg-new);color:var(--mut);white-space:nowrap}
+.kb.ok{background:var(--kbg-ok);color:var(--kok)}.kb.low{background:var(--kbg-warn);color:var(--kwarn)}.kb.out{background:var(--kbg-bad);color:var(--bad)}
+.kt{width:100%;margin-top:10px;padding:8px;font-size:13.5px}
+.kpan{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.kset{display:flex;gap:8px;align-items:flex-end;margin-top:8px}.kset label{flex:1;min-width:0}.kset button{flex:none}
+.stkh{white-space:nowrap;font-weight:700;font-size:12.5px}.stkh.ok{color:var(--kok)}.stkh.low{color:var(--kwarn)}.stkh.bad{color:var(--bad)}.stkh.new{color:var(--mut);font-weight:400}
 </style></head><body class="td">
 <header class="top no"><img id="hlogo" alt=""><div style="flex:1"><b id="hco"></b><small>ইনভয়েস ও ডিস্ট্রিবিউটর ম্যানেজার</small></div><button id="setb" class="thbtn" onclick="tab('s')" title="সেটিংস" aria-label="সেটিংস"><span class="cnt" id="cn_s"></span><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button><button id="thm" class="thbtn" onclick="togTheme()" title="ডার্ক / লাইট মোড" aria-label="ডার্ক / লাইট মোড"></button><span id="sdot" class="sdot s_off" onclick="tab('s')" title="সিঙ্ক"></span></header>
 <div class="app">
@@ -358,9 +386,17 @@ label{font-size:12px}
 </section>
 <section id="v-pro" class="view no"><h1>পণ্যের তালিকা</h1>
 <div class="card" id="pm"><h2>সব পণ্য (<span id="pcount">0</span>টি)</h2><div class="row" id="padd" style="margin-bottom:6px"><button class="p" style="width:100%;display:flex;justify-content:space-between;align-items:center" onclick="pTog()">+ নতুন পণ্য যোগ করুন<span class="chev">▾</span></button></div><div id="pform" hidden><div class="g"><label class="w">পণ্যের নাম<input id="pn"></label><label class="w">Active Ingredients<input id="pa"></label>
-<label>প্যাক সাইজ<input id="pkk" placeholder="যেমন 1 Kg"></label><label>কার্টন প্রতি দাম<input id="pp" type="number" inputmode="decimal"></label><label class="w">আইকন<select id="pty"><option value="p">📦 প্যাকেট</option><option value="b">🧴 বোতল</option><option value="g">🛍 ব্যাগ</option></select></label></div>
+<label>প্যাক সাইজ<input id="pkk" placeholder="যেমন 1 Kg"></label><label>কার্টন প্রতি দাম<input id="pp" type="number" inputmode="decimal"></label><label>সতর্ক সীমা (কার্টন)<input id="pmin" type="number" inputmode="decimal"></label><label class="w">আইকন<select id="pty"><option value="p">📦 প্যাকেট</option><option value="b">🧴 বোতল</option><option value="g">🛍 ব্যাগ</option></select></label></div>
 <div class="row" style="margin-top:10px"><button class="p" id="pbtn" onclick="saveP()">পণ্য সেভ করুন</button><button id="pcancel" hidden onclick="pClose()">বাতিল</button></div></div>
-<input id="pq" placeholder="🔍 পণ্য খুঁজুন…" oninput="renderP()" style="margin-top:14px"><div id="pl" style="margin-top:10px"></div></div><div class="card" style="margin-top:12px"><h2>স্টক (পণ্য অনুযায়ী)</h2><div id="pstk"></div><div class="row" style="margin-top:10px"><button class="p" onclick="stkRepPDF()">PDF ↓</button><button onclick="stkRepPrint()">প্রিন্ট</button></div></div>
+<input id="pq" placeholder="🔍 পণ্য খুঁজুন…" oninput="renderP()" style="margin-top:14px"><div id="pl" style="margin-top:10px"></div></div>
+</section>
+<section id="v-stk" class="view"><h1>স্টক ব্যবস্থাপনা</h1>
+<div class="kgrid" id="kS"></div>
+<input id="kq" placeholder="🔍 পণ্য খুঁজুন…" oninput="renderStock()">
+<div class="kfl" id="kf" style="margin-top:8px"></div>
+<div class="row" style="margin-bottom:12px"><button class="p" onclick="stkRepPDF()">স্টক রিপোর্ট PDF ↓</button><button onclick="stkRepPrint()">প্রিন্ট</button></div>
+<div class="kl2" id="kl"></div>
+<div class="hint" style="margin-top:14px">ইনভয়েস সেভ হলে বিক্রির পরিমাণ নিজে থেকেই স্টক থেকে কমে যায়। এখানে শুধু ক্রয়, ফেরত ও নষ্ট পণ্যের হিসাব লিখতে হয়।</div>
 </section>
 <section id="v-set" class="view no"><h1>সেটিংস ও ব্যাকআপ</h1>
 <div class="card"><h2>কোম্পানির তথ্য</h2><div class="g" id="set"></div></div>
@@ -370,7 +406,7 @@ label{font-size:12px}
 </div>
 <div class="card"><h2>সেভ করা ডেটার জায়গা</h2><div id="stor"></div><div class="row" style="margin-top:10px"><button onclick="arch(3)">৩ মাসের আগের ইনভয়েস সরান</button><button onclick="arch(6)">৬ মাসের আগের সরান</button></div><div style="color:var(--mut);font-size:13px;margin-top:8px">সরানোর আগে নিজে থেকে ব্যাকআপ CSV নামবে। পরে দরকার হলে সেই CSV ইমপোর্ট করলেই ফিরে আসবে।</div></div></section>
 </div>
-<nav class="nav no" id="nav"><button data-t="i" onclick="tab('i')"><span class="cnt" id="cn_i"></span><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>ইনভয়েস</button><button data-t="h" onclick="tab('h')"><span class="cnt" id="cn_h"></span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>ইতিহাস</button><button data-t="l" onclick="tab('l')"><span class="cnt" id="dn"></span><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>ডিস্ট্রিবিউটর</button><button data-t="d" class="on" onclick="tab('d')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>ড্যাশবোর্ড</button><button data-t="o" onclick="tab('o')"><span class="cnt" id="cn_o"></span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>এএসএম</button><button data-t="b" onclick="tab('b')"><span class="cnt" id="cn_b"></span><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>বাকি</button><button data-t="lg" onclick="tab('lg')"><svg viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M4 16a4 4 0 0 1 4-4h12"/><line x1="9" y1="8" x2="16" y2="8"/></svg>লেজার</button><button data-t="p" onclick="tab('p')"><span class="cnt" id="cn_p"></span><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>পণ্য</button></nav>
+<nav class="nav no" id="nav"><button data-t="i" onclick="tab('i')"><span class="cnt" id="cn_i"></span><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>ইনভয়েস</button><button data-t="h" onclick="tab('h')"><span class="cnt" id="cn_h"></span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>ইতিহাস</button><button data-t="l" onclick="tab('l')"><span class="cnt" id="dn"></span><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>ডিস্ট্রিবিউটর</button><button data-t="d" class="on" onclick="tab('d')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>ড্যাশবোর্ড</button><button data-t="o" onclick="tab('o')"><span class="cnt" id="cn_o"></span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>এএসএম</button><button data-t="b" onclick="tab('b')"><span class="cnt" id="cn_b"></span><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>বাকি</button><button data-t="lg" onclick="tab('lg')"><svg viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M4 16a4 4 0 0 1 4-4h12"/><line x1="9" y1="8" x2="16" y2="8"/></svg>লেজার</button><button data-t="p" onclick="tab('p')"><span class="cnt" id="cn_p"></span><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>পণ্য</button><button data-t="k" onclick="tab('k')"><span class="cnt" id="cn_k"></span><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>স্টক</button></nav>
 <div id="lprint"></div>
 <div class="mo no" id="mo" onclick="if(event.target===this)closeM()"><div class="sheet"><div class="row" style="justify-content:space-between;align-items:center"><b>পণ্য বেছে নিন</b><button class="p" onclick="closeM()">হয়ে গেছে</button></div><input id="ps" placeholder="🔍 পণ্য খুঁজুন…" oninput="renderPick()" style="margin-top:8px"><div class="lst" id="chips"></div></div></div>
 <div class="mo no" id="mo2" onclick="if(event.target===this)closeDM()"><div class="sheet"><div class="row" style="justify-content:space-between;align-items:center"><b>ডিস্ট্রিবিউটর বেছে নিন</b><button onclick="closeDM()">বন্ধ করুন</button></div><input id="dps" placeholder="🔍 নাম, মোবাইল বা ঠিকানা দিয়ে খুঁজুন…" oninput="renderDP()" style="margin-top:8px"><div class="lst" id="dpl"></div></div></div>
@@ -427,11 +463,11 @@ $('#items').innerHTML=I.items.map((it,i)=>`<div class="item"><div class="top"><s
 <label class="w">Active Ingredients<input value="${e(it.a)}" oninput="ci(${i},'a',this.value)"></label>
 <label>প্যাক সাইজ (যেমন 1 Kg)<input value="${e(it.k)}" oninput="ci(${i},'k',this.value)"></label>
 <label>কার্টন প্রতি দাম<input type="number" inputmode="decimal" value="${e(it.pr)}" oninput="ci(${i},'pr',this.value)"></label>
-<label>পরিমাণ (কার্টন)<span style="display:flex;gap:8px;align-items:center"><input type="number" inputmode="decimal" style="flex:1;min-width:0" value="${e(it.q)}" oninput="ci(${i},'q',this.value)">${it.p?`<small class="stkh" style="white-space:nowrap;color:${stkBal(it.p)<0?'var(--bad)':'var(--acc)'};font-weight:700">স্টক ${fmt(stkBal(it.p))}</small>`:''}</span></label></div></div>`).join('');
+<label>পরিমাণ (কার্টন)<span style="display:flex;gap:8px;align-items:center"><input type="number" inputmode="decimal" style="flex:1;min-width:0" value="${e(it.q)}" oninput="ci(${i},'q',this.value)"><span id="kh${i}">${stkHintHTML(it)}</span></span></label></div></div>`).join('');
 $('#cat').innerHTML=Object.keys(C).map(k=>`<option value="${e(k)}">`).join('');
 $('#dc').value=I.disc||'';payUI();if($('#imth'))$('#imth').value=I.mth||'নগদ';if($('#irmk'))$('#irmk').value=I.rmk||'';
 }
-const ci=(i,k,v)=>{I.items[i][k]=v;draw()};
+const ci=(i,k,v)=>{I.items[i][k]=v;if(k==='q'||k==='p')stkHintUpd(i);draw()};
 const fill=i=>{const c=C[I.items[i].p];if(c){Object.assign(I.items[i],c);renderForm();draw()}};
 let OR=ld('inv_ori','l');if(OR!=='p')OR='l';
 const IC=new WeakMap();
@@ -463,46 +499,68 @@ const pIcon=c=>ICO[pty(c)];
 let STK=ld('inv_stock',[]),STKOPEN=null;
 function stkIn(n){return STK.filter(x=>nk(x.p)===nk(n))}
 function stkOut(n){const rows=[];H.forEach(h=>{if(h.x)return;const d=pd(h.date);if(!d)return;(h.items||[]).forEach(it=>{if(nk(it.p)===nk(n)&&(+it.q||0)>0)rows.push({d,date:h.date,no:+h.no||0,inv:'#'+h.no,q:+it.q})})});return rows}
-function stkBal(n){return r2(stkIn(n).reduce((z,x)=>z+(+x.q||0),0)-stkOut(n).reduce((z,x)=>z+x.q,0))}
-function stkLedger(n){const ins=stkIn(n).map(x=>({d:pd(x.date)||0,date:x.date,desc:'স্টক ঢোকানো'+(x.rmk?' · '+x.rmk:''),inQ:+x.q||0,outQ:0,id:x.id})),outs=stkOut(n).map(x=>({d:x.d,date:x.date,desc:'বিক্রি '+x.inv,inQ:0,outQ:x.q,id:null}));
- const all=ins.concat(outs).sort((a,b)=>(a.d-b.d)||((b.inQ>0)-(a.inQ>0)));let bal=0;all.forEach(r=>{bal=r2(bal+r.inQ-r.outQ);r.bal=bal});return all}
-function stkToggle(n){STKOPEN=STKOPEN===n?null:n;renderP();if(STKOPEN){const el=document.querySelector('.stkp');if(el&&el.scrollIntoView)el.scrollIntoView({block:'center'})}}
-function stkPanel(n){const L=stkLedger(n);
- const rows=L.length?L.map(r=>`<tr><td class="dt-d">${e(r.date)}</td><td>${e(r.desc)}</td><td style="text-align:right">${r.inQ?fmt(r.inQ):''}</td><td style="text-align:right">${r.outQ?fmt(r.outQ):''}</td><td style="text-align:right;color:${r.bal<0?'var(--bad)':'inherit'}"><b>${fmt(r.bal)}</b></td><td>${r.id?`<button class="d" onclick="stkDel('${r.id}')" aria-label="মুছুন">✕</button>`:''}</td></tr>`).join(''):'<tr><td colspan="6" style="color:var(--mut)">এখনো কোনো স্টক নেই</td></tr>';
- return `<div class="stkp" style="margin-top:12px;border-top:1px dashed var(--line);padding-top:12px"><b>স্টক (${e(n)})</b>
-<div class="g" style="margin-top:8px"><label>তারিখ<span>${dfField('sk',ddIso(todayDD()),'')}</span></label><label>কার্টন<input id="skq" type="number" inputmode="decimal"></label><label class="w">রিমার্ক<input id="skr"></label></div>
-<div class="row" style="margin-top:8px"><button class="p" onclick="stkAdd()">স্টকে যোগ করুন</button></div>
-<div class="tw" style="margin-top:10px"><table class="dt"><thead><tr><th>তারিখ</th><th>বিবরণ</th><th style="text-align:right">ঢোকা</th><th style="text-align:right">বের</th><th style="text-align:right">ব্যালেন্স</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>`}
+function stkBal(n){return stkMeta(n).bal}
+const STKT={in:'ক্রয় / স্টক ঢোকানো',ret:'ফেরত (ক্রেতা থেকে)',dmg:'নষ্ট / ক্ষতি'};
+const RK={out:0,low:1,new:2,ok:3};
+const KSTAT=[['all','সব'],['alert','সতর্ক'],['ok','ঠিক আছে'],['new','যোগ হয়নি']];
+let KF='all';
+let SKE=null;
+function stkMeta(n){const k=nk(n),ins=STK.filter(x=>nk(x.p)===k),so=stkOut(n);let inQ=0,dmgQ=0;ins.forEach(x=>{const q=+x.q||0;if(x.ty==='dmg')dmgQ+=q;else inQ+=q});const saleQ=so.reduce((z,x)=>z+x.q,0),bal=r2(inQ-dmgQ-saleQ),min=+((C[n]||{}).min)||0;let st;if(!ins.length)st='new';else if(bal<=0)st='out';else if(min>0&&bal<=min)st='low';else st='ok';return{inQ:r2(inQ),dmgQ:r2(dmgQ),saleQ:r2(saleQ),bal:bal,min:min,cnt:ins.length+so.length,st:st}}
+function stkLedger(n){const k=nk(n),ins=STK.filter(x=>nk(x.p)===k).map(x=>{const d=x.ty==='dmg';return{d:pd(x.date)||0,date:x.date,desc:(STKT[x.ty]||STKT.in)+(x.rmk?' · '+x.rmk:''),inQ:d?0:(+x.q||0),outQ:d?(+x.q||0):0,id:x.id}}),outs=stkOut(n).map(x=>({d:x.d,date:x.date,desc:'বিক্রি '+x.inv,inQ:0,outQ:x.q,id:null}));const all=ins.concat(outs).sort((a,b)=>(a.d-b.d)||((b.inQ>0)-(a.inQ>0)));let bal=0;all.forEach(r=>{bal=r2(bal+r.inQ-r.outQ);r.bal=bal});return all}
+function stkKey(n){const k=nk(n);return Object.keys(C).find(x=>nk(x)===k)||null}
+function stkHintHTML(it){const key=it&&stkKey(it.p);if(!key)return '';const m=stkMeta(key),q=+it.q||0;if(m.st==='new')return '<small class="stkh new">স্টক ইনপুট নেই</small>';const after=r2(m.bal-q);if(q>0&&after<0)return '<small class="stkh bad">স্টক '+fmt(m.bal)+', '+fmt(-after)+' কম</small>';if(q>0)return '<small class="stkh '+(m.st==='low'?'low':'ok')+'">স্টক '+fmt(m.bal)+' → '+fmt(after)+'</small>';return '<small class="stkh '+(m.st==='out'?'bad':m.st==='low'?'low':'ok')+'">স্টক '+fmt(m.bal)+'</small>'}
+function stkHintUpd(i){const el=document.getElementById('kh'+i);if(el)el.innerHTML=stkHintHTML(I.items[i])}
+function stkOver(){const need={},prev={};I.items.forEach(x=>{const k=stkKey(x.p),q=+x.q||0;if(k&&q>0)need[k]=(need[k]||0)+q});if(I._s){const sv0=H.find(y=>y.no===I.no&&y.date===I.date&&!y.x);if(sv0)(sv0.items||[]).forEach(x=>{const k=stkKey(x.p);if(k)prev[k]=(prev[k]||0)+(+x.q||0)})}return Object.keys(need).map(k=>{const m=stkMeta(k),avail=r2(m.bal+(prev[k]||0));return{n:k,need:need[k],avail:avail,st:m.st}}).filter(o=>o.st!=='new'&&o.need>o.avail)}
+function kAlertBadge(){const b=document.getElementById('cn_k');if(!b)return;const a=pkeys().filter(n=>{const s=stkMeta(n).st;return s==='low'||s==='out'}).length;b.textContent=a||'';b.className='cnt'+(a?' warn':'')}
+function kScroll(n){setTimeout(()=>{const el=[].find.call(document.querySelectorAll('.kc'),c=>c.dataset.n===n);if(el&&el.scrollIntoView)el.scrollIntoView({block:'start'})},60)}
+function kOpen(n){STKOPEN=n;SKE=null;KF='all';const q=document.getElementById('kq');if(q)q.value='';tab('k');kScroll(n)}
+function kToggle(n){STKOPEN=STKOPEN===n?null:n;SKE=null;renderStock();if(STKOPEN)kScroll(n)}
+function setKF(f){KF=f;renderStock()}
+function kMinSave(){const n=STKOPEN;if(!n||!C[n])return;const v=parseFloat(($('#kmin')||{}).value);if(v>0)C[n].min=v;else delete C[n].min;sv('inv_cat',C);renderStock();toast('সতর্কসীমা সেভ হয়েছে');refreshP()}
 function todayDD(){return today()}
-function stkAdd(){const n=STKOPEN;if(!n)return;const q=parseFloat(($('#skq')||{}).value);if(!q||q<=0){alert('কার্টনের সংখ্যা লিখুন');return}
- const iso=parseTyped((document.getElementById('sk_t')||{}).value)||(document.getElementById('sk_p')||{}).value||iso0();
- STK.push({id:Date.now()+Math.random(),p:n,date:isoDD(iso)||today(),q:q,rmk:(($('#skr')||{}).value||'').trim()});sv('inv_stock',STK);renderP();toast('স্টক যোগ হয়েছে')}
+function stkAdd(){const n=STKOPEN;if(!n)return;const q=parseFloat(($('#skq')||{}).value);if(!(q>0)){alert('কার্টনের সংখ্যা লিখুন');return}const ty=($('#skt')||{}).value||'in';const v=parseTyped((document.getElementById('sk_t')||{}).value)||(document.getElementById('sk_p')||{}).value||iso0();const ent={p:n,date:isoDD(v)||today(),q:q,ty:ty,rmk:(($('#skr')||{}).value||'').trim()};const ed=SKE!=null?STK.find(x=>String(x.id)===String(SKE)):null;if(ed){Object.assign(ed,ent);SKE=null;sv('inv_stock',STK);renderStock();toast('এন্ট্রি আপডেট হয়েছে');return}if(ty==='dmg'&&q>stkMeta(n).bal&&!confirm('স্টকের চেয়ে বেশি ক্ষতি লিখছেন। তবুও যোগ করবেন?'))return;STK.push(Object.assign({id:Date.now()+Math.random()},ent));sv('inv_stock',STK);renderStock();toast('স্টক যোগ হয়েছে')}
+function stkEdit(id){SKE=id;renderStock();const f=document.getElementById('skq');if(f&&f.scrollIntoView)f.scrollIntoView({block:'center'});if(f)f.focus()}
+function stkCancelEdit(){SKE=null;renderStock()}
 function iso0(){return iso(new Date())}
-function stkDel(id){if(!confirm('এই স্টক এন্ট্রিটি মুছবেন?'))return;STK=STK.filter(x=>String(x.id)!==String(id));sv('inv_stock',STK);renderP()}
-function stkReport(){return pkeys().map(n=>{const i=stkIn(n).reduce((z,x)=>z+(+x.q||0),0),o=stkOut(n).reduce((z,x)=>z+x.q,0);return {n,i:r2(i),o:r2(o),b:r2(i-o)}})}
+function stkDel(id){if(!confirm('এই স্টক এন্ট্রিটি মুছবেন?'))return;if(SKE!=null&&String(SKE)===String(id))SKE=null;STK=STK.filter(x=>String(x.id)!==String(id));sv('inv_stock',STK);renderStock()}
+function kPanel(n){const m=stkMeta(n),L=stkLedger(n);const ed=SKE!=null?STK.find(x=>String(x.id)===String(SKE)):null;const rows=L.length?L.map(r=>`<tr><td class="dt-d">${e(r.date)}</td><td>${e(r.desc)}</td><td style="text-align:right;color:var(--kok)">${r.inQ?'+'+fmt(r.inQ):''}</td><td style="text-align:right;color:var(--bad)">${r.outQ?'−'+fmt(r.outQ):''}</td><td style="text-align:right;color:${r.bal<0?'var(--bad)':'inherit'}"><b>${fmt(r.bal)}</b></td><td style="white-space:nowrap">${r.id?`<button onclick="stkEdit('${r.id}')" aria-label="এডিট">✎</button> <button class="d" onclick="stkDel('${r.id}')" aria-label="মুছুন">✕</button>`:''}</td></tr>`).join(''):'<tr><td colspan="6" style="color:var(--mut)">এখনো কোনো স্টক নেই</td></tr>';
+return `<div class="kpan"><div class="g"><label>তারিখ<span>${dfField('sk',ddIso(ed?ed.date:today()),'')}</span></label><label>ধরন<select id="skt">${Object.keys(STKT).map(k=>`<option value="${k}"${(ed?ed.ty||'in':'in')===k?' selected':''}>${STKT[k]}</option>`).join('')}</select></label><label>কার্টন<input id="skq" type="number" inputmode="decimal" value="${ed?ed.q:''}"></label><label>রিমার্ক (ঐচ্ছিক)<input id="skr" placeholder="যেমন: ব্যাচ / সরবরাহকারী" value="${e(ed?ed.rmk||'':'')}"></label></div>
+<div class="row" style="margin-top:8px"><button class="p" onclick="stkAdd()">${ed?'এন্ট্রি আপডেট করুন':'স্টকে যোগ করুন'}</button>${ed?'<button onclick="stkCancelEdit()">বাতিল</button>':''}</div>
+<div class="kset"><label>সতর্কসীমা (কার্টন) — এর নিচে নামলে সতর্ক করবে<input id="kmin" type="number" inputmode="decimal" value="${m.min||''}"></label><button onclick="kMinSave()">সেভ</button></div>
+<div class="tw" style="margin-top:10px"><table class="dt"><thead><tr><th>তারিখ</th><th>বিবরণ</th><th style="text-align:right">ঢোকা</th><th style="text-align:right">বের</th><th style="text-align:right">ব্যালেন্স</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>`}
+function kCard(n){const m=stkMeta(n),c=C[n]||{},open=STKOPEN===n;const pct=m.inQ>0?Math.max(0,Math.min(100,m.bal/m.inQ*100)):0;const lab={ok:'ঠিক আছে',low:'কম স্টক',out:m.bal<0?'বিক্রি বেশি':'স্টক শেষ',new:'স্টক যোগ হয়নি'}[m.st];
+return `<div class="kc ${m.st}" data-n="${e(n)}"><div class="kch"><span class="pav">${pIcon(c)}</span><div class="kmain"><b>${e(n)}</b><small>${e(c.a||'জেনেরিক নাম নেই')}${c.k?' · '+e(c.k):''}</small></div><div class="kbal"><b class="${m.bal<0?'neg':''}">${m.st==='new'?'—':fmt(m.bal)}</b><small>কার্টন</small></div></div>
+<div class="kmeter ${m.st}"><i style="width:${m.st==='new'?0:pct}%"></i></div>
+<div class="kfoot"><span class="kb ${m.st}">${lab}</span><span>ঢোকা ${fmt(m.inQ)}</span><span>বিক্রি ${fmt(m.saleQ)}</span>${m.dmgQ?`<span>ক্ষতি ${fmt(m.dmgQ)}</span>`:''}${m.min?`<span>সতর্ক ≤ ${fmt(m.min)}</span>`:''}</div>
+<button class="kt" data-n="${e(n)}" onclick="kToggle(this.dataset.n)">${open?'বন্ধ করুন ▴':'স্টক যোগ ও খতিয়ান ▾'}</button>${open?kPanel(n):''}</div>`}
+function renderStock(){const el=document.getElementById('kl');if(!el)return;const K=pkeys(),M={},cnt={all:K.length,alert:0,ok:0,new:0,low:0,out:0};K.forEach(n=>{M[n]=stkMeta(n);const s=M[n].st;cnt[s]++;if(s==='low'||s==='out')cnt.alert++});
+const sm=document.getElementById('kS');if(sm)sm.innerHTML=[['মোট পণ্য',cnt.all,''],['স্টক আছে',cnt.ok,'ok'],['সতর্ক (কম / শেষ)',cnt.alert,cnt.alert?'out':''],['যোগ হয়নি',cnt.new,'']].map(([l,v,c])=>`<div class="kst ${c}"><small>${l}</small><b>${fmt(v)}</b></div>`).join('');
+const fl=document.getElementById('kf');if(fl)fl.innerHTML=KSTAT.map(([f,l])=>`<button class="chipb${KF===f?' on':''}" onclick="setKF('${f}')">${l} (${f==='all'?cnt.all:f==='alert'?cnt.alert:f==='ok'?cnt.ok:cnt.new})</button>`).join('');
+const q=nk((document.getElementById('kq')||{}).value);
+const L=K.filter(n=>{const s=M[n].st;if(KF==='alert'&&s!=='low'&&s!=='out')return false;if(KF==='ok'&&s!=='ok')return false;if(KF==='new'&&s!=='new')return false;return !q||nk(n+' '+(C[n].a||'')).indexOf(q)>=0}).sort((a,b)=>(RK[M[a].st]-RK[M[b].st])||a.localeCompare(b,'bn'));
+el.innerHTML=L.length?L.map(n=>kCard(n)).join(''):`<div class="hint">${K.length?'কোনো পণ্য পাওয়া যায়নি':'এখনো কোনো পণ্য নেই। "পণ্য" ট্যাব থেকে পণ্য যোগ করুন।'}</div>`;
+kAlertBadge()}
+function stkReport(){return pkeys().map(n=>{const m=stkMeta(n);return {n:n,i:m.inQ,o:r2(m.saleQ+m.dmgQ),b:m.bal}})}
 function stkRepHTML(){const R=stkReport();const body=R.map((r,k)=>`<tr><td class="c">${k+1}</td><td>${e(r.n)}</td><td class="n">${fmt(r.i)}</td><td class="n">${fmt(r.o)}</td><td class="n">${fmt(r.b)}</td></tr>`).join('');
  return `<div class="outr" style="font-family:'Hind Siliguri',sans-serif;color:#000"><div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #6eb67e;padding-bottom:6px;margin-bottom:8px"><img src="${LOGO}" alt="" style="width:90px"><div><div style="font:italic 700 18px 'Times New Roman',serif">${e(S.co)}</div><div style="font-size:13px;font-weight:700">Stock Report (Product-wise)</div></div><div style="margin-left:auto;text-align:right;font-size:11px">Date: ${today()}</div></div>
 <table style="width:100%;border-collapse:collapse;font-size:10px;table-layout:fixed"><colgroup><col style="width:6%"><col style="width:40%"><col style="width:18%"><col style="width:18%"><col style="width:18%"></colgroup><thead><tr style="background:#eee"><th>SL</th><th>Product</th><th>Stock In (ctn)</th><th>Stock Out (ctn)</th><th>Balance (ctn)</th></tr></thead><tbody>${body}</tbody></table>
 <style>.outr td,.outr th{border:1px solid #000;padding:3px 4px;text-align:left}.outr td.c{text-align:center}.outr td.n{text-align:right;white-space:nowrap}</style></div>`}
-function stkRepRender(){const el=document.getElementById('stkRep');if(el)el.innerHTML=pkeys().length?stkRepHTML().replace(/<style>[\s\S]*?<\/style>/,''):'<div style="color:var(--mut)">কোনো পণ্য নেই</div>'}
-function stkScreenHTML(){const R=stkReport();if(!R.length)return '<div class="hint">কোনো পণ্য নেই</div>';
- const body=R.map(r=>`<tr><td>${e(r.n)}</td><td style="text-align:right">${fmt(r.i)}</td><td style="text-align:right">${fmt(r.o)}</td><td style="text-align:right;color:${r.b<0?'var(--bad)':'var(--acc)'}"><b>${fmt(r.b)}</b></td></tr>`).join('');
- return `<div class="tw" style="overflow-x:hidden"><table class="dt stkT"><colgroup><col style="width:43%"><col style="width:19%"><col style="width:19%"><col style="width:19%"></colgroup><thead><tr><th>পণ্য</th><th style="text-align:right">ঢোকা</th><th style="text-align:right">বের</th><th style="text-align:right">স্টক</th></tr></thead><tbody>${body}</tbody></table></div>`}
+function stkScreenHTML(){const K=pkeys();if(!K.length)return '<div class="hint">কোনো পণ্য নেই</div>';const rows=K.map(n=>({n:n,m:stkMeta(n)})).sort((a,b)=>(RK[a.m.st]-RK[b.m.st])||a.n.localeCompare(b.n,'bn'));const nAl=rows.filter(r=>r.m.st==='low'||r.m.st==='out').length;const lab={ok:'ঠিক আছে',low:'কম',out:'শেষ',new:'যোগ হয়নি'};
+return `<div class="hint" style="margin-bottom:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">${nAl?`<b style="color:var(--bad)">${fmt(nAl)}টি পণ্যের স্টক কম বা শেষ</b>`:'<span>সব পণ্যের স্টক ঠিক আছে</span>'}<button onclick="tab('k')">স্টক ট্যাব খুলুন →</button></div>`+rows.map(({n,m})=>`<div class="h"><span><b>${e(n)}</b></span><span style="display:flex;gap:8px;align-items:center"><span class="kb ${m.st}">${lab[m.st]}</span><b style="min-width:70px;text-align:right;color:${m.bal<0?'var(--bad)':'inherit'}">${m.st==='new'?'—':fmt(m.bal)}</b></span></div>`).join('')}
 function stkRepPrint(){isoPrint(stkRepHTML(),PORT_CSS,794)}
 function stkRepPDF(){isoPDF(stkRepHTML(),PORT_CSS,794,'Stock-Report-'+today().replace(/\./g,'-')+'.pdf','portrait')}
-function renderP(){const K=pkeys();$('#pcount').textContent=K.length;const ps0=document.getElementById('pstk');if(ps0)ps0.innerHTML=stkScreenHTML();const q=nk(($('#pq')||{}).value);
+function renderP(){const K=pkeys();$('#pcount').textContent=K.length;const q=nk(($('#pq')||{}).value);
 const L=K.filter(n=>!q||nk(n+' '+(C[n].a||'')).indexOf(q)>=0);
-$('#pl').innerHTML=L.length?L.map(n=>{const c=C[n],ch=Array.from(String(n).trim())[0]||'?';
-return `<div class="pc"><div class="pc1"><span class="pav">${pIcon(c)}</span><div class="pnm"><b>${e(n)}</b><span class="pgn">${c.a?e(c.a):'জেনেরিক নাম দেওয়া হয়নি'}</span></div></div><div class="pac"><button data-n="${e(n)}" onclick="editP(this.dataset.n)">✎ এডিট</button><button data-n="${e(n)}" onclick="stkToggle(this.dataset.n)">📦 স্টক</button><button class="d" data-n="${e(n)}" onclick="delP(this.dataset.n)" aria-label="মুছুন">✕</button><span class="pch">${c.k?`<span class="chp">📦 ${e(c.k)}</span>`:''}${c.pr?`<span class="chp pr">৳ ${e(c.pr)}</span>`:''}${!c.k&&!c.pr?'<span class="chp">প্যাক ও দাম দেওয়া হয়নি</span>':''}<span class="chp ${stkBal(n)<0?'du':''}">স্টক ${fmt(stkBal(n))} কার্টন</span></span></div>${STKOPEN===n?stkPanel(n):''}</div>`}).join(''):'<div style="color:var(--mut)">'+(K.length?'কিছু পাওয়া যায়নি':'এখনো কোনো পণ্য নেই')+'</div>'}
+$('#pl').innerHTML=L.length?L.map(n=>{const c=C[n],m=stkMeta(n);const sl=m.st==='new'?'স্টক যোগ হয়নি':m.st==='out'?'স্টক শেষ':`স্টক ${fmt(m.bal)} কার্টন`;return `<div class="pc"><div class="pc1"><span class="pav">${pIcon(c)}</span><div class="pnm"><b>${e(n)}</b><span class="pgn">${c.a?e(c.a):'জেনেরিক নাম দেওয়া হয়নি'}</span></div></div><div class="pac"><button data-n="${e(n)}" onclick="editP(this.dataset.n)">✎ এডিট</button><button data-n="${e(n)}" onclick="kOpen(this.dataset.n)">📦 স্টক</button><button class="d" data-n="${e(n)}" onclick="delP(this.dataset.n)" aria-label="মুছুন">✕</button><span class="pch">${c.k?`<span class="chp">📦 ${e(c.k)}</span>`:''}${c.pr?`<span class="chp pr">৳ ${e(c.pr)}</span>`:''}${!c.k&&!c.pr?'<span class="chp">প্যাক ও দাম দেওয়া হয়নি</span>':''}<span class="kb ${m.st}">${sl}</span></span></div></div>`}).join(''):'<div style="color:var(--mut)">'+(K.length?'কিছু পাওয়া যায়নি':'এখনো কোনো পণ্য নেই')+'</div>'}
 function pTog(){if($('#pform').hidden)pOpen();else pClose()}
 function pOpen(){clrP();$('#pform').hidden=false;$('#padd').classList.add('open');$('#pcancel').hidden=false;const x=$('#pn');if(x&&x.focus)x.focus()}
 function pClose(){clrP();$('#pform').hidden=true;$('#padd').classList.remove('open')}
-function clrP(){EP=null;['pn','pa','pkk','pp'].forEach(i=>$('#'+i).value='');$('#pty').value='p';$('#pbtn').textContent='পণ্য সেভ করুন';$('#pcancel').hidden=true}
+function clrP(){EP=null;['pn','pa','pkk','pp','pmin'].forEach(i=>$('#'+i).value='');$('#pty').value='p';$('#pbtn').textContent='পণ্য সেভ করুন';$('#pcancel').hidden=true}
 function saveP(){const n=$('#pn').value.trim();if(!n){alert('পণ্যের নাম দিন');return}
-const v={a:$('#pa').value.trim(),k:$('#pkk').value.trim(),pr:$('#pp').value.trim()};v.ty=$('#pty').value||'p';const oldp=C[EP!==null?EP:n];if(oldp&&oldp.t)v.t=oldp.t;
+const v={a:$('#pa').value.trim(),k:$('#pkk').value.trim(),pr:$('#pp').value.trim()};v.ty=$('#pty').value||'p';const mn=parseFloat($('#pmin').value);if(mn>0)v.min=mn;const oldp=C[EP!==null?EP:n];if(oldp&&oldp.t)v.t=oldp.t;
 if(EP!==null&&EP!==n)delete C[EP];else if(EP===null&&C[n]&&!confirm('এই নামে পণ্য আগে থেকেই আছে। তথ্য বদলে দেবেন?'))return;
 C[n]=v;sv('inv_cat',C);pClose();refreshP()}
-function editP(n){const c=C[n];if(!c)return;EP=n;$('#pn').value=n;$('#pa').value=c.a||'';$('#pkk').value=c.k||'';$('#pp').value=c.pr||'';$('#pty').value=(c.ty==='b'||c.ty==='g')?c.ty:'p';$('#pbtn').textContent='আপডেট করুন';$('#pcancel').hidden=false;$('#pform').hidden=false;$('#padd').classList.add('open');$('#pm').open=true;$('#pn').scrollIntoView&&$('#pn').scrollIntoView({block:'center'})}
+function editP(n){const c=C[n];if(!c)return;EP=n;$('#pn').value=n;$('#pa').value=c.a||'';$('#pkk').value=c.k||'';$('#pp').value=c.pr||'';$('#pty').value=(c.ty==='b'||c.ty==='g')?c.ty:'p';$('#pmin').value=c.min||'';$('#pbtn').textContent='আপডেট করুন';$('#pcancel').hidden=false;$('#pform').hidden=false;$('#padd').classList.add('open');$('#pm').open=true;$('#pn').scrollIntoView&&$('#pn').scrollIntoView({block:'center'})}
 function delP(n){if(confirm(n+' কে পণ্যের তালিকা থেকে মুছবেন? (আগের ইনভয়েস অক্ষত থাকবে)')){delete C[n];sv('inv_cat',C);pClose();refreshP()}}
 
 function sugg(i){const el=document.getElementById('sg'+i);if(!el)return;const q=String((I.items[i]||{}).p||'').trim().toLowerCase();if(!q){el.innerHTML='';return}
@@ -548,7 +606,7 @@ async function save(){
 const blankInv=!String(I.dname||'').trim()&&!I.items.some(x=>String(x.p||'').trim()||(+x.q)||(+x.pr));
 if(blankInv){alert('ইনভয়েসে কিছু লেখা নেই। ক্রেতা বা পণ্য লিখুন, তারপর সেভ/প্রিন্ট করুন।');return false}
 if(I.items.some(x=>!String(x.p||'').trim()&&((+x.q)||(+x.pr)))){alert('পণ্যের নাম লিখুন');return false}
-if(total()>5e6&&!confirm('মোট টাকা ৳ '+fmt(total())+' — অনেক বেশি মনে হচ্ছে। পণ্যের দাম বা পরিমাণে ভুল সংখ্যা লেখা হয়নি তো? এভাবেই সেভ করবেন?'))return false;if(I.pay==='credit'&&!String(I.dname||'').trim()){alert('বাকির ইনভয়েসে ডিস্ট্রিবিউটরের নাম দিন, নাহলে বাকির হিসাবে ধরা যাবে না');return false}if(!I._s){const n=await reserveNo();I.no=String(n);I._id=nid();renderForm();draw()}save0();return true}
+if(total()>5e6&&!confirm('মোট টাকা ৳ '+fmt(total())+' — অনেক বেশি মনে হচ্ছে। পণ্যের দাম বা পরিমাণে ভুল সংখ্যা লেখা হয়নি তো? এভাবেই সেভ করবেন?'))return false;if(I.pay==='credit'&&!String(I.dname||'').trim()){alert('বাকির ইনভয়েসে ডিস্ট্রিবিউটরের নাম দিন, নাহলে বাকির হিসাবে ধরা যাবে না');return false}const ov=stkOver();if(ov.length&&!confirm('এই পণ্যের স্টক কম আছে:\n'+ov.map(o=>o.n+' — স্টক '+fmt(o.avail)+', দেওয়া হচ্ছে '+fmt(o.need)).join('\n')+'\n\nতবুও ইনভয়েস সেভ করবেন?'))return false;if(!I._s){const n=await reserveNo();I.no=String(n);I._id=nid();renderForm();draw()}save0();return true}
 function save0(){
 autoD();autoO();I._s=1;
 I.total=total();const rec=JSON.parse(JSON.stringify(I));const j=H.findIndex(h=>h.no===I.no&&h.date===I.date);
@@ -559,7 +617,7 @@ refreshP();
 }
 const doPrint=async()=>{if(!await save())return;setTimeout(()=>window.print(),100)};
 const nw=()=>{I=blank();renderForm();draw();scrollTo(0,0)};
-function cnts(){const td=today();$('#cn_i').textContent=H.filter(h=>h.date===td&&!h.x).length;$('#cn_h').textContent=H.length;$('#dn').textContent=D.length;$('#cn_p').textContent=Object.keys(C).length;const eo=document.getElementById('cn_o');if(eo)eo.textContent=(typeof MO!=='undefined'&&MO)?MO.length:'';const ad=allDue().filter(x=>x.due>0).length,cb=$('#cn_b');cb.textContent=ad||'';cb.className='cnt'+(ad?' warn':'');const t=ld('inv_bk',0),old=!t||Date.now()-t>7*864e5,s=$('#cn_s');s.textContent=(H.length&&old)?'!':'';s.className='cnt'+(s.textContent?' warn':'');if(document.body.className==='td')renderDash()}
+function cnts(){const td=today();$('#cn_i').textContent=H.filter(h=>h.date===td&&!h.x).length;$('#cn_h').textContent=H.length;$('#dn').textContent=D.length;$('#cn_p').textContent=Object.keys(C).length;const eo=document.getElementById('cn_o');if(eo)eo.textContent=(typeof MO!=='undefined'&&MO)?MO.length:'';const ad=allDue().filter(x=>x.due>0).length,cb=$('#cn_b');cb.textContent=ad||'';cb.className='cnt'+(ad?' warn':'');const t=ld('inv_bk',0),old=!t||Date.now()-t>7*864e5,s=$('#cn_s');s.textContent=(H.length&&old)?'!':'';s.className='cnt'+(s.textContent?' warn':'');if(document.body.className==='td')renderDash();kAlertBadge()}
 let ROd={},HF='a',HL=60,RF='m',RPd={},RDd={};
 const deep=o=>JSON.parse(JSON.stringify(o));
 function isDark(){const t=document.documentElement.getAttribute('data-theme');return t?t==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}
@@ -711,18 +769,19 @@ function dl(txt,name,type){const a=document.createElement('a');a.href=URL.create
 function exportCSV(){const L=[CH.join(',')];H.forEach(h=>{(h.items&&h.items.length?h.items:[{}]).forEach(it=>L.push(CH.map(c=>qt(IT.includes(c)?it[c]:h[c])).join(',')))});
 D.forEach(d=>L.push(CH.map(c=>qt(c==='no'?'#DIST':c==='dname'?d.n:c==='prop'?d.p:c==='dcont'?d.m:c==='daddr'?d.a:'')).join(',')));
 MO.forEach(o=>L.push(CH.map(c=>qt(c==='no'?'#OFF':c==='dname'?o.n:c==='dcont'?o.m:c==='daddr'?o.a:'')).join(',')));
-Object.keys(C).forEach(n=>L.push(CH.map(c=>qt(c==='no'?'#PRODUCT':c==='p'?n:c==='a'?C[n].a:c==='k'?C[n].k:c==='pr'?C[n].pr:c==='pty'?C[n].ty:'')).join(',')));
+Object.keys(C).forEach(n=>L.push(CH.map(c=>qt(c==='no'?'#PRODUCT':c==='p'?n:c==='a'?C[n].a:c==='k'?C[n].k:c==='pr'?C[n].pr:c==='pty'?C[n].ty:c==='pamt'?(C[n].min||''):'')).join(',')));
+STK.forEach(s=>L.push(CH.map(c=>qt(({no:'#STOCK',date:s.date,p:s.p,q:s.q,pay:s.ty||'in',rmk:s.rmk||''})[c]||'')).join(',')));
 PY.forEach(y=>L.push(CH.map(c=>qt(({no:'#PAY',date:y.date,dname:y.dn,pamt:y.amt,pref:y.ref,pnote:y.note})[c]||'')).join(',')));
 dl('\ufeff'+L.join('\r\n'),'invoices-backup-'+today().replace(/\./g,'-')+'.csv','text/csv;charset=utf-8');sv('inv_bk',Date.now());bk()}
 function parseCSV(t){t=t.replace(/^\ufeff/,'');const R=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';R.push(r);r=[]}else f+=c}
 if(f||r.length){r.push(f);R.push(r)}return R}
-function importCSV(inp){const fl=inp.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{try{const R=parseCSV(rd.result),hd=R.shift().map(x=>x.trim()),M={};let np=0,nd=0,npay=0;
-R.filter(r=>r.length>1).forEach(r=>{const g=c=>{const k=hd.indexOf(c);return k<0?'':(r[k]||'')};if(g('no')==='#PAY'){const y={id:Date.now()+Math.random(),dn:g('dname'),date:g('date'),amt:g('pamt'),ref:g('pref'),note:g('pnote')};if(y.dn&&(+y.amt)&&!PY.some(z=>nk(z.dn)===nk(y.dn)&&z.date===y.date&&String(z.amt)===String(y.amt)&&(z.ref||'')===y.ref&&(z.note||'')===y.note)){PY.push(y);npay++}return}if(g('no')==='#OFF'){let m=g('dcont').trim();if(/^1\d{9}$/.test(m))m='0'+m;const o={n:g('dname').trim(),m,a:g('daddr'),t:Date.now()};if(o.n){const j=ofind(o.n);if(j>=0){MO[j].m=o.m||MO[j].m;MO[j].a=o.a||MO[j].a}else MO.push(o)}return}if(g('no')==='#DIST'){let m=g('dcont').trim();if(/^1\d{9}$/.test(m))m='0'+m;const o={n:g('dname').trim(),p:g('prop'),m,a:g('daddr')};if(o.n){const j=dfind(o.n);if(j>=0)D[j]=o;else D.push(o);nd++}return}if(g('no')==='#PRODUCT'){if(g('p')){const o={a:g('a'),k:g('k'),pr:g('pr')};if(g('pty'))o.ty=g('pty');C[g('p')]=o};np++;return}const key=g('no')+'|'+g('date');
+function importCSV(inp){const fl=inp.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{try{const R=parseCSV(rd.result),hd=R.shift().map(x=>x.trim()),M={};let np=0,nd=0,npay=0,nst=0;
+R.filter(r=>r.length>1).forEach(r=>{const g=c=>{const k=hd.indexOf(c);return k<0?'':(r[k]||'')};if(g('no')==='#PAY'){const y={id:Date.now()+Math.random(),dn:g('dname'),date:g('date'),amt:g('pamt'),ref:g('pref'),note:g('pnote')};if(y.dn&&(+y.amt)&&!PY.some(z=>nk(z.dn)===nk(y.dn)&&z.date===y.date&&String(z.amt)===String(y.amt)&&(z.ref||'')===y.ref&&(z.note||'')===y.note)){PY.push(y);npay++}return}if(g('no')==='#OFF'){let m=g('dcont').trim();if(/^1\d{9}$/.test(m))m='0'+m;const o={n:g('dname').trim(),m,a:g('daddr'),t:Date.now()};if(o.n){const j=ofind(o.n);if(j>=0){MO[j].m=o.m||MO[j].m;MO[j].a=o.a||MO[j].a}else MO.push(o)}return}if(g('no')==='#DIST'){let m=g('dcont').trim();if(/^1\d{9}$/.test(m))m='0'+m;const o={n:g('dname').trim(),p:g('prop'),m,a:g('daddr')};if(o.n){const j=dfind(o.n);if(j>=0)D[j]=o;else D.push(o);nd++}return}if(g('no')==='#STOCK'){const ty=['in','ret','dmg'].includes(g('pay'))?g('pay'):'in',q=parseFloat(g('q'));if(g('p')&&q>0&&!STK.some(s=>nk(s.p)===nk(g('p'))&&s.date===g('date')&&+s.q===q&&(s.ty||'in')===ty&&String(s.rmk||'')===g('rmk'))){STK.push({id:Date.now()+Math.random(),p:g('p'),date:g('date'),q:q,ty:ty,rmk:g('rmk')});nst++}return}if(g('no')==='#PRODUCT'){if(g('p')){const o={a:g('a'),k:g('k'),pr:g('pr')};if(g('pty'))o.ty=g('pty');if(+g('pamt')>0)o.min=+g('pamt');C[g('p')]=o};np++;return}const key=g('no')+'|'+g('date');
 if(!M[key])M[key]={no:g('no'),date:g('date'),dname:g('dname'),daddr:g('daddr'),prop:g('prop'),dcont:g('dcont'),perm:g('perm'),driver:g('driver'),so:hd.indexOf('so')<0?undefined:g('so'),soc:hd.indexOf('so')<0?undefined:g('soc'),disc:g('disc'),x:g('x'),pay:g('pay'),adv:g('adv'),mth:g('mth'),rmk:g('rmk'),items:[]};
 if(g('p')||g('pr')||g('q'))M[key].items.push({p:g('p'),a:g('a'),k:g('k'),pr:g('pr'),q:g('q')})});
 let n=0,mx=ld('inv_next',1);const keep=I;
 Object.values(M).forEach(h=>{if(!h.items.length)h.items.push({p:'',a:'',k:'',pr:'',q:''});I=h;h.total=total();const j=H.findIndex(x=>x.no===h.no&&x.date===h.date);if(j>=0)H[j]=h;else H.push(h);const k=parseInt(h.no);if(k>=mx)mx=k+1;n++});
-I=keep;sv('inv_hist',H);sv('inv_cat',C);sv('inv_next',mx);renderHist();renderForm();draw();sv('inv_dist',D);sv('inv_pay',PY);sv('inv_off',MO);refreshDL();renderD();refreshP();renderHist();alert(n+'টি ইনভয়েস, '+np+'টি পণ্য, '+nd+'টি ডিস্ট্রিবিউটর ও '+npay+'টি পেমেন্ট ইমপোর্ট হয়েছে')}catch(x){alert('ফাইলটি পড়া যায়নি। আগে এই অ্যাপ থেকে নামানো CSV ব্যবহার করুন।')}inp.value=''};rd.readAsText(fl,'utf-8')}
+I=keep;sv('inv_hist',H);sv('inv_cat',C);sv('inv_next',mx);renderHist();renderForm();draw();sv('inv_dist',D);sv('inv_pay',PY);sv('inv_off',MO);sv('inv_stock',STK);renderStock();refreshDL();renderD();refreshP();renderHist();alert(n+'টি ইনভয়েস, '+np+'টি পণ্য, '+nd+'টি ডিস্ট্রিবিউটর ও '+npay+'টি পেমেন্ট ও '+nst+'টি স্টক এন্ট্রি ইমপোর্ট হয়েছে')}catch(x){alert('ফাইলটি পড়া যায়নি। আগে এই অ্যাপ থেকে নামানো CSV ব্যবহার করুন।')}inp.value=''};rd.readAsText(fl,'utf-8')}
 function bk(){cnts();const t=ld('inv_bk',0);$('#bk').textContent=t?'শেষ ব্যাকআপ: '+new Date(t).toLocaleString('bn-BD')+' (মোট '+H.length+'টি ইনভয়েস সেভ আছে)':'এখনো ব্যাকআপ নেওয়া হয়নি। সপ্তাহে অন্তত একবার CSV ডাউনলোড করে রাখুন।';
 let ok=true;try{localStorage.setItem('_t','1');localStorage.removeItem('_t')}catch(x){ok=false}
 $('#warn').textContent=ok?'':'⚠ এই ব্রাউজারে ডেটা সেভ হচ্ছে না। প্রতিটা কাজ শেষে CSV ডাউনলোড করে রাখুন, আর ফাইলটি Chrome দিয়ে খুলুন।'}
@@ -854,7 +913,7 @@ $('#dbuy').innerHTML=bars(BY,o=>'৳ '+fmt(r2(o.a))+' · '+o.n+' টি',true);
 $('#dpsub').textContent='· '+DPL[DP];$('#dbsub').textContent='· '+DPL[DP]+' (চাপলে ইতিহাস)';
 if(DANIM){animStats();setTimeout(()=>{DANIM=false},700)}
 renderRep();const ds=document.getElementById('dstk');if(ds)ds.innerHTML=stkScreenHTML()}
-function _tab(x){document.body.className='t'+x;const sb=document.getElementById('setb');if(sb)sb.classList.toggle('on',x=='s');[].forEach.call(document.querySelectorAll('#nav button'),b=>b.className=b.dataset.t==x?'on':'');scrollTo(0,0);if(x=='i'){lay();fit()}else if(x=='l')renderD();else if(x=='o')renderOff();else if(x=='d'){DANIM=true;renderDash()}else if(x=='h')renderHist();else if(x=='b')renderDue();else if(x=='lg'){lgOpen()}else if(x=='s'){stor();fbUI()}}
+function _tab(x){document.body.className='t'+x;const sb=document.getElementById('setb');if(sb)sb.classList.toggle('on',x=='s');[].forEach.call(document.querySelectorAll('#nav button'),b=>b.className=b.dataset.t==x?'on':'');scrollTo(0,0);if(x=='i'){lay();fit()}else if(x=='l')renderD();else if(x=='o')renderOff();else if(x=='d'){DANIM=true;renderDash()}else if(x=='h')renderHist();else if(x=='b')renderDue();else if(x=='lg'){lgOpen()}else if(x=='s'){stor();fbUI()}else if(x=='k'){renderStock()}}
 let _tt;function toast(m){const t=$('#toast');t.textContent=m;t.className='toast on no';clearTimeout(_tt);_tt=setTimeout(()=>{t.className='toast no'},3500)}
 const dfind=n=>{n=String(n||'').trim().toLowerCase();return n?D.findIndex(d=>d.n.toLowerCase()===n):-1};
 function fillD(d){I.dname=d.n;I.daddr=d.a;I.prop=d.p;I.dcont=d.m;renderForm();draw()}
@@ -1133,7 +1192,7 @@ function stmPDF(){
 const FB_URL='https://yakulagro-default-rtdb.asia-southeast1.firebasedatabase.app',FB_KEY='AIzaSyCOunH7LhZ8bby6vIZzNMOdqRYAzgx2OzM';
 const fbURL=()=>String(localStorage.getItem('fb_url')||FB_URL).replace(/\/+$/,'');
 const fbKey=()=>String(localStorage.getItem('fb_key')||FB_KEY).trim();
-const COLLS=['invoices','payments','products','distributors','officers','settings'];
+const COLLS=['invoices','payments','products','distributors','officers','settings','stock'];
 let FBA=ld('fb_auth',null),TOK='',TOKX=0,CL={},BASE=ld('fb_base',{}),LIVE=false,ES=null,FBS={s:'off',m:'',t:0},TMR={},BD=false,APPQ=[],AFF=new Set(),AFFALL=false;
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const ek=x=>encodeURIComponent(String(x)).replace(/\./g,'%2E').replace(/[*!'()~]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase());
@@ -1149,7 +1208,7 @@ const maxNo=()=>H.reduce((m,h)=>Math.max(m,parseInt(h.no)||0),0);
 function localMaps(){const L={invoices:{},payments:{},products:{},distributors:{},officers:{},settings:{}};
 H.forEach(h=>{L.invoices[ik(h)]=h});PY.forEach(y=>{if(!y.id)y.id=nid();L.payments[pk(y)]=y});
 let n=0;Object.keys(C).forEach(k=>{const c=C[k];if(!c.t)c.t=Date.now()+(n++);L.products[ek(k)]=Object.assign({n:k},c)});
-D.forEach((d,i)=>{if(!d.t)d.t=Date.now()+i;L.distributors[ek(nk(d.n))]=d});MO.forEach((o,i)=>{if(!o.t)o.t=Date.now()+i;L.officers[ek(nk(o.n))]=o});L.settings.main=S;return L}
+D.forEach((d,i)=>{if(!d.t)d.t=Date.now()+i;L.distributors[ek(nk(d.n))]=d});MO.forEach((o,i)=>{if(!o.t)o.t=Date.now()+i;L.officers[ek(nk(o.n))]=o});L.settings.main=S;L.stock={};STK.forEach(s=>{if(s.id==null)return;L.stock[ek(String(s.id))]={id:s.id,p:String(s.p||''),date:String(s.date||''),q:+s.q||0,ty:s.ty||'in',rmk:String(s.rmk||'')}});return L}
 const cget=(c,k)=>{const v=(CL[c]||{})[k];return v===undefined?null:v};
 function cset(path,val){const p=String(path).split('/').filter(Boolean);if(!p.length){CL=val&&typeof val==='object'?val:{};return}let o=CL;for(let i=0;i<p.length-1;i++){if(o[p[i]]==null||typeof o[p[i]]!=='object')o[p[i]]={};o=o[p[i]]}if(val==null)delete o[p[p.length-1]];else o[p[p.length-1]]=val}
 const getB=(c,k)=>(BASE[c]&&BASE[c][k])||'';
@@ -1173,10 +1232,11 @@ function dedupInv(list){const seen=new Set();let dropped=0;const out=[];list.for
 function applyQ(){if(!APPQ.length)return;const by={};APPQ.forEach(x=>{(by[x[0]]=by[x[0]]||[]).push([x[1],x[2]])});APPQ=[];
 if(by.invoices){const m=new Map(H.map(h=>[ik(h),h]));by.invoices.forEach(([k,v])=>{if(v==null)m.delete(k);else m.set(k,fixInv(v))});H=[...m.values()].sort(newer);const dd=dedupInv(H);if(dd.dropped){H=dd.list;setTimeout(()=>recAll(null),60)}rawS('inv_hist',H)}
 if(by.payments){const m=new Map(PY.map(y=>[pk(y),y]));by.payments.forEach(([k,v])=>{if(v==null)m.delete(k);else m.set(k,v)});PY=[...m.values()];rawS('inv_pay',PY)}
-if(by.products){const m=new Map(Object.keys(C).map(n=>[ek(n),n]));by.products.forEach(([k,v])=>{const old=m.get(k);if(v==null){if(old!==undefined)delete C[old]}else{if(old!==undefined&&old!==v.n)delete C[old];(()=>{const o={a:v.a||'',k:v.k||'',pr:v.pr||'',t:v.t};if(v.ty)o.ty=v.ty;C[v.n]=o})()}});C=orderC(C);rawS('inv_cat',C)}
+if(by.products){const m=new Map(Object.keys(C).map(n=>[ek(n),n]));by.products.forEach(([k,v])=>{const old=m.get(k);if(v==null){if(old!==undefined)delete C[old]}else{if(old!==undefined&&old!==v.n)delete C[old];(()=>{const o={a:v.a||'',k:v.k||'',pr:v.pr||'',t:v.t};if(v.ty)o.ty=v.ty;if(+v.min>0)o.min=+v.min;C[v.n]=o})()}});C=orderC(C);rawS('inv_cat',C)}
 if(by.distributors){const m=new Map(D.map(d=>[ek(nk(d.n)),d]));by.distributors.forEach(([k,v])=>{if(v==null)m.delete(k);else m.set(k,{n:v.n,p:v.p||'',m:v.m||'',a:v.a||'',t:v.t})});D=[...m.values()].sort((a,b)=>(a.t||0)-(b.t||0));rawS('inv_dist',D)}
 if(by.officers){const m=new Map(MO.map(o=>[ek(nk(o.n)),o]));by.officers.forEach(([k,v])=>{if(v==null)m.delete(k);else m.set(k,{n:v.n,m:v.m||'',a:v.a||'',d:v.d||'',t:v.t})});MO=[...m.values()].sort((a,b)=>(a.t||0)-(b.t||0));rawS('inv_off',MO)}
 if(by.settings){const v=by.settings[0][1];if(v){Object.assign(S,v);rawS('inv_set',S)}}
+if(by.stock){const m=new Map(STK.map(s=>[ek(String(s.id)),s]));by.stock.forEach(([k,v])=>{if(v==null)m.delete(k);else m.set(k,{id:v.id,p:String(v.p||''),date:String(v.date||''),q:+v.q||0,ty:v.ty||'in',rmk:String(v.rmk||'')})});STK=[...m.values()];rawS('inv_stock',STK);if(SKE!=null&&!STK.some(s=>String(s.id)===String(SKE)))SKE=null}
 clearTimeout(TMR.u);TMR.u=setTimeout(fbUIrefresh,120)}
 function fbUIrefresh(){syncNo();try{renderHist();refreshDL();renderD();refreshP();hdr();renderDue();refreshO();fbSt()}catch(e){}}
 function syncNo(){const mx=Math.max(maxNo(),+CL.counter||0);if(mx+1>+ld('inv_next',1))rawS('inv_next',mx+1);
@@ -1213,7 +1273,7 @@ if(e.type==='put'){cset(p,d.data);mark(segs)}else{const v=d.data||{};Object.keys
 if(!LIVE){LIVE=true;AFFALL=true;fbInitCounter();fbSt('ok')}else if(FBS.s!=='ok'&&FBS.s!=='pend')fbSt('ok');
 FBS.t=Date.now();clearTimeout(TMR.r);TMR.r=setTimeout(()=>{const only=AFFALL?null:AFF;AFF=new Set();AFFALL=false;recAll(only)},120)}
 async function fbInitCounter(){if(CL.counter==null){try{await fb('/counter.json',{method:'PUT',body:JSON.stringify(maxNo())})}catch(e){}}}
-window._ck={inv_hist:1,inv_pay:1,inv_cat:1,inv_dist:1,inv_off:1,inv_set:1};
+window._ck={inv_hist:1,inv_pay:1,inv_cat:1,inv_dist:1,inv_off:1,inv_set:1,inv_stock:1};
 window._cd=function(){if(!LIVE)return;clearTimeout(TMR.d);TMR.d=setTimeout(()=>recAll(null),350)};
 /* --- login --- */
 const fbErrTxt=m=>/EMAIL_NOT_FOUND|INVALID_PASSWORD|INVALID_LOGIN_CREDENTIALS/.test(m)?'ইমেইল বা পাসওয়ার্ড ভুল':/OPERATION_NOT_ALLOWED|PASSWORD_LOGIN_DISABLED/.test(m)?'Firebase-এ Email/Password লগইন চালু করা হয়নি':/TOO_MANY/.test(m)?'অনেকবার ভুল হয়েছে, একটু পরে চেষ্টা করুন':/USER_DISABLED/.test(m)?'এই অ্যাকাউন্ট বন্ধ করা আছে':/API key/i.test(m)?'API Key ঠিক নেই':'লগইন হয়নি: '+m;
