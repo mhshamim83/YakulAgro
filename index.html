@@ -320,6 +320,7 @@ body.tk #v-stk{display:block}
 #v-stk,.kc,.kpan{min-width:0;max-width:100%;overflow-x:hidden}
 @media (max-width:520px){.kpan .g{grid-template-columns:1fr}.kl-t th,.kl-t td{font-size:11.5px}}
 .dfH{position:absolute;width:1px;height:1px;opacity:0;left:0;bottom:0;pointer-events:none;border:0;padding:0}
+.pk{background:var(--bg);cursor:pointer;color:var(--ink)}
 </style></head><body class="td">
 <header class="top no"><img id="hlogo" alt=""><div style="flex:1"><b id="hco"></b><small>ইনভয়েস ও ডিস্ট্রিবিউটর ম্যানেজার</small></div><button id="setb" class="thbtn" onclick="tab('s')" title="সেটিংস" aria-label="সেটিংস"><span class="cnt" id="cn_s"></span><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button><button id="thm" class="thbtn" onclick="togTheme()" title="ডার্ক / লাইট মোড" aria-label="ডার্ক / লাইট মোড"></button><span id="sdot" class="sdot s_off" onclick="tab('s')" title="সিঙ্ক"></span></header>
 <div class="app">
@@ -463,13 +464,14 @@ if(cr)p.push(b1k(cr)+' Crore');if(la)p.push(b100(la)+' Lac');if(th)p.push(b100(t
 
 const SF=[['co','কোম্পানির নাম',1],['addr','ঠিকানা',1],['mob','মোবাইল / ইমেইল',1],['title','ইনভয়েসের শিরোনাম',0]];
 const IF=[['no','ইনভয়েস নং',0],['date','তারিখ',0],['dname','ক্রেতা / ডিস্ট্রিবিউটরের নাম',1],['daddr','ক্রেতার ঠিকানা',1],['prop','প্রোপাইটরের নাম',0],['dcont','ক্রেতার মোবাইল',0],['perm','পারমিশন নং',0],['so','ASM/SO এর নাম',0],['soc','ASM/SO এর নম্বর',0],['driver','ড্রাইভারের নাম',0]];
+const ROMAP={daddr:"openDM('inv')",prop:"openDM('inv')",dcont:"openDM('inv')",soc:"openOPick()"};
 function renderForm(){
 $('#set').innerHTML=SF.map(f=>`<label class="${f[2]?'w':''}">${f[1]}<input value="${e(S[f[0]])}" oninput="S['${f[0]}']=this.value;sv('inv_set',S);hdr();draw()"></label>`).join('');
-$('#inf').innerHTML=IF.map(f=>f[0]=='dname'?`<div class="w" style="position:relative"><label>${f[1]}<input value="${e(I.dname)}" autocomplete="off" oninput="I.dname=this.value;draw();suggD()" onfocus="suggD()" onblur="setTimeout(hideSugD,250)" onchange="pickD()"></label><div class="sug" id="sgD"></div></div>`:f[0]=='so'?`<div style="position:relative"><label>${f[1]}<input value="${e(I.so)}" autocomplete="off" oninput="I.so=this.value;draw();suggO()" onfocus="suggO()" onblur="setTimeout(hideSugO,250)" onchange="pickO()"></label><div class="sug" id="sgO"></div></div>`:f[0]==='date'?`<label>${f[1]}${dfField('idt',ddIso(I.date),'inv')}</label>`:`<label class="${f[2]?'w':''}">${f[1]}<input value="${e(I[f[0]])}" oninput="I['${f[0]}']=this.value;draw()"></label>`).join('');
+$('#inf').innerHTML=IF.map(f=>f[0]=='dname'?`<div class="w"><label>${f[1]}<input class="pk" readonly placeholder="তালিকা থেকে বেছে নিন" value="${e(I.dname)}" onclick="openDM('inv')"></label></div>`:f[0]=='so'?`<div class="w"><label>${f[1]}<input class="pk" readonly placeholder="তালিকা থেকে বেছে নিন" value="${e(I.so)}" onclick="openOPick()"></label></div>`:f[0]==='date'?`<label>${f[1]}${dfField('idt',ddIso(I.date),'inv')}</label>`:`<label class="${f[2]?'w':''}">${f[1]}<input ${ROMAP[f[0]]?'class="pk" readonly onclick="'+ROMAP[f[0]]+'"':'oninput="I[\''+f[0]+'\']=this.value;draw()"'} value="${e(I[f[0]])}"></label>`).join('');
 $('#items').innerHTML=I.items.map((it,i)=>`<div class="item"><div class="top"><span class="ttl" onclick="togI(${i})"><span class="chev ic${i}" style="${IC.get(it)?'transform:rotate(-90deg)':''}">▾</span> <b id="an${i}">${e(it.p)||'পণ্য '+(i+1)}</b> <small id="as${i}" class="isum"></small></span><span class="ira"><span id="a${i}" class="iam"></span> <button class="d" onclick="rm(${i})" aria-label="মুছুন">✕</button></span></div>
-<div class="g" id="ig${i}"${IC.get(it)?' hidden':''}><div class="w" style="position:relative"><label>পণ্যের নাম<input value="${e(it.p)}" autocomplete="off" oninput="ci(${i},'p',this.value);sugg(${i})" onfocus="sugg(${i})" onblur="setTimeout(()=>{hideSug(${i});chkP(${i})},300)"></label><div class="sug" id="sg${i}"></div></div>
-<label class="w">Active Ingredients<input value="${e(it.a)}" oninput="ci(${i},'a',this.value)"></label>
-<label>প্যাক সাইজ (যেমন 1 Kg)<input value="${e(it.k)}" oninput="ci(${i},'k',this.value)"></label>
+<div class="g" id="ig${i}"${IC.get(it)?' hidden':''}><div class="w" style="position:relative"><label>পণ্যের নাম<input class="pk" readonly placeholder="তালিকা থেকে বেছে নিন" value="${e(it.p)}" onclick="openPRow(${i})">{hideSug(${i});chkP(${i})},300)"></label><div class="sug" id="sg${i}"></div></div>
+<label class="w">Active Ingredients<input class="pk" readonly value="${e(it.a)}"></label>
+<label>প্যাক সাইজ (যেমন 1 Kg)<input class="pk" readonly value="${e(it.k)}"></label>
 <label>কার্টন প্রতি দাম<input type="number" inputmode="decimal" value="${e(it.pr)}" oninput="ci(${i},'pr',this.value)"></label>
 <label>পরিমাণ (কার্টন)<span style="display:flex;gap:8px;align-items:center"><input type="number" inputmode="decimal" style="flex:1;min-width:0" value="${e(it.q)}" oninput="ci(${i},'q',this.value)"><span id="kh${i}">${stkHintHTML(it)}</span></span></label></div></div>`).join('');
 $('#cat').innerHTML=Object.keys(C).map(k=>`<option value="${e(k)}">`).join('');
@@ -609,10 +611,24 @@ function setOri(o){OR=o==='p'?'p':'l';sv('inv_ori',OR);draw()}
 addEventListener('resize',fit);addEventListener('beforeprint',()=>{lay();$('#sheet').style.zoom=1});addEventListener('afterprint',()=>{fit()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{lay();fit()});
 
+/* ---------- list pickers (product row, ASM/SO) ---------- */
+function pickList(title,rows,fn){let m=document.getElementById('pmodX');if(!m){m=document.createElement('div');m.id='pmodX';m.className='mo';m.innerHTML='<div class="sheet"><div class="row" style="justify-content:space-between;align-items:center"><b id="pmT"></b><button onclick="document.getElementById(\'pmodX\').classList.remove(\'on\')">বন্ধ করুন</button></div><input id="pmQ" placeholder="🔍 খুঁজুন" oninput="pickRefresh()" style="margin-top:8px"><div class="lst" id="pmL"></div></div>';document.body.appendChild(m)}
+ window._pick={rows,fn};document.getElementById('pmT').textContent=title;document.getElementById('pmQ').value='';pickRefresh();m.classList.add('on')}
+function pickRefresh(){const q=nk(document.getElementById('pmQ').value);const R=window._pick.rows;const L=R.map((r,k)=>[r,k]).filter(([r])=>!q||nk(r.n+' '+(r.sub||'')).indexOf(q)>=0);
+ document.getElementById('pmL').innerHTML=L.length?L.map(([r,k])=>`<div class="prow" onclick="pickPick(${k})"><div><b>${e(r.n)}</b><small>${e(r.sub||'')}</small></div><span class="tick">›</span></div>`).join(''):'<div style="color:var(--mut);padding:10px">কিছু পাওয়া যায়নি</div>'}
+function pickPick(k){const m=document.getElementById('pmodX');if(m)m.classList.remove('on');window._pick.fn(k)}
+function openPRow(i){const rows=pkeys().map(n=>({n,sub:[C[n].a,C[n].k,C[n].pr?'৳ '+C[n].pr:''].filter(Boolean).join(' · '),key:n}));pickList('পণ্য বেছে নিন',rows,k=>selRow(i,rows[k].key))}
+function selRow(i,n){const c=C[n],it=I.items[i];if(!c||!it)return;it.p=n;it.a=c.a||'';it.k=c.k||'';it.pr=c.pr||'';renderForm();draw();toast('পণ্য বসানো হয়েছে')}
+function openOPick(){const rows=MO.map(o=>({n:o.n,sub:[o.m,o.a].filter(Boolean).join(' · ')}));pickList('ASM/SO বেছে নিন',rows,k=>{const o=MO[k];if(!o)return;I.so=o.n;I.soc=o.m||'';renderForm();draw();toast('ASM/SO বসানো হয়েছে')})}
+
 async function save(){
 /* an empty invoice (no customer, no product, no quantity, no price) is never saved or printed */
 const blankInv=!String(I.dname||'').trim()&&!I.items.some(x=>String(x.p||'').trim()||(+x.q)||(+x.pr));
 if(blankInv){alert('ইনভয়েসে কিছু লেখা নেই। ক্রেতা বা পণ্য লিখুন, তারপর সেভ/প্রিন্ট করুন।');return false}
+if(!I._s){if(!String(I.dname||'').trim()||!D.some(d=>nk(d.n)===nk(I.dname))){alert('ডিস্ট্রিবিউটর তালিকা থেকে বেছে নিন');return false}
+ if(I.items.some(x=>String(x.p||'').trim()&&!C[x.p])){alert('পণ্য তালিকা থেকে বেছে নিন');return false}
+ if(I.so&&!MO.some(o=>nk(o.n)===nk(I.so))){alert('ASM/SO তালিকা থেকে বেছে নিন');return false}}
+
 if(I.items.some(x=>!String(x.p||'').trim()&&((+x.q)||(+x.pr)))){alert('পণ্যের নাম লিখুন');return false}
 if(total()>5e6&&!confirm('মোট টাকা ৳ '+fmt(total())+' — অনেক বেশি মনে হচ্ছে। পণ্যের দাম বা পরিমাণে ভুল সংখ্যা লেখা হয়নি তো? এভাবেই সেভ করবেন?'))return false;if(I.pay==='credit'&&!String(I.dname||'').trim()){alert('বাকির ইনভয়েসে ডিস্ট্রিবিউটরের নাম দিন, নাহলে বাকির হিসাবে ধরা যাবে না');return false}const ov=stkOver();if(ov.length&&!confirm('এই পণ্যের স্টক কম আছে:\n'+ov.map(o=>o.n+' — স্টক '+fmt(o.avail)+', দেওয়া হচ্ছে '+fmt(o.need)).join('\n')+'\n\nতবুও ইনভয়েস সেভ করবেন?'))return false;if(!I._s){const n=await reserveNo();I.no=String(n);I._id=nid();renderForm();draw()}save0();return true}
 function save0(){
