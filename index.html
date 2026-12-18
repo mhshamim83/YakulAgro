@@ -466,6 +466,18 @@ button{font-size:14.5px;padding:9px 15px}
 }
 .mo,.mo .sheet,.mo .lst,.ksheet{overscroll-behavior:contain}
 body.mlock{overflow:hidden}
+/* compact stock ledger cards (popup) */
+.kli{flex-direction:row;align-items:center;gap:8px;padding:7px 9px;margin-bottom:6px}
+.kli-l{flex:1 1 auto;min-width:0}
+.kli-top{gap:6px}
+.kli-dt{font-size:11.5px}
+.kli-rmk{font-size:12px;margin-top:2px}
+.kli-r{border-top:0;padding-top:0;justify-content:flex-end;gap:8px;flex:none}
+.kli-qty{display:block;text-align:right}
+.kli-qty b{font-size:14px;line-height:1.15}
+.kli-qty small{font-size:11px}
+.kli-ac{gap:4px}
+.kli-ac button{width:28px;height:28px;font-size:12px;border-radius:7px}
 </style></head><body class="td">
 <header class="top no"><img id="hlogo" alt=""><div style="flex:1"><b id="hco"></b><small>ইনভয়েস ও ডিস্ট্রিবিউটর ম্যানেজার</small></div><button id="setb" class="thbtn" onclick="tab('s')" title="সেটিংস" aria-label="সেটিংস"><span class="cnt" id="cn_s"></span><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button><button id="thm" class="thbtn" onclick="togTheme()" title="ডার্ক / লাইট মোড" aria-label="ডার্ক / লাইট মোড"></button><span id="sdot" class="sdot s_off" onclick="tab('s')" title="সিঙ্ক"></span></header>
 <div class="app">
