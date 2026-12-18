@@ -637,7 +637,7 @@ $('#items').innerHTML=I.items.map((it,i)=>`<div class="item"><div class="top"><s
 <label>প্যাক সাইজ (যেমন 1 Kg)<input class="pk" readonly value="${e(it.k)}"></label>
 <label>কার্টন প্রতি দাম<input type="number" inputmode="decimal" value="${e(it.pr)}" oninput="ci(${i},'pr',this.value)"></label>
 <label>পরিমাণ (কার্টন)<span style="display:flex;gap:8px;align-items:center"><input type="number" inputmode="decimal" style="flex:1;min-width:0" value="${e(it.q)}" oninput="ci(${i},'q',this.value)"><span id="kh${i}">${stkHintHTML(it)}</span></span></label></div></div>`).join('');
-$('#cat').innerHTML=Object.keys(C).map(k=>`<option value="${e(k)}">`).join('');
+$('#cat').innerHTML=pkeys().map(k=>`<option value="${e(k)}">`).join('');
 $('#dc').value=I.disc||'';payUI();if($('#imth'))$('#imth').value=I.mth||'নগদ';if($('#irmk'))$('#irmk').value=I.rmk||'';
 }
 const ci=(i,k,v)=>{I.items[i][k]=v;if(k==='q'||k==='p')stkHintUpd(i);draw()};
@@ -652,7 +652,7 @@ const add=()=>{collapseDone();I.items.push({p:'',a:'',k:'',pr:'',q:''});renderFo
 const rm=i=>{I.items.splice(i,1);if(!I.items.length)I.items.push({p:'',a:'',k:'',pr:'',q:''});renderForm();draw()};
 
 let EP=null;
-const pkeys=()=>Object.keys(C);
+const pkeys=()=>Object.keys(C).sort((a,b)=>a.localeCompare(b,'en',{sensitivity:'base',numeric:true}));
 function refreshP(){renderP();renderPick();cnts();$('#cat').innerHTML=pkeys().map(k=>`<option value="${e(k)}">`).join('')}
 function renderPick(){const t=($('#ps').value||'').trim().toLowerCase(),have={};I.items.forEach(x=>{if(x.p)have[x.p]=1});
 const L=pkeys().filter(k=>!t||(k+' '+(C[k].a||'')).toLowerCase().includes(t));
@@ -823,7 +823,7 @@ const j=(EINV?H.findIndex(h=>EINV.id?h._id===EINV.id:ik(h)===EINV.key):-1)>=0?H.
 if(j>=0)H[j]=rec;else{const f=invFP(rec);if(H.some(h=>invFP(h)===f)){toast('এই ইনভয়েসটি আগেই সেভ আছে, নতুন করে যোগ হয়নি');return}H.unshift(rec)}
 EINV={id:rec._id||null,key:ik(rec)};
 const n=parseInt(I.no);if(n>=ld('inv_next',1))sv('inv_next',n+1);
-sv('inv_hist',H);sv('inv_cat',C);renderHist();$('#cat').innerHTML=Object.keys(C).map(k=>`<option value="${e(k)}">`).join('');
+sv('inv_hist',H);sv('inv_cat',C);renderHist();$('#cat').innerHTML=pkeys().map(k=>`<option value="${e(k)}">`).join('');
 refreshP();
 }
 const doPrint=async()=>{if(!await save())return;setTimeout(()=>window.print(),100)};
