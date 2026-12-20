@@ -478,6 +478,7 @@ body.mlock{overflow:hidden}
 .kli-qty small{font-size:11px}
 .kli-ac{gap:4px}
 .kli-ac button{width:28px;height:28px;font-size:12px;border-radius:7px}
+.pgrp{display:block;font-size:11.5px;color:var(--mut);font-weight:600}
 </style></head><body class="td">
 <header class="top no"><img id="hlogo" alt=""><div style="flex:1"><b id="hco"></b><small>ইনভয়েস ও ডিস্ট্রিবিউটর ম্যানেজার</small></div><button id="setb" class="thbtn" onclick="tab('s')" title="সেটিংস" aria-label="সেটিংস"><span class="cnt" id="cn_s"></span><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></button><button id="thm" class="thbtn" onclick="togTheme()" title="ডার্ক / লাইট মোড" aria-label="ডার্ক / লাইট মোড"></button><span id="sdot" class="sdot s_off" onclick="tab('s')" title="সিঙ্ক"></span></header>
 <div class="app">
@@ -551,7 +552,7 @@ body.mlock{overflow:hidden}
 </section>
 <section id="v-pro" class="view no"><h1>পণ্যের তালিকা</h1>
 <div class="card" id="pm"><h2>সব পণ্য (<span id="pcount">0</span>টি)</h2><div class="row" id="padd" style="margin-bottom:6px"><button class="p" style="width:100%;display:flex;justify-content:space-between;align-items:center" onclick="pTog()">+ নতুন পণ্য যোগ করুন<span class="chev">▾</span></button></div><div id="pform" hidden><div class="g"><label class="w">পণ্যের নাম<input id="pn"></label><label class="w">Active Ingredients<input id="pa"></label>
-<label>প্যাক সাইজ<input id="pkk" placeholder="যেমন 1 Kg"></label><label>কার্টন প্রতি দাম<input id="pp" type="number" inputmode="decimal"></label><label class="w">আইকন<select id="pty"><option value="p">📦 প্যাকেট</option><option value="b">🧴 বোতল</option><option value="g">🛍 ব্যাগ</option></select></label></div>
+<label>প্যাক সাইজ<input id="pkk" placeholder="যেমন 1 Ltr"></label><label>গ্রুপের নাম (ঐচ্ছিক)<input id="pg" placeholder="যেমন Green Active"></label><label>কার্টনে কত পিস (ঐচ্ছিক)<input id="pcs" type="number" inputmode="numeric" placeholder="যেমন 9"></label><label>কার্টন প্রতি দাম<input id="pp" type="number" inputmode="decimal"></label><label class="w">আইকন<select id="pty"><option value="p">📦 প্যাকেট</option><option value="b">🧴 বোতল</option><option value="g">🛍 ব্যাগ</option></select></label></div>
 <div class="row" style="margin-top:10px"><button class="p" id="pbtn" onclick="saveP()">পণ্য সেভ করুন</button><button id="pcancel" hidden onclick="pClose()">বাতিল</button></div></div>
 <input id="pq" placeholder="🔍 পণ্য খুঁজুন…" oninput="renderP()" style="margin-top:14px"><div id="pl" style="margin-top:10px"></div></div>
 </section>
@@ -636,7 +637,7 @@ $('#items').innerHTML=I.items.map((it,i)=>`<div class="item"><div class="top"><s
 <label class="w">Active Ingredients<input class="pk" readonly value="${e(it.a)}"></label>
 <label>প্যাক সাইজ (যেমন 1 Kg)<input class="pk" readonly value="${e(it.k)}"></label>
 <label>কার্টন প্রতি দাম<input type="number" inputmode="decimal" value="${e(it.pr)}" oninput="ci(${i},'pr',this.value)"></label>
-<label>পরিমাণ (কার্টন)<span style="display:flex;gap:8px;align-items:center"><input type="number" inputmode="decimal" style="flex:1;min-width:0" value="${e(it.q)}" oninput="ci(${i},'q',this.value)"><span id="kh${i}">${stkHintHTML(it)}</span></span></label></div></div>`).join('');
+<label>পরিমাণ (কার্টন)<span style="display:flex;gap:8px;align-items:center"><input type="number" inputmode="decimal" style="flex:1;min-width:0" value="${e(it.q)}" oninput="ci(${i},'q',this.value)"><span id="kh${i}">${stkHintHTML(it)}${piecesHTML(it)}</span></span></label></div></div>`).join('');
 $('#cat').innerHTML=pkeys().map(k=>`<option value="${e(k)}">`).join('');
 $('#dc').value=I.disc||'';payUI();if($('#imth'))$('#imth').value=I.mth||'নগদ';if($('#irmk'))$('#irmk').value=I.rmk||'';
 }
@@ -681,6 +682,7 @@ let SKE=null;
 function stkMeta(n){const k=nk(n),ins=STK.filter(x=>nk(x.p)===k),so=stkOut(n);let inQ=0,dmgQ=0;ins.forEach(x=>{const q=+x.q||0;if(x.ty==='dmg')dmgQ+=q;else inQ+=q});const saleQ=so.reduce((z,x)=>z+x.q,0),bal=r2(inQ-dmgQ-saleQ),min=+((C[n]||{}).min)||0;let st;if(!ins.length)st='new';else if(bal<=0)st='out';else if(min>0&&bal<=min)st='low';else st='ok';return{inQ:r2(inQ),dmgQ:r2(dmgQ),saleQ:r2(saleQ),bal:bal,min:min,cnt:ins.length+so.length,st:st}}
 function stkLedger(n){const k=nk(n),ins=STK.filter(x=>nk(x.p)===k).map(x=>{const ty=x.ty||'in',d=ty==='dmg';return{d:pd(x.date)||0,date:x.date,ty:ty,title:STKT[ty]||STKT.in,rmk:x.rmk||'',desc:(STKT[ty]||STKT.in)+(x.rmk?' · '+x.rmk:''),inQ:d?0:(+x.q||0),outQ:d?(+x.q||0):0,id:x.id}}),outs=stkOut(n).map(x=>({d:x.d,date:x.date,ty:'sale',title:'বিক্রি '+x.inv,rmk:'',desc:'বিক্রি '+x.inv,inQ:0,outQ:x.q,id:null}));const all=ins.concat(outs).sort((a,b)=>(a.d-b.d)||((b.inQ>0)-(a.inQ>0)));let bal=0;all.forEach(r=>{bal=r2(bal+r.inQ-r.outQ);r.bal=bal});return all}
 function stkKey(n){const k=nk(n);return Object.keys(C).find(x=>nk(x)===k)||null}
+function piecesHTML(it){const c=it.p&&C[it.p];if(!c||!c.pcs||!(+it.q))return '';return `<small style="white-space:nowrap;color:var(--mut);font-weight:700;margin-left:6px">= ${fmt(c.pcs*(+it.q))} পিস</small>`}
 function stkHintHTML(it){const key=it&&stkKey(it.p);if(!key)return '';const m=stkMeta(key);if(!m.inQ&&!m.saleQ&&!m.dmgQ)return '';return '<small class="stkh" style="color:var(--mut);font-weight:500">বর্তমান স্টক '+fmt(m.bal)+'</small>'}
 function stkHintUpd(i){const el=document.getElementById('kh'+i);if(el)el.innerHTML=stkHintHTML(I.items[i])}
 function stkOver(){return []}
@@ -745,16 +747,16 @@ function stkRepPrint(){isoPrint(stkRepHTML(),PORT_CSS,794)}
 function stkRepPDF(){isoPDF(stkRepHTML(),PORT_CSS,794,'Stock-Report-'+today().replace(/\./g,'-')+'.pdf','portrait')}
 function renderP(){const K=pkeys();$('#pcount').textContent=K.length;const q=nk(($('#pq')||{}).value);
 const L=K.filter(n=>!q||nk(n+' '+(C[n].a||'')).indexOf(q)>=0);
-$('#pl').innerHTML=L.length?L.map(n=>{const c=C[n],m=stkMeta(n);return `<div class="pc"><div class="pc1"><span class="pav">${pIcon(c)}</span><div class="pnm"><b>${e(n)}</b><span class="pgn">${c.a?e(c.a):'জেনেরিক নাম দেওয়া হয়নি'}</span></div><button class="pstk" data-n="${e(n)}" onclick="kOpen(this.dataset.n)" title="স্টক ও খতিয়ান খুলুন"><span>স্টক আছে</span><b>${fmt(m.bal)} কার্টন</b></button></div><div class="pac"><span class="pleft">${c.pr?`<span class="chp pr">৳ ${e(c.pr)}</span>`:'<span class="chp">দাম নেই</span>'}${c.k?`<span class="chp">${e(c.k)}</span>`:''}</span><span class="pbtns"><button data-n="${e(n)}" onclick="editP(this.dataset.n)">✎ এডিট</button><button class="d" data-n="${e(n)}" onclick="delP(this.dataset.n)" aria-label="মুছুন">✕</button></span></div></div>`}).join(''):'<div style="color:var(--mut)">'+(K.length?'কিছু পাওয়া যায়নি':'এখনো কোনো পণ্য নেই')+'</div>'}
+$('#pl').innerHTML=L.length?L.map(n=>{const c=C[n],m=stkMeta(n);return `<div class="pc"><div class="pc1"><span class="pav">${pIcon(c)}</span><div class="pnm">${C[n].g?`<small class="pgrp">${e(C[n].g)}</small>`:''}<b>${e(n)}</b><span class="pgn">${c.a?e(c.a):'জেনেরিক নাম দেওয়া হয়নি'}</span></div><button class="pstk" data-n="${e(n)}" onclick="kOpen(this.dataset.n)" title="স্টক ও খতিয়ান খুলুন"><span>স্টক আছে</span><b>${fmt(m.bal)} কার্টন</b></button></div><div class="pac"><span class="pleft">${c.pr?`<span class="chp pr">৳ ${e(c.pr)}</span>`:'<span class="chp">দাম নেই</span>'}${c.k?`<span class="chp">${e(c.k)}</span>`:''}</span><span class="pbtns"><button data-n="${e(n)}" onclick="editP(this.dataset.n)">✎ এডিট</button><button class="d" data-n="${e(n)}" onclick="delP(this.dataset.n)" aria-label="মুছুন">✕</button></span></div></div>`}).join(''):'<div style="color:var(--mut)">'+(K.length?'কিছু পাওয়া যায়নি':'এখনো কোনো পণ্য নেই')+'</div>'}
 function pTog(){if($('#pform').hidden)pOpen();else pClose()}
 function pOpen(){clrP();$('#pform').hidden=false;$('#padd').classList.add('open');$('#pcancel').hidden=false;const x=$('#pn');if(x&&x.focus)x.focus()}
 function pClose(){clrP();$('#pform').hidden=true;$('#padd').classList.remove('open')}
 function clrP(){EP=null;['pn','pa','pkk','pp'].forEach(i=>$('#'+i).value='');$('#pty').value='p';$('#pbtn').textContent='পণ্য সেভ করুন';$('#pcancel').hidden=true}
 function saveP(){const n=$('#pn').value.trim();if(!n){alert('পণ্যের নাম দিন');return}
-const v={a:$('#pa').value.trim(),k:$('#pkk').value.trim(),pr:$('#pp').value.trim()};v.ty=$('#pty').value||'p';const oldp=C[EP!==null?EP:n];if(oldp&&oldp.t)v.t=oldp.t;if(oldp&&oldp.min)v.min=oldp.min;
+const v={a:$('#pa').value.trim(),k:$('#pkk').value.trim(),pr:$('#pp').value.trim()};const g0=($('#pg')||{}).value||'';if(g0.trim())v.g=g0.trim();const pc0=parseInt(($('#pcs')||{}).value);if(pc0>0)v.pcs=pc0;v.ty=$('#pty').value||'p';const oldp=C[EP!==null?EP:n];if(oldp&&oldp.t)v.t=oldp.t;if(oldp&&oldp.min)v.min=oldp.min;
 if(EP!==null&&EP!==n)delete C[EP];else if(EP===null&&C[n]&&!confirm('এই নামে পণ্য আগে থেকেই আছে। তথ্য বদলে দেবেন?'))return;
 C[n]=v;sv('inv_cat',C);pClose();refreshP()}
-function editP(n){const c=C[n];if(!c)return;EP=n;$('#pn').value=n;$('#pa').value=c.a||'';$('#pkk').value=c.k||'';$('#pp').value=c.pr||'';$('#pty').value=(c.ty==='b'||c.ty==='g')?c.ty:'p';$('#pbtn').textContent='আপডেট করুন';$('#pcancel').hidden=false;$('#pform').hidden=false;$('#padd').classList.add('open');$('#pm').open=true;$('#pn').scrollIntoView&&$('#pn').scrollIntoView({block:'center'})}
+function editP(n){const c=C[n];if(!c)return;EP=n;$('#pn').value=n;$('#pa').value=c.a||'';$('#pkk').value=c.k||'';if($('#pg'))$('#pg').value=c.g||'';if($('#pcs'))$('#pcs').value=c.pcs||'';$('#pp').value=c.pr||'';$('#pty').value=(c.ty==='b'||c.ty==='g')?c.ty:'p';$('#pbtn').textContent='আপডেট করুন';$('#pcancel').hidden=false;$('#pform').hidden=false;$('#padd').classList.add('open');$('#pm').open=true;$('#pn').scrollIntoView&&$('#pn').scrollIntoView({block:'center'})}
 function delP(n){if(confirm(n+' কে পণ্যের তালিকা থেকে মুছবেন? (আগের ইনভয়েস অক্ষত থাকবে)')){delete C[n];sv('inv_cat',C);pClose();refreshP()}}
 
 function sugg(i){const el=document.getElementById('sg'+i);if(!el)return;const q=String((I.items[i]||{}).p||'').trim().toLowerCase();if(!q){el.innerHTML='';return}
