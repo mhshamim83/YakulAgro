@@ -638,7 +638,7 @@ $('#items').innerHTML=I.items.map((it,i)=>`<div class="item"><div class="top"><s
 <label class="w">Active Ingredients<input class="pk" readonly value="${e(it.a)}"></label>
 <label>প্যাক সাইজ (যেমন 1 Kg)<input class="pk" readonly value="${e(it.k)}"></label>
 <label>কার্টন প্রতি দাম<input type="number" inputmode="decimal" value="${e(it.pr)}" oninput="ci(${i},'pr',this.value)"></label>
-<label>পরিমাণ (কার্টন)<span style="display:flex;gap:8px;align-items:center"><input type="number" inputmode="decimal" style="flex:1;min-width:0" value="${e(it.q)}" oninput="ci(${i},'q',this.value)"><span id="kh${i}">${stkHintHTML(it)}${piecesHTML(it)}</span></span></label></div></div>`).join('');
+<label>পরিমাণ (কার্টন)<span style="display:flex;gap:8px;align-items:center"><input type="number" inputmode="decimal" style="flex:1;min-width:0" value="${e(it.q)}" oninput="ci(${i},'q',this.value)"><span id="kh${i}">${stkHintHTML(it)}${piecesHTML(it)}</span></span></label><label>এক কার্টুনে কত পিস<input type="number" inputmode="numeric" value="${e(it.pc||'')}" oninput="ci(${i},'pc',this.value)"></label></div></div>`).join('');
 $('#cat').innerHTML=pkeys().map(k=>`<option value="${e(k)}">`).join('');
 $('#dc').value=I.disc||'';payUI();if($('#imth'))$('#imth').value=I.mth||'নগদ';if($('#irmk'))$('#irmk').value=I.rmk||'';
 }
@@ -673,17 +673,18 @@ const pIcon=c=>ICO[pty(c)];
 /* ---------- Stock (per product, in the পণ্য tab) ---------- */
 let STK=ld('inv_stock',[]),STKOPEN=null;
 function stkIn(n){return STK.filter(x=>nk(x.p)===nk(n))}
-function stkOut(n){const rows=[];H.forEach(h=>{if(h.x)return;const d=pd(h.date);if(!d)return;(h.items||[]).forEach(it=>{if(nk(it.p)===nk(n)&&(+it.q||0)>0)rows.push({d,date:h.date,no:+h.no||0,inv:'#'+h.no,q:+it.q})})});return rows}
+function stkOut(n){const rows=[];H.forEach(h=>{if(h.x)return;const d=pd(h.date);if(!d)return;(h.items||[]).forEach(it=>{if(nk(it.p)===nk(n)&&(+it.q||0)>0)rows.push({d,date:h.date,no:+h.no||0,inv:'#'+h.no,q:+it.q,pc:(+it.pc||(C[it.p]&&+C[it.p].pcs)||0)})})});return rows}
 function stkBal(n){return stkMeta(n).bal}
 const STKT={in:'ক্রয় / স্টক ঢোকানো',ret:'ফেরত (ক্রেতা থেকে)',dmg:'নষ্ট / ক্ষতি'};
 const RK={out:0,low:1,new:2,ok:3};
 const KSTAT=[['all','সব'],['alert','সতর্ক'],['ok','ঠিক আছে'],['new','যোগ হয়নি']];
 let KF='all',KTAB='log',KLF='all',KSORT='desc',KTY='in';
 let SKE=null;
-function stkMeta(n){const k=nk(n),ins=STK.filter(x=>nk(x.p)===k),so=stkOut(n);let inQ=0,dmgQ=0;ins.forEach(x=>{const q=+x.q||0;if(x.ty==='dmg')dmgQ+=q;else inQ+=q});const saleQ=so.reduce((z,x)=>z+x.q,0),bal=r2(inQ-dmgQ-saleQ),min=+((C[n]||{}).min)||0;let st;if(!ins.length)st='new';else if(bal<=0)st='out';else if(min>0&&bal<=min)st='low';else st='ok';return{inQ:r2(inQ),dmgQ:r2(dmgQ),saleQ:r2(saleQ),bal:bal,min:min,cnt:ins.length+so.length,st:st}}
+function stkMeta(n){const k=nk(n),ins=STK.filter(x=>nk(x.p)===k),so=stkOut(n);let inQ=0,dmgQ=0;ins.forEach(x=>{const q=+x.q||0;if(x.ty==='dmg')dmgQ+=q;else inQ+=q});const saleQ=so.reduce((z,x)=>z+x.q,0),bal=r2(inQ-dmgQ-saleQ),min=+((C[n]||{}).min)||0;let st;if(!ins.length)st='new';else if(bal<=0)st='out';else if(min>0&&bal<=min)st='low';else st='ok';return{inQ:r2(inQ),dmgQ:r2(dmgQ),saleQ:r2(saleQ),salePcs:r2(so.reduce((z,x)=>z+x.q*(x.pc||0),0)),bal:bal,min:min,cnt:ins.length+so.length,st:st}}
 function stkLedger(n){const k=nk(n),ins=STK.filter(x=>nk(x.p)===k).map(x=>{const ty=x.ty||'in',d=ty==='dmg';return{d:pd(x.date)||0,date:x.date,ty:ty,title:STKT[ty]||STKT.in,rmk:x.rmk||'',desc:(STKT[ty]||STKT.in)+(x.rmk?' · '+x.rmk:''),inQ:d?0:(+x.q||0),outQ:d?(+x.q||0):0,id:x.id}}),outs=stkOut(n).map(x=>({d:x.d,date:x.date,ty:'sale',title:'বিক্রি '+x.inv,rmk:'',desc:'বিক্রি '+x.inv,inQ:0,outQ:x.q,id:null}));const all=ins.concat(outs).sort((a,b)=>(a.d-b.d)||((b.inQ>0)-(a.inQ>0)));let bal=0;all.forEach(r=>{bal=r2(bal+r.inQ-r.outQ);r.bal=bal});return all}
 function stkKey(n){const k=nk(n);return Object.keys(C).find(x=>nk(x)===k)||null}
-function piecesHTML(it){const c=it.p&&C[it.p];if(!c||!c.pcs||!(+it.q))return '';return `<small style="white-space:nowrap;color:var(--mut);font-weight:700;margin-left:6px">= ${fmt(c.pcs*(+it.q))} পিস</small>`}
+function linePcs(it){const c=it.p&&C[it.p];return +(it.pc||(c&&c.pcs)||0)}
+function piecesHTML(it){const pc=linePcs(it);if(!pc||!(+it.q))return '';return `<small style="white-space:nowrap;color:var(--mut);font-weight:700;margin-left:6px">= ${fmt(pc*(+it.q))} পিস</small>`}
 function stkHintHTML(it){const key=it&&stkKey(it.p);if(!key)return '';const m=stkMeta(key);if(!m.inQ&&!m.saleQ&&!m.dmgQ)return '';return '<small class="stkh" style="color:var(--mut);font-weight:500">বর্তমান স্টক '+fmt(m.bal)+'</small>'}
 function stkHintUpd(i){const el=document.getElementById('kh'+i);if(el)el.innerHTML=stkHintHTML(I.items[i])}
 function stkOver(){return []}
@@ -724,7 +725,7 @@ if(KTAB==='add')kUpdPrev()}
 function kCard(n){const m=stkMeta(n),c=C[n]||{};const pct=m.inQ>0?Math.max(0,Math.min(100,m.bal/m.inQ*100)):0;
 return `<div class="kc ok" data-n="${e(n)}"><div class="kch"><span class="pav">${pIcon(c)}</span><div class="kmain"><b>${e(n)}</b><small>${e(c.a||'জেনেরিক নাম নেই')}${c.k?' · '+e(c.k):''}</small></div><div class="kbal"><b class="ok">${fmt(m.bal)}</b><small>বর্তমান স্টক</small></div></div>
 <div class="kmeter ok"><i style="width:${pct}%"></i></div>
-<div class="kmini"><div class="kmc"><small>মোট স্টক</small><b class="in">${fmt(m.inQ)}</b></div><div class="kmc"><small>বিক্রি${m.dmgQ?' · ক্ষতি':''}</small><b class="${m.saleQ+m.dmgQ>0?'out':''}">${fmt(m.saleQ)}${m.dmgQ?' + '+fmt(m.dmgQ):''}</b></div><div class="kmc"><small>বর্তমান স্টক</small><b>${fmt(m.bal)}</b></div></div>
+<div class="kmini"><div class="kmc"><small>মোট স্টক</small><b class="in">${fmt(m.inQ)}</b></div><div class="kmc"><small>বিক্রি${m.dmgQ?' · ক্ষতি':''}</small><b class="${m.saleQ+m.dmgQ>0?'out':''}">${fmt(m.saleQ)}${m.salePcs?'<em style="display:block;font-style:normal;font-size:11px;color:var(--mut)">= '+fmt(m.salePcs)+' পিস</em>':''}${m.dmgQ?' + '+fmt(m.dmgQ):''}</b></div><div class="kmc"><small>বর্তমান স্টক</small><b>${fmt(m.bal)}</b></div></div>
 <div class="kfoot"><div class="kact" style="margin-left:0;width:100%"><button class="ka-add" style="flex:1" data-n="${e(n)}" onclick="kOpenSheet(this.dataset.n,'add')">+ স্টক যোগ</button><button style="flex:1" data-n="${e(n)}" onclick="kOpenSheet(this.dataset.n,'log')">খতিয়ান (${m.cnt})</button></div></div></div>`}
 function renderStock(){const el=document.getElementById('kl');if(!el)return;const K=pkeys(),M={};let totIn=0,totSale=0,totBal=0;K.forEach(n=>{const m=stkMeta(n);M[n]=m;totIn=r2(totIn+m.inQ);totSale=r2(totSale+m.saleQ);totBal=r2(totBal+m.bal)});
 const sm=document.getElementById('kS');if(sm)sm.innerHTML=[['মোট পণ্য',K.length,''],['মোট স্টক',totIn,'ok'],['মোট বিক্রি',totSale,''],['বর্তমান স্টক',totBal,'ok']].map(([l,v,c])=>`<div class="kst ${c}" style="cursor:default"><small>${l}</small><b>${fmt(v)}</b></div>`).join('');
@@ -820,7 +821,7 @@ if(I.items.some(x=>!String(x.p||'').trim()&&((+x.q)||(+x.pr)))){alert('পণ্
 if(total()>5e6&&!confirm('মোট টাকা ৳ '+fmt(total())+' — অনেক বেশি মনে হচ্ছে। পণ্যের দাম বা পরিমাণে ভুল সংখ্যা লেখা হয়নি তো? এভাবেই সেভ করবেন?'))return false;if(I.pay==='credit'&&!String(I.dname||'').trim()){alert('বাকির ইনভয়েসে ডিস্ট্রিবিউটরের নাম দিন, নাহলে বাকির হিসাবে ধরা যাবে না');return false}if(!I._s){const n=await reserveNo();I.no=String(n);I._id=nid();renderForm();draw()}save0();return true}
 let EINV=null;
 function save0(){
-autoD();autoO();I._s=1;I._upd=Date.now();
+autoD();autoO();I._s=1;I._upd=Date.now();I.items.forEach(x=>{if(!x.pc&&x.p&&C[x.p]&&C[x.p].pcs)x.pc=C[x.p].pcs});
 I.total=total();const rec=JSON.parse(JSON.stringify(I));
 const j=(EINV?H.findIndex(h=>EINV.id?h._id===EINV.id:ik(h)===EINV.key):-1)>=0?H.findIndex(h=>EINV.id?h._id===EINV.id:ik(h)===EINV.key):(I._id?H.findIndex(h=>h._id===I._id):H.findIndex(h=>h.no===I.no&&h.date===I.date));
 if(j>=0)H[j]=rec;else{const f=invFP(rec);if(H.some(h=>invFP(h)===f)){toast('এই ইনভয়েসটি আগেই সেভ আছে, নতুন করে যোগ হয়নি');return}H.unshift(rec)}
