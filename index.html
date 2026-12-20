@@ -636,7 +636,7 @@ $('#inf').innerHTML=IF.map(f=>f[0]=='dname'?`<div class="w"><label>${f[1]}<input
 $('#items').innerHTML=I.items.map((it,i)=>`<div class="item"><div class="top"><span class="ttl" onclick="togI(${i})"><span class="chev ic${i}" style="${IC.get(it)?'transform:rotate(-90deg)':''}">▾</span> <b id="an${i}">${e(it.p)||'পণ্য '+(i+1)}</b> <small id="as${i}" class="isum"></small></span><span class="ira"><span id="a${i}" class="iam"></span> <button class="d" onclick="rm(${i})" aria-label="মুছুন">✕</button></span></div>
 <div class="g" id="ig${i}"${IC.get(it)?' hidden':''}><div class="w" style="position:relative"><label>পণ্যের নাম<input class="pk" readonly placeholder="তালিকা থেকে বেছে নিন" value="${e(it.p)}" onclick="openPRow(${i})"></label><div class="sug" id="sg${i}"></div></div>
 <label class="w">Active Ingredients<input class="pk" readonly value="${e(it.a)}"></label>
-<label>প্যাক সাইজ (যেমন 1 Kg)<input class="pk" readonly value="${e(it.k)}"></label>
+<label>প্যাকেট / বোতল সাইজ<input class="pk" readonly value="${e(it.k)}"></label><label>কার্টনে কত পিস<input class="pk" readonly value="${linePcs(it)||''}"></label>
 <label>কার্টন প্রতি দাম<input type="number" inputmode="decimal" value="${e(it.pr)}" oninput="ci(${i},'pr',this.value)"></label>
 <label>পরিমাণ (কার্টন)<span style="display:flex;gap:8px;align-items:center"><input type="number" inputmode="decimal" style="flex:1;min-width:0" value="${e(it.q)}" oninput="ci(${i},'q',this.value)"><span id="kh${i}">${stkHintHTML(it)}${piecesHTML(it)}</span></span></label></div></div>`).join('');
 $('#cat').innerHTML=pkeys().map(k=>`<option value="${e(k)}">`).join('');
